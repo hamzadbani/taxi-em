@@ -63,7 +63,7 @@ const Hero = () => {
             <div className={`hero-content ${isLoaded ? 'hero-content-loaded' : ''}`}>
                 <header className="hero-text">
                     <p className="hero-subtitle">{t('hero.subtitle')}</p>
-                    <h1 className="hero-title">{t('hero.title')}</h1>
+                    <h1 className="hero-title">{t('hero.title')}<br className="hero-title-br" />{t('hero.titleLine2')}</h1>
                 </header>
 
                 <div className="hero-cta">
@@ -74,16 +74,6 @@ const Hero = () => {
                         {t('hero.ctaPricing')}
                     </a>
                 </div>
-                <p className="hero-learn-more">
-                    {t('hero.learnMore')}{' '}
-                    <a href="#services">{t('navbar.services')}</a>
-                    {' · '}
-                    <a href="#tarifs">{t('navbar.pricing')}</a>
-                    {' · '}
-                    <a href="#apropos">{t('navbar.about')}</a>
-                    {' · '}
-                    <a href="#contact">{t('navbar.contact')}</a>
-                </p>
             </div>
         </section>
     );

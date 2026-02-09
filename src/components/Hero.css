@@ -84,13 +84,14 @@
     color: #ffffff;
     font-size: 4rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.25;
     margin: 0;
     text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
     animation: fadeInUp 1s ease 0.5s forwards;
     opacity: 0;
     word-wrap: break-word;
-    hyphens: auto;
+    overflow-wrap: break-word;
+    hyphens: none;
 }
 
 /* CTA Section */
@@ -114,27 +115,6 @@
 }
 
 .hero-cta-secondary:hover {
-    color: #fff;
-}
-
-.hero-learn-more {
-    width: 100%;
-    margin: 1.25rem 0 0;
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.85);
-    animation: fadeInUp 1s ease 0.85s forwards;
-    opacity: 0;
-}
-
-.hero-learn-more a {
-    color: rgba(255, 255, 255, 0.9);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    font-weight: 500;
-    transition: color 0.2s ease;
-}
-
-.hero-learn-more a:hover {
     color: #fff;
 }
 
