@@ -19,8 +19,10 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]
 
 # HSTS: force HTTPS for 1 year (recommended for SEO/security)
+# Content-Language so SEO checkers and crawlers detect default language (fr)
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header set Content-Language "fr"
 </IfModule>
 
 # Cache static assets (improves repeat visits, ~28 KiB savings)

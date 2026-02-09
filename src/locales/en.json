@@ -11,7 +11,9 @@
     "subtitle": "LUXURY TRANSPORT SERVICE IN MOROCCO — CASABLANCA, MARRAKECH, RABAT",
     "title": "Luxury cars with chauffeur",
     "cta": "Book Now",
-    "ctaPricing": "View pricing"
+    "ctaPricing": "View pricing",
+    "learnMore": "Learn more",
+    "learnMoreLinks": "Services · Pricing · About · Contact"
   },
   "services": {
     "label": "TOURIST & PREMIUM TRANSPORT",
@@ -84,7 +86,10 @@
   "about": {
     "label": "ABOUT US",
     "seo": {
-      "brief": "EM Taxi is your private chauffeur and premium transport partner in Morocco since 2009. Airport transfers, business, events — Mercedes and BMW fleet, 24/7.",
+      "brief": "EM Taxi offers luxury cars with chauffeur and tourist transport in Casablanca, Marrakech and Rabat since 2009. Private chauffeur, airport transfers, business and events — Mercedes and BMW, 24/7.",
+      "discoverLinksBefore": "Discover our ",
+      "discoverLinksMiddle": " and our ",
+      "discoverLinksAfter": ".",
       "showMore": "Show more details",
       "showLess": "Show less",
       "p1": "EM Taxi is your private chauffeur and premium transport partner in Morocco. Since 2009, EM Taxi Touristique has been offering luxury transport in Casablanca, Marrakech, Rabat and across Morocco.",
@@ -193,11 +198,17 @@
     "shareFacebook": "Share on Facebook",
     "shareLinkedIn": "Share on LinkedIn",
     "shareWhatsApp": "Share on WhatsApp",
+    "shareTelegram": "Share on Telegram",
+    "shareEmail": "Share by email",
+    "shareCopyLink": "Copy link",
+    "shareCopied": "Copied!",
+    "shareSectionTitle": "Share EM Taxi",
+    "shareSectionSubtitle": "Recommend our private chauffeur and luxury car service to others.",
     "quickLinks": "Quick Links",
     "ourServices": "Our Services",
     "contactUs": "Contact Us",
     "address": "Address",
-    "addressValue": "All of Morocco",
+    "addressValue": "Rabat-Salé Airport",
     "phone": "Phone",
     "email": "Email",
     "hours": "Hours",

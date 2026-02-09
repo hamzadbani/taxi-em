@@ -117,6 +117,27 @@
     color: #fff;
 }
 
+.hero-learn-more {
+    width: 100%;
+    margin: 1.25rem 0 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    animation: fadeInUp 1s ease 0.85s forwards;
+    opacity: 0;
+}
+
+.hero-learn-more a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.hero-learn-more a:hover {
+    color: #fff;
+}
+
 .btn-reserve {
     background: linear-gradient(135deg, #000000, #1a1a1a);
     color: #ffffff;

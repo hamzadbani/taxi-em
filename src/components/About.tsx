@@ -65,6 +65,13 @@ const About = () => {
                 {/* SEO intro: brief by default, expand for full details */}
                 <div className="about-seo">
                     <p className="about-seo-brief">{t('about.seo.brief')}</p>
+                    <p className="about-seo-links">
+                        {t('about.seo.discoverLinksBefore')}
+                        <a href="#services">{t('navbar.services')}</a>
+                        {t('about.seo.discoverLinksMiddle')}
+                        <a href="#tarifs">{t('navbar.pricing')}</a>
+                        {t('about.seo.discoverLinksAfter')}
+                    </p>
                     {!seoExpanded ? (
                         <button
                             type="button"

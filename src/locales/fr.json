@@ -11,7 +11,9 @@
     "subtitle": "SERVICE DE TRANSPORT DE LUXE AU MAROC — CASABLANCA, MARRAKECH, RABAT",
     "title": "Voitures de luxe avec chauffeur",
     "cta": "Réservez Maintenant",
-    "ctaPricing": "Voir les tarifs"
+    "ctaPricing": "Voir les tarifs",
+    "learnMore": "En savoir plus",
+    "learnMoreLinks": "Services · Tarifs · À propos · Contact"
   },
   "services": {
     "label": "TRANSPORT TOURISTIQUE & PREMIUM",
@@ -84,7 +86,10 @@
   "about": {
     "label": "À PROPOS DE NOUS",
     "seo": {
-      "brief": "EM Taxi est votre partenaire chauffeur privé et transport premium au Maroc depuis 2009. Transferts aéroport, affaires, événements — flotte Mercedes et BMW, 24h/24.",
+      "brief": "EM Taxi propose des voitures de luxe avec chauffeur et du transport touristique à Casablanca, Marrakech et Rabat depuis 2009. Chauffeur privé, transferts aéroport, affaires et événements — Mercedes et BMW, 24h/24.",
+      "discoverLinksBefore": "Découvrez nos ",
+      "discoverLinksMiddle": " et nos ",
+      "discoverLinksAfter": ".",
       "showMore": "Voir plus de détails",
       "showLess": "Voir moins",
       "p1": "EM Taxi est votre partenaire chauffeur privé et transport premium au Maroc. Depuis 2009, EM Taxi Touristique propose un service de transport de luxe à Casablanca, Marrakech, Rabat et dans tout le Maroc.",
@@ -193,11 +198,17 @@
     "shareFacebook": "Partager sur Facebook",
     "shareLinkedIn": "Partager sur LinkedIn",
     "shareWhatsApp": "Partager sur WhatsApp",
+    "shareTelegram": "Partager sur Telegram",
+    "shareEmail": "Partager par e-mail",
+    "shareCopyLink": "Copier le lien",
+    "shareCopied": "Copié !",
+    "shareSectionTitle": "Partagez EM Taxi",
+    "shareSectionSubtitle": "Recommandez notre service de chauffeur privé et voitures de luxe autour de vous.",
     "quickLinks": "Liens Rapides",
     "ourServices": "Nos Services",
     "contactUs": "Contactez-nous",
     "address": "Adresse",
-    "addressValue": "Tout le Maroc",
+    "addressValue": "Aéroport Rabat-Salé",
     "phone": "Téléphone",
     "email": "Email",
     "hours": "Horaires",

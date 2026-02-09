@@ -5,6 +5,7 @@ import Services from './components/Services'
 import Pricing from './components/Pricing'
 import About from './components/About'
 import Contact from './components/Contact'
+import ShareSection from './components/ShareSection'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 import WelcomeAssistant from './components/WelcomeAssistant'
@@ -35,6 +36,7 @@ function App() {
         <Navbar />
         <Hero />
         <About />
+        <ShareSection />
         <Services />
         <Pricing />
         <Contact />

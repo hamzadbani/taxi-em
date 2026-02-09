@@ -58,7 +58,22 @@
 }
 
 .about-seo-brief {
+    margin-bottom: 0.75rem;
+}
+
+.about-seo-links {
     margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.about-seo-links a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.about-seo-links a:hover {
+    text-decoration: underline;
 }
 
 .about-seo-details {

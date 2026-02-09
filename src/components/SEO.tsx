@@ -28,18 +28,18 @@ const SEO = () => {
         // SEO content (aligned with "transport de luxe Maroc" / Apexia-style ranking)
         const seoContent = {
             fr: {
-                title: 'EM Taxi | Voitures de luxe avec chauffeur | Transport touristique | Casablanca | Marrakech | Rabat | Maroc',
-                description: 'Service de transport de luxe au Maroc depuis 2009. Chauffeur privé, voitures Mercedes & BMW. Transferts aéroport, transport touristique, affaires et événements. Casablanca, Marrakech, Rabat. Réservez 24/7.',
+                title: 'EM Taxi | Chauffeur privé & voitures de luxe | Maroc',
+                description: 'Chauffeur privé et voitures de luxe au Maroc. Aéroport, transport touristique. Réservez 24/7.',
                 keywords: 'transport de luxe maroc, services de transport de luxe au maroc, voitures de luxe avec chauffeur, chauffeur privé maroc, transport touristique maroc, transfert aéroport casablanca, taxi aéroport maroc, navette aéroport, Mercedes chauffeur maroc, réservation chauffeur privé, VIP transport maroc, Casablanca Marrakech Rabat',
             },
             en: {
-                title: 'EM Taxi | Luxury Cars with Chauffeur | Tourist Transport | Casablanca | Marrakech | Rabat | Morocco',
-                description: 'Luxury transport service in Morocco since 2009. Private chauffeur, Mercedes & BMW. Airport transfers, tourist transport, business and events. Casablanca, Marrakech, Rabat. Book 24/7.',
+                title: 'EM Taxi | Private Chauffeur & Luxury Cars | Morocco',
+                description: 'Private chauffeur and luxury cars in Morocco. Airport, tourist transport. Book 24/7.',
                 keywords: 'luxury transport morocco, luxury chauffeur service morocco, private chauffeur morocco, tourist transport morocco, airport transfer casablanca, taxi airport morocco, Mercedes chauffeur morocco, VIP transport morocco, Casablanca Marrakech Rabat',
             },
             ar: {
-                title: 'EM Taxi | سيارات فاخرة مع سائق | نقل سياحي | الدار البيضاء | مراكش | الرباط | المغرب',
-                description: 'خدمة نقل فاخر في المغرب منذ 2009. سائق خاص، مرسيدس وبي إم دبليو. نقل المطار، النقل السياحي. الدار البيضاء، مراكش، الرباط. حجز 24/7.',
+                title: 'EM Taxi | سائق خاص وسيارات فاخرة | المغرب',
+                description: 'سائق خاص وسيارات فاخرة في المغرب. مطار، نقل سياحي. حجز 24/7.',
                 keywords: 'نقل فاخر المغرب, خدمات نقل فاخر المغرب, سيارات فاخرة مع سائق, سائق خاص المغرب, نقل سياحي المغرب, نقل مطار الدار البيضاء, تاكسي مطار المغرب, مرسيدس سائق المغرب, الدار البيضاء مراكش الرباط',
             },
         };
@@ -85,7 +85,8 @@ const SEO = () => {
         address: {
             '@type': 'PostalAddress',
             addressCountry: 'MA',
-            addressLocality: 'Morocco',
+            addressLocality: 'Rabat',
+            streetAddress: 'Rabat-Salé Airport',
         },
         geo: {
             '@type': 'GeoCoordinates',

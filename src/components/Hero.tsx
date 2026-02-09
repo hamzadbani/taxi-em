@@ -74,6 +74,16 @@ const Hero = () => {
                         {t('hero.ctaPricing')}
                     </a>
                 </div>
+                <p className="hero-learn-more">
+                    {t('hero.learnMore')}{' '}
+                    <a href="#services">{t('navbar.services')}</a>
+                    {' · '}
+                    <a href="#tarifs">{t('navbar.pricing')}</a>
+                    {' · '}
+                    <a href="#apropos">{t('navbar.about')}</a>
+                    {' · '}
+                    <a href="#contact">{t('navbar.contact')}</a>
+                </p>
             </div>
         </section>
     );

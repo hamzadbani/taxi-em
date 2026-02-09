@@ -1,6 +1,7 @@
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin, Twitter, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import ObfuscatedEmail, { CONTACT_EMAIL_ENCODED, ObfuscatedEmailDisplay } from './ObfuscatedEmail';
+import ShareButtons from './ShareButtons';
 import logo from '../assets/logo.png';
 import paypalLogo from '../assets/paypal.png';
 import payoneerLogo from '../assets/payonner.png';
@@ -56,15 +57,6 @@ const Footer = () => {
         { icon: Facebook, href: '#', label: 'Facebook' },
         { icon: Instagram, href: '#', label: 'Instagram' },
         { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    ];
-
-    const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://em-taxi.com/';
-    const shareText = 'EM Taxi - Chauffeur Privé & Transport Premium Maroc';
-    const shareLinks = [
-        { icon: Twitter, href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`, label: 'Twitter' },
-        { icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, label: 'Facebook' },
-        { icon: Linkedin, href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`, label: 'LinkedIn' },
-        { icon: MessageCircle, href: `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`, label: 'WhatsApp' },
     ];
 
     return (
@@ -158,23 +150,7 @@ const Footer = () => {
                 {/* Share this page */}
                 <div className="footer-share">
                     <h4 className="footer-share-title">{t('footer.share')}</h4>
-                    <div className="footer-share-buttons">
-                        {shareLinks.map((item) => {
-                            const IconComponent = item.icon;
-                            return (
-                                <a
-                                    key={item.label}
-                                    href={item.href}
-                                    className="footer-share-btn"
-                                    aria-label={item.label === 'Twitter' ? t('footer.shareTwitter') : item.label === 'Facebook' ? t('footer.shareFacebook') : item.label === 'LinkedIn' ? t('footer.shareLinkedIn') : t('footer.shareWhatsApp')}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <IconComponent size={20} />
-                                </a>
-                            );
-                        })}
-                    </div>
+                    <ShareButtons className="footer-share-buttons" />
                 </div>
 
                 {/* Payment Methods */}
