@@ -336,6 +336,36 @@
     margin: 0;
 }
 
+/* Google Maps embed */
+.contact-map-wrapper {
+    margin-top: 1rem;
+}
+
+.contact-map-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contact-map-embed {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.contact-map-embed iframe {
+    display: block;
+    width: 100%;
+    height: 280px;
+    min-height: 200px;
+}
+
 /* Email CTA Box */
 .contact-email-cta {
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
