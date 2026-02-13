@@ -1,15 +1,23 @@
-# 301 redirects for SEO: canonical host + HTTPS
+# Canonical URL: https://em-taxi.com/
+# All four variants redirect here (301 permanent):
+#   http://em-taxi.com      -> https://em-taxi.com/
+#   http://www.em-taxi.com  -> https://em-taxi.com/
+#   https://www.em-taxi.com -> https://em-taxi.com/
+#   https://em-taxi.com     -> no redirect (canonical)
+#
 # Charset in HTTP response (fixes "charset encoding missing in HTTP header")
 AddDefaultCharset UTF-8
 
 RewriteEngine On
 RewriteBase /
 
-# Force HTTPS (301 permanent)
+# 1) Force HTTPS (301). Handles: http -> https (for both www and non-www).
+#    If behind a proxy, server may see HTTP; use X-Forwarded-Proto when set.
 RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Canonical host: redirect www to non-www (301 permanent)
+# 2) Force non-www (301). Handles: https://www.em-taxi.com -> https://em-taxi.com/
 RewriteCond %{HTTP_HOST} ^www\.em-taxi\.com [NC]
 RewriteRule ^ https://em-taxi.com%{REQUEST_URI} [L,R=301]
 

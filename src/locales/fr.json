@@ -4,6 +4,7 @@
     "services": "Services",
     "pricing": "Tarifs",
     "about": "À propos",
+    "reviews": "Avis",
     "contact": "Contact",
     "call": "Appeler"
   },
@@ -141,6 +142,22 @@
         "description": "Des milliers de clients satisfaits et des avis 5 étoiles constants témoignent de notre excellence."
       }
     }
+  },
+  "reviews": {
+    "label": "AVIS CLIENTS",
+    "title": "Ce Que Disent",
+    "titleHighlight": "Nos Clients",
+    "subtitle": "Découvrez les avis Google de nos clients. Réservez en confiance.",
+    "loading": "Chargement des avis…",
+    "noReviews": "Les avis seront affichés ici une fois l’API configurée.",
+    "seeOnGoogle": "Voir les avis sur Google",
+    "seeOnGoogleA11y": "Voir tous les avis sur Google Maps (nouvelle fenêtre)",
+    "writeReview": "Laisser un avis",
+    "writeReviewA11y": "Laisser un avis sur Google (nouvelle fenêtre)",
+    "qrAlt": "QR code pour laisser un avis sur Google — EM Taxi Maroc",
+    "qrCaption": "Scannez pour laisser un avis sur Google",
+    "disclaimer": "Avis Google — EM Taxi Maroc. Les avis sont gérés par Google.",
+    "ariaLabel": "Avis clients Google — EM Taxi"
   },
   "contact": {
     "label": "CONTACTEZ-NOUS",

@@ -4,6 +4,7 @@
     "services": "الخدمات",
     "pricing": "الأسعار",
     "about": "من نحن",
+    "reviews": "الآراء",
     "contact": "اتصل بنا",
     "call": "اتصل"
   },
@@ -140,6 +141,22 @@
         "description": "آلاف العملاء الراضين والمراجعات المستمرة بـ 5 نجوم تشهد على تميزنا."
       }
     }
+  },
+  "reviews": {
+    "label": "آراء العملاء",
+    "title": "ما يقوله",
+    "titleHighlight": "عملاؤنا",
+    "subtitle": "اطّلع على آراء عملائنا على Google. احجز بثقة.",
+    "loading": "جاري تحميل الآراء…",
+    "noReviews": "ستظهر الآراء هنا بعد إعداد واجهة API.",
+    "seeOnGoogle": "عرض الآراء على Google",
+    "seeOnGoogleA11y": "عرض كل الآراء على خرائط Google (نافذة جديدة)",
+    "writeReview": "كتابة رأي",
+    "writeReviewA11y": "كتابة رأي على Google (نافذة جديدة)",
+    "qrAlt": "رمز QR لكتابة رأي على Google — EM Taxi Maroc",
+    "qrCaption": "امسح للكتابة رأيًا على Google",
+    "disclaimer": "آراء Google — EM Taxi Maroc. الآراء تُدار بواسطة Google.",
+    "ariaLabel": "آراء عملاء Google — EM Taxi"
   },
   "contact": {
     "label": "اتصل بنا",

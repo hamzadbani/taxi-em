@@ -19,6 +19,7 @@ This document serves as a comprehensive guide for maintaining and improving SEO 
 10. [Testing & Validation](#testing--validation)
 11. [Bot Protection & Crawler Access](#-bot-protection--crawler-access)
 12. [Why Pages Aren’t Indexed](#-why-pages-arent-indexed)
+13. [External factors & backlinks](#-external-factors--backlinks)
 
 ---
 
@@ -575,7 +576,15 @@ The project already has a `public/robots.txt` that **allows** all crawlers and e
 | **Redirect chain or loop** | Ensure redirects (e.g. HTTP→HTTPS, www→non-www) are simple and not looping. |
 | **Soft 404** | Don't return 200 for "page not found"; use 404 or SPA fallback (this project has a custom 404). |
 
-### 4. Google chose not to index (quality / duplicate)
+### 4. Page with redirect
+
+| Cause | What to do |
+|-------|------------|
+| **HTTP → HTTPS** or **www → non-www** (301) | **Expected.** This site redirects `http://em-taxi.com`, `https://www.em-taxi.com` to the canonical `https://em-taxi.com/`. Search Console lists those *redirecting* URLs as "Page with redirect" (not indexed); the **destination** URL is what gets indexed. No fix needed. |
+| **Sitemap listed only canonical** | The sitemap should list only `https://em-taxi.com/` (and language variants). Do not submit `http://` or `www` URLs in the sitemap so Google discovers the canonical first. |
+| **Trailing slash** | If your host redirects `em-taxi.com` ↔ `em-taxi.com/`, one will show as redirect. Stick to one (this site uses `https://em-taxi.com/` with trailing slash in canonical). |
+
+### 5. Google chose not to index (quality / duplicate)
 
 | Cause | What to do |
 |-------|------------|
@@ -583,7 +592,7 @@ The project already has a `public/robots.txt` that **allows** all crawlers and e
 | **Duplicate content** | Use a single **canonical** URL (this site uses `https://em-taxi.com/`). Avoid duplicate titles/descriptions across URLs. |
 | **Thin or low-value content** | Add clear, useful content and a clear purpose for the page. |
 
-### 5. Single-page app (SPA) specifics (em-taxi.com)
+### 6. Single-page app (SPA) specifics (em-taxi.com)
 
 - **One main URL:** The site is a SPA; the main indexable URL is the homepage. Ensure **index.html** is served for `/` and that the server sends the same HTML for client-side routes (SPA fallback) so crawlers get the app.
 - **Sitemap:** `public/sitemap.xml` should list the main URL(s). Submit it in Search Console → Sitemaps.
@@ -600,6 +609,40 @@ The project already has a `public/robots.txt` that **allows** all crawlers and e
 7. [ ] **Content** – Page has clear, useful content and a proper title/description.
 
 If the issue persists, check **Search Console → Indexing → Pages**: it will show the reason (e.g. Crawled – currently not indexed, Discovered – currently not indexed, Blocked by robots.txt).
+
+---
+
+## 🔗 External factors & backlinks
+
+**Backlinks** are links from other websites pointing to your site (e.g. to `https://em-taxi.com`). They are an “external” SEO factor: you cannot create them by changing your own code. Quality tools may report “only a few backlinks” or “only 1 referring domain” — that is expected for a new or small site and improves over time when others link to you.
+
+### Why backlinks matter
+
+- Search engines use them as a trust and relevance signal.
+- More quality backlinks from different domains and IPs generally help visibility.
+- You cannot “add backlinks” in your HTML; other sites must choose to link to you.
+
+### How to gain more backlinks (actionable list)
+
+| Action | Description |
+|--------|-------------|
+| **Google Business Profile** | Ensure your [EM Taxi Maroc](https://www.google.com/maps/place/EM+Taxi+Maroc) listing has the website URL. Google counts as a referring domain. |
+| **Directories & tourism** | Submit the site to trusted directories: transport/taxi directories, Morocco tourism portals, Rabat/Casablanca/Marrakech business or travel listings. Prefer sites that allow a real link to your homepage. |
+| **Partner & B2B** | Ask hotels, travel agencies, event planners, or corporate clients you work with to add “Transport: EM Taxi” with a link on their site (partners page, “services” or “getting here”). |
+| **Press & local** | Local news, “best taxi / chauffeur in Rabat” articles, or event coverage that mention EM Taxi and link to em-taxi.com. |
+| **Social & review platforms** | Keep the link in your Google Maps listing, and on any Facebook page, TripAdvisor, or other profiles that allow a website field. |
+| **Content others can cite** | Useful, unique content (e.g. “Transferts aéroport Rabat-Salé”, “Transport luxe Maroc”) can attract natural links from blogs or travel sites. |
+
+### What to avoid
+
+- **Buying links or link schemes** — can lead to penalties.
+- **Spam directories or link farms** — low value and can hurt trust.
+- Expecting backlinks to appear from code changes — they come from other websites only.
+
+### Monitoring
+
+- **Google Search Console** → Links: shows who links to your site (domains and sample URLs).
+- Third-party tools (e.g. Ahrefs, Moz, Semrush) show referring domains and backlink counts; “only 1 referring domain” or “few backlinks” is normal at first and should grow as you apply the actions above.
 
 ---
 

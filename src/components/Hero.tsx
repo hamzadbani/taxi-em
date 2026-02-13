@@ -66,13 +66,15 @@ const Hero = () => {
                     <h1 className="hero-title">{t('hero.title')}<br className="hero-title-br" />{t('hero.titleLine2')}</h1>
                 </header>
 
-                <div className="hero-cta">
-                    <a href="#contact" className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi Touristique`}>
-                        {t('hero.cta')}
-                    </a>
-                    <a href="#tarifs" className="hero-cta-secondary">
-                        {t('hero.ctaPricing')}
-                    </a>
+                <div className="hero-right">
+                    <div className="hero-cta">
+                        <a href="#contact" className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi Touristique`}>
+                            {t('hero.cta')}
+                        </a>
+                        <a href="#tarifs" className="hero-cta-secondary">
+                            {t('hero.ctaPricing')}
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>

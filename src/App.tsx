@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import Services from './components/Services'
 import Pricing from './components/Pricing'
 import About from './components/About'
+import Reviews from './components/Reviews'
 import Contact from './components/Contact'
 import ShareSection from './components/ShareSection'
 import Footer from './components/Footer'
@@ -14,6 +15,10 @@ import AOS from 'aos'
 import './App.css'
 
 function App() {
+  useEffect(() => {
+    document.body.classList.add('js-loaded');
+  }, []);
+
   useEffect(() => {
     // Load AOS CSS asynchronously to avoid render-blocking (SEO)
     import('aos/dist/aos.css').then(() => {
@@ -36,6 +41,7 @@ function App() {
         <Navbar />
         <Hero />
         <About />
+        <Reviews />
         <ShareSection />
         <Services />
         <Pricing />

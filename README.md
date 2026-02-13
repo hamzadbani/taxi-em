@@ -17,6 +17,7 @@ A modern, responsive website for EM Taxi Touristique - a premium luxury transpor
   - Services showcase
   - Pricing packages (Standard, Business, Premium)
   - About us with company information
+  - **Google reviews** — links to [EM Taxi Maroc on Google Maps](https://www.google.com/maps/place/EM+Taxi+Maroc/@33.7651126,-7.254083,17z); optional: show review snippets via Places API
   - Contact form and information
   - Footer with quick links
 
@@ -63,6 +64,22 @@ npm run dev
 ```
 
 4. Open your browser and navigate to `http://localhost:5173`
+
+### Optional: Show Google review snippets on the Reviews section
+
+The Reviews section always shows buttons to **see reviews on Google** and **leave a review**. To also display the latest Google reviews on the page:
+
+1. Create a [Google Cloud project](https://console.cloud.google.com/) and enable **Places API (New)**.
+2. Create an API key and restrict it (e.g. by HTTP referrer to your domain).
+3. Get your **Place ID** (e.g. via [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) or the Places API).
+4. Add to your `.env` (do not commit this file):
+
+   ```env
+   VITE_GOOGLE_PLACES_API_KEY=your_api_key_here
+   VITE_GOOGLE_PLACE_ID=your_place_id_here
+   ```
+
+5. Restart the dev server. The Reviews section will fetch and show up to 5 reviews from Google.
 
 ## 🚀 Available Scripts
 

@@ -7,9 +7,9 @@
   <link rel="apple-touch-icon" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary Meta Tags (inspired by top-ranking "transport de luxe Maroc" format) -->
-  <title>EM Taxi | Chauffeur privé & voitures de luxe | Maroc</title>
-  <meta name="title" content="EM Taxi | Chauffeur privé & voitures de luxe | Maroc" />
+  <!-- Primary Meta Tags (aligned with H1 and main content) -->
+  <title>EM Taxi | Voitures de luxe avec chauffeur — Aéroport Rabat-Salé | Maroc</title>
+  <meta name="title" content="EM Taxi | Voitures de luxe avec chauffeur — Aéroport Rabat-Salé | Maroc" />
   <meta name="description"
     content="Chauffeur privé et voitures de luxe au Maroc. Aéroport, transport touristique. Réservez 24/7." />
   <meta name="keywords"
@@ -31,7 +31,7 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://em-taxi.com/" />
-  <meta property="og:title" content="EM Taxi | Chauffeur privé & voitures de luxe | Maroc" />
+  <meta property="og:title" content="EM Taxi | Voitures de luxe avec chauffeur — Aéroport Rabat-Salé | Maroc" />
   <meta property="og:description"
     content="Chauffeur privé et voitures de luxe au Maroc. Aéroport, transport touristique. Réservez 24/7." />
   <meta property="og:image" content="https://em-taxi.com/logo.png" />
@@ -43,7 +43,7 @@
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://em-taxi.com/" />
-  <meta property="twitter:title" content="EM Taxi | Chauffeur privé & voitures de luxe | Maroc" />
+  <meta property="twitter:title" content="EM Taxi | Voitures de luxe avec chauffeur — Aéroport Rabat-Salé | Maroc" />
   <meta property="twitter:description"
     content="Chauffeur privé et voitures de luxe au Maroc. Aéroport, transport touristique. Réservez 24/7." />
   <meta property="twitter:image" content="https://em-taxi.com/logo.png" />
@@ -54,6 +54,10 @@
   <!-- Additional SEO -->
   <meta name="theme-color" content="#ff6b35" />
   <link rel="canonical" href="https://em-taxi.com/" />
+  <!-- Hide static SEO content when React app has loaded (crawlers still see this HTML) -->
+  <style>
+    body.js-loaded .static-seo-content { display: none !important; }
+  </style>
 
   <!-- Google Analytics (GA4): replace G-XXXXXXXXXX with your Measurement ID -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -72,22 +76,38 @@
 </head>
 
 <body>
-  <h1 class="sr-only">Voitures de luxe avec chauffeur — Aéroport Rabat-Salé</h1>
+  <!-- Static content for crawlers and no-JS users: 250+ words, H1 and title keywords, paragraphs. Hidden when React loads. -->
+  <main id="static-content" class="static-seo-content" style="max-width:800px;margin:2rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;line-height:1.7;color:#333;">
+    <h1>Voitures de luxe avec chauffeur — Aéroport Rabat-Salé</h1>
+    <nav aria-label="Navigation principale" style="margin-bottom:1.5rem;">
+      <p style="margin:0 0 0.5rem;font-weight:600;">Navigation :</p>
+      <p style="margin:0;font-size:0.95rem;">
+        <a href="https://em-taxi.com/#accueil">Accueil</a> ·
+        <a href="https://em-taxi.com/#apropos">À propos</a> ·
+        <a href="https://em-taxi.com/#avis">Avis clients</a> ·
+        <a href="https://em-taxi.com/#services">Services</a> ·
+        <a href="https://em-taxi.com/#tarifs">Tarifs</a> ·
+        <a href="https://em-taxi.com/#partager">Partager</a> ·
+        <a href="https://em-taxi.com/#contact">Contact</a>
+      </p>
+    </nav>
+    <p><strong>EM Taxi</strong> propose des <strong>voitures de luxe avec chauffeur</strong> au <strong>Maroc</strong> depuis 2009, avec prise en charge à l'<strong>aéroport Rabat-Salé</strong> et dans tout le royaume. Notre <a href="https://em-taxi.com/#services">service de transport touristique</a> et professionnel couvre Casablanca, Marrakech, Rabat et les principales villes du Maroc.</p>
+    <p>Nous mettons à votre disposition une flotte de véhicules haut de gamme Mercedes et BMW, avec chauffeur privé professionnel. Que ce soit pour un <a href="https://em-taxi.com/#services">transfert aéroport</a>, un déplacement d'affaires ou un événement spécial, EM Taxi assure un transport confortable, ponctuel et discret partout au Maroc.</p>
+    <p>Le transport touristique est l'une de nos spécialités. Découvrez le Maroc en voitures de luxe avec chauffeur : visites, circuits, navettes entre Casablanca, Marrakech et Rabat. Consultez nos <a href="https://em-taxi.com/#tarifs">tarifs</a> et notre <a href="https://em-taxi.com/#apropos">à propos</a> pour en savoir plus. Découvrez aussi les <a href="https://em-taxi.com/#avis">avis de nos clients</a>.</p>
+    <p>Pour les transferts aéroport, nous assurons la prise en charge et la dépose à l'aéroport Mohammed V de Casablanca, à l'aéroport de Marrakech-Menara et à l'<strong>aéroport Rabat-Salé</strong>. Suivi de vol inclus pour une parfaite ponctualité. Idéal pour les voyageurs en transit ou en séjour au Maroc.</p>
+    <p>Les professionnels et entreprises font également appel à EM Taxi pour le transport de dirigeants, les réunions et les événements corporatifs. Berlines executive Mercedes Classe S et BMW Série 7, confort et confidentialité garantis sur tout le territoire marocain.</p>
+    <p>Pour vos événements privés — mariages, anniversaires, occasions spéciales — nous proposons des formules sur mesure en voitures de luxe avec chauffeur. Élégance et fiabilité pour vos moments importants. EM Taxi s'engage à respecter vos délais et vos attentes.</p>
+    <p>EM Taxi, c'est une équipe de chauffeurs expérimentés, des véhicules entretenus selon les plus hauts standards et un engagement qualité. <a href="https://em-taxi.com/#contact">Réservation</a> par téléphone 24h/24 et 7j/7, ou via notre <a href="https://em-taxi.com/#contact">formulaire de contact</a>. Devis personnalisé possible pour les trajets longue distance et les forfaits horaires au Maroc.</p>
+    <p>Choisir EM Taxi, c'est opter pour la sérénité, le confort et le professionnalisme. Votre partenaire chauffeur privé et transport de luxe à Casablanca, Marrakech, Rabat et dans tout le Maroc. Voitures de luxe avec chauffeur et aéroport Rabat-Salé : une référence depuis 2009.</p>
+    <p><strong>En savoir plus :</strong> <a href="https://em-taxi.com/#accueil">Accueil</a> · <a href="https://em-taxi.com/#apropos">À propos</a> · <a href="https://em-taxi.com/#avis">Avis</a> · <a href="https://em-taxi.com/#services">Services</a> · <a href="https://em-taxi.com/#tarifs">Tarifs</a> · <a href="https://em-taxi.com/#partager">Partager</a> · <a href="https://em-taxi.com/#contact">Contact</a></p>
+    <p><strong>Réserver ou nous joindre :</strong> <a href="https://em-taxi.com/#contact">Formulaire de contact</a> · <a href="https://em-taxi.com/#tarifs">Voir les tarifs</a> · <a href="tel:+212762728706">Appeler le 06 72 72 87 06</a></p>
+    <p><strong>Liens externes :</strong> Retrouvez-nous sur <a href="https://www.google.com/maps/place/EM+Taxi+Maroc/@33.7651126,-7.254083,17z" target="_blank" rel="noopener noreferrer">Google Maps</a> (avis clients et itinéraire). Informations sur les aéroports du Maroc : <a href="https://www.onda.ma/fr" target="_blank" rel="noopener noreferrer">ONDA – Office national des aéroports</a>. Tourisme au Maroc : <a href="https://www.visitmorocco.com/fr" target="_blank" rel="noopener noreferrer">Visit Morocco</a>.</p>
+    <p><strong>Partager cette page :</strong> <a href="https://www.facebook.com/sharer/sharer.php?u=https://em-taxi.com/" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://twitter.com/intent/tweet?url=https://em-taxi.com/&text=EM%20Taxi%20-%20Chauffeur%20Priv%C3%A9%20%26%20Transport%20Premium%20Maroc" target="_blank" rel="noopener noreferrer">Twitter / X</a> · <a href="https://wa.me/?text=EM%20Taxi%20-%20Chauffeur%20Priv%C3%A9%20%26%20Transport%20Premium%20Maroc%20https://em-taxi.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://em-taxi.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://t.me/share/url?url=https://em-taxi.com/&text=EM%20Taxi%20-%20Chauffeur%20Priv%C3%A9%20%26%20Transport%20Premium%20Maroc" target="_blank" rel="noopener noreferrer">Telegram</a></p>
+    <p><a href="tel:+212762728706">Appeler le 06 72 72 87 06</a></p>
+  </main>
   <div id="root"></div>
-  <!-- Contenu statique pour crawlers et visiteurs sans JavaScript (SEO, accessibilité) -->
   <noscript>
-    <main id="static-content" style="max-width:800px;margin:2rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;line-height:1.7;color:#333;">
-      <p>EM Taxi propose des <strong>voitures de luxe avec chauffeur</strong> au Maroc depuis 2009. Notre <a href="#services">service de transport touristique</a> et professionnel couvre Casablanca, Marrakech, Rabat et les principales villes du royaume.</p>
-      <p>Nous mettons à votre disposition une flotte de véhicules haut de gamme Mercedes et BMW, avec chauffeur privé professionnel. Que ce soit pour un transfert aéroport, un déplacement d'affaires ou un événement spécial, EM Taxi assure un transport confortable, ponctuel et discret.</p>
-      <p>Le transport touristique est l'une de nos spécialités. Découvrez le Maroc en <strong>voitures de luxe avec chauffeur</strong> : visites, circuits, navettes entre Casablanca, Marrakech et Rabat. Consultez nos <a href="#tarifs">tarifs</a> et notre <a href="#apropos">à propos</a> pour en savoir plus.</p>
-      <p>Pour les transferts aéroport, nous assurons la prise en charge et la dépose à l'aéroport Mohammed V de Casablanca, à l'aéroport de Marrakech-Menara et à l'aéroport de Rabat-Salé. Suivi de vol inclus pour une parfaite ponctualité.</p>
-      <p>Les professionnels et entreprises font également appel à EM Taxi pour le transport de dirigeants, les réunions et les événements corporatifs. Berlines executive Mercedes Classe S et BMW Série 7, confort et confidentialité garantis.</p>
-      <p>Pour vos événements privés — mariages, anniversaires, occasions spéciales — nous proposons des formules sur mesure en voitures de luxe avec chauffeur. Élégance et fiabilité pour vos moments importants.</p>
-      <p>EM Taxi, c'est une équipe de chauffeurs expérimentés, des véhicules entretenus selon les plus hauts standards et un engagement qualité. Réservation par téléphone 24h/24 et 7j/7, ou via notre <a href="#contact">formulaire de contact</a>. Devis personnalisé possible pour les trajets longue distance et les forfaits horaires.</p>
-      <p>Choisir EM Taxi, c'est opter pour la sérénité, le confort et le professionnalisme. Votre partenaire chauffeur privé et transport de luxe à Casablanca, Marrakech, Rabat et dans tout le Maroc.</p>
-      <p><strong>En savoir plus :</strong> <a href="#accueil">Accueil</a> · <a href="#apropos">À propos</a> · <a href="#services">Services</a> · <a href="#tarifs">Tarifs</a> · <a href="#contact">Contact</a></p>
-      <p><a href="tel:+212762728706">Appeler le 06 72 72 87 06</a></p>
-    </main>
+    <p style="max-width:800px;margin:2rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;">JavaScript est désactivé. Le contenu principal est affiché ci-dessus. <a href="tel:+212762728706">06 72 72 87 06</a></p>
   </noscript>
   <script type="module" src="./src/main.tsx"></script>
 </body>

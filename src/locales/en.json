@@ -4,6 +4,7 @@
     "services": "Services",
     "pricing": "Pricing",
     "about": "About",
+    "reviews": "Reviews",
     "contact": "Contact",
     "call": "Call"
   },
@@ -141,6 +142,22 @@
         "description": "Thousands of satisfied customers and consistent 5-star reviews attest to our excellence."
       }
     }
+  },
+  "reviews": {
+    "label": "CUSTOMER REVIEWS",
+    "title": "What Our",
+    "titleHighlight": "Clients Say",
+    "subtitle": "See what our customers say on Google. Book with confidence.",
+    "loading": "Loading reviews…",
+    "noReviews": "Reviews will appear here once the API is set up.",
+    "seeOnGoogle": "See reviews on Google",
+    "seeOnGoogleA11y": "See all reviews on Google Maps (new window)",
+    "writeReview": "Leave a review",
+    "writeReviewA11y": "Leave a review on Google (new window)",
+    "qrAlt": "QR code to leave a review on Google — EM Taxi Maroc",
+    "qrCaption": "Scan to leave a review on Google",
+    "disclaimer": "Google reviews — EM Taxi Maroc. Reviews are managed by Google.",
+    "ariaLabel": "Google customer reviews — EM Taxi"
   },
   "contact": {
     "label": "CONTACT US",
