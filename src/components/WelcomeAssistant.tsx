@@ -18,16 +18,15 @@ const WelcomeAssistant = () => {
             setIsVisible(true);
         }, 1500);
 
-        // Hide the assistant after 20 seconds
-        const hideTimer = setTimeout(() => {
-            setIsHidden(true);
-        }, 20000);
-
-        return () => {
-            clearTimeout(showTimer);
-            clearTimeout(hideTimer);
-        };
+        return () => clearTimeout(showTimer);
     }, []);
+
+    useEffect(() => {
+        if (!isVisible) return;
+        // Hide the assistant 5 seconds after it appears
+        const hideTimer = setTimeout(() => setIsHidden(true), 5000);
+        return () => clearTimeout(hideTimer);
+    }, [isVisible]);
 
     // Reset typing when language changes
     useEffect(() => {

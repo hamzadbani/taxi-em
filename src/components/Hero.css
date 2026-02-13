@@ -81,7 +81,7 @@
     font-weight: 600;
     letter-spacing: 3px;
     text-transform: uppercase;
-    margin: 0 0 1.5rem 0;
+    margin: 2rem 0 1.5rem 0;
     animation: fadeInUp 1s ease 0.3s forwards;
     opacity: 0;
     word-wrap: break-word;
@@ -90,7 +90,7 @@
 
 .hero-title {
     color: #ffffff;
-    font-size: 4rem;
+    font-size: 2.75rem;
     font-weight: 700;
     line-height: 1.25;
     margin: 0;
@@ -197,7 +197,7 @@
     }
 
     .hero-title {
-        font-size: 3.5rem;
+        font-size: 2.5rem;
     }
 
     .hero-cta {
@@ -227,7 +227,7 @@
     }
 
     .hero-title {
-        font-size: 3rem;
+        font-size: 2.25rem;
         line-height: 1.1;
         text-align: center;
     }
@@ -268,12 +268,13 @@
     }
 
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2rem;
     }
 
     .hero-subtitle {
         font-size: 0.8rem;
         letter-spacing: 1.8px;
+        margin-top: 1.5rem;
         margin-bottom: 1rem;
     }
 
@@ -298,13 +299,14 @@
     }
 
     .hero-title {
-        font-size: 2.25rem;
+        font-size: 1.75rem;
         line-height: 1.15;
     }
 
     .hero-subtitle {
         font-size: 0.75rem;
         letter-spacing: 1.5px;
+        margin-top: 1.25rem;
         margin-bottom: 1rem;
     }
 
@@ -332,13 +334,14 @@
     }
 
     .hero-title {
-        font-size: 1.85rem;
+        font-size: 1.5rem;
         line-height: 1.2;
     }
 
     .hero-subtitle {
         font-size: 0.7rem;
         letter-spacing: 1.2px;
+        margin-top: 1rem;
         margin-bottom: 0.875rem;
     }
 
@@ -366,12 +369,13 @@
     }
 
     .hero-title {
-        font-size: 1.6rem;
+        font-size: 1.35rem;
     }
 
     .hero-subtitle {
         font-size: 0.65rem;
         letter-spacing: 1px;
+        margin-top: 0.875rem;
         margin-bottom: 0.75rem;
     }
 

@@ -633,6 +633,18 @@ If the issue persists, check **Search Console → Indexing → Pages**: it will 
 | **Social & review platforms** | Keep the link in your Google Maps listing, and on any Facebook page, TripAdvisor, or other profiles that allow a website field. |
 | **Content others can cite** | Useful, unique content (e.g. “Transferts aéroport Rabat-Salé”, “Transport luxe Maroc”) can attract natural links from blogs or travel sites. |
 
+### Quick checklist — improve "weak" backlink activity
+
+Do these first; they don't require code and directly add or encourage backlinks:
+
+1. [ ] **Google Business** — In [Google Business Profile](https://business.google.com) for EM Taxi Maroc, set **Website** to `https://em-taxi.com`. Google then counts as a referring domain.
+2. [ ] **Facebook / TripAdvisor** — If you have a business page, add the website link in the profile. Each platform that links to you is an extra referring domain.
+3. [ ] **2–3 directories** — Submit `https://em-taxi.com` to 2–3 serious directories (e.g. one taxi/transport directory, one Morocco tourism or "things to do" list). Prefer sites that allow a real link and are relevant.
+4. [ ] **2–3 partners** — Email or call 2–3 hotels, travel agencies, or event partners. Ask for a line like "Transport / Navette : [EM Taxi](https://em-taxi.com)" on their "Services", "Partenaires" or "Comment nous rejoindre" page.
+5. [ ] **Search Console** — In [Google Search Console](https://search.google.com/search-console) → **Links**, check "External links" and "Top linking sites" after a few weeks to see new referring domains.
+
+Domain strength and page strength in tools will improve as more quality sites link to you. You cannot change these metrics from your codebase.
+
 ### What to avoid
 
 - **Buying links or link schemes** — can lead to penalties.

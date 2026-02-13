@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './ScrollProgress.css';
 
 const ScrollProgress = () => {
@@ -19,7 +19,7 @@ const ScrollProgress = () => {
         <div className="scroll-progress-container">
             <div
                 className="scroll-progress-bar"
-                style={{ width: `${scrollProgress}%` }}
+                style={{ ['--scroll-pct']: `${scrollProgress}%` } as React.CSSProperties}
             />
         </div>
     );

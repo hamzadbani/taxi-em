@@ -91,8 +91,9 @@ const Reviews = () => {
         )}
 
         {!loading && reviews.length > 0 && (
-          <div className="reviews-grid" data-aos="fade-up">
-            {reviews.map((review, index) => (
+          <div className="reviews-grid-wrapper">
+            <div className="reviews-grid" data-aos="fade-up">
+              {reviews.map((review, index) => (
               <article
                 key={index}
                 className="review-card"
@@ -121,7 +122,8 @@ const Reviews = () => {
                   )}
                 </footer>
               </article>
-            ))}
+              ))}
+            </div>
           </div>
         )}
 
