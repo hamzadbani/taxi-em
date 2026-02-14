@@ -8,6 +8,7 @@ const Pricing = () => {
     const pricingPlans = [
         {
             id: 1,
+            slug: 'standard',
             name: t('pricing.standard.name'),
             description: t('pricing.standard.description'),
             category: t('pricing.standard.category'),
@@ -18,11 +19,12 @@ const Pricing = () => {
                 t('pricing.features.chargers'),
                 t('pricing.features.passengers3'),
             ],
-            buttonText: t('pricing.button'),
+            buttonText: t('pricing.buttonStandard'),
             highlighted: false,
         },
         {
             id: 2,
+            slug: 'business',
             name: t('pricing.business.name'),
             badge: t('pricing.business.badge'),
             description: t('pricing.business.description'),
@@ -34,11 +36,12 @@ const Pricing = () => {
                 t('pricing.features.privacy'),
                 t('pricing.features.passengers3')
             ],
-            buttonText: t('pricing.button'),
+            buttonText: t('pricing.buttonBusiness'),
             highlighted: true,
         },
         {
             id: 3,
+            slug: 'premium',
             name: t('pricing.premium.name'),
             description: t('pricing.premium.description'),
             category: t('pricing.premium.category'),
@@ -50,7 +53,7 @@ const Pricing = () => {
                 t('pricing.features.lighting'),
                 t('pricing.features.passengers7')
             ],
-            buttonText: t('pricing.button'),
+            buttonText: t('pricing.buttonPremium'),
             highlighted: false,
         },
     ];
@@ -141,7 +144,7 @@ const Pricing = () => {
                 {/* Custom Quote Section */}
                 <div className="pricing-custom">
                     <div className="pricing-custom-content">
-                        <h3 className="pricing-custom-title">{t('pricing.customQuote.title')}</h3>
+                        <h2 className="pricing-custom-title">{t('pricing.customQuote.title')}</h2>
                         <p className="pricing-custom-description">
                             {t('pricing.customQuote.description')}
                         </p>

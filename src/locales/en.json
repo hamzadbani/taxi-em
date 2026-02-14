@@ -78,7 +78,9 @@
       "allStandard": "All Standard options",
       "allBusiness": "All Business options"
     },
-    "button": "Book Now",
+    "buttonStandard": "Book Standard",
+    "buttonBusiness": "Book Business",
+    "buttonPremium": "Book Premium",
     "customQuote": {
       "title": "Need a Custom Quote?",
       "description": "For long-distance trips, hourly packages or special events, contact us for a personalized quote tailored to your needs.",
@@ -196,7 +198,7 @@
       },
       "whatsapp": {
         "title": "WhatsApp",
-        "subtitle": "Call to book"
+        "subtitle": "Message us on WhatsApp"
       },
       "email": {
         "title": "Email",

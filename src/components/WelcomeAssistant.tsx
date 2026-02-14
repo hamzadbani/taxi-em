@@ -72,7 +72,7 @@ const WelcomeAssistant = () => {
                         <span className="online-indicator" aria-label="En ligne"></span>
                     </div>
                     <div className="assistant-info">
-                        <h3>{t('welcomeAssistant.title')}</h3>
+                        <h2>{t('welcomeAssistant.title')}</h2>
                         <p>{t('welcomeAssistant.online')}</p>
                     </div>
                 </div>

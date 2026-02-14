@@ -8,8 +8,8 @@ const NotFound = () => {
   return (
     <main className="not-found" role="main">
       <div className="not-found-container">
-        <h1 className="not-found-code" aria-hidden="true">404</h1>
-        <h2 className="not-found-title">{t('notFound.title')}</h2>
+        <div className="not-found-code" aria-hidden="true">404</div>
+        <h1 className="not-found-title">{t('notFound.title')}</h1>
         <p className="not-found-description">{t('notFound.description')}</p>
         <nav className="not-found-nav" aria-label="Liens utiles">
           <Link to="/" className="not-found-btn not-found-btn-primary">

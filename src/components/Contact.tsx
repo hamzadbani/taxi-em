@@ -295,7 +295,7 @@ const Contact = () => {
                                         <IconComponent size={24} />
                                     </div>
                                     <div className="contact-info-content">
-                                        <h4 className="contact-info-title">{info.title}</h4>
+                                        <h3 className="contact-info-title">{info.title}</h3>
                                         <p className="contact-info-value"><ObfuscatedEmailDisplay encoded={CONTACT_EMAIL_ENCODED} /></p>
                                         <p className="contact-info-subtitle">{info.subtitle}</p>
                                     </div>
@@ -312,7 +312,7 @@ const Contact = () => {
                                         <IconComponent size={24} />
                                     </div>
                                     <div className="contact-info-content">
-                                        <h4 className="contact-info-title">{info.title}</h4>
+                                        <h3 className="contact-info-title">{info.title}</h3>
                                         <p className="contact-info-value">{info.value}</p>
                                         <p className="contact-info-subtitle">{info.subtitle}</p>
                                     </div>
@@ -323,7 +323,7 @@ const Contact = () => {
 
                         {/* Google Maps - EM Taxi Maroc location */}
                         <div className="contact-map-wrapper">
-                            <h3 className="contact-map-title">{t('contact.mapTitle')}</h3>
+                            <h2 className="contact-map-title">{t('contact.mapTitle')}</h2>
                             <div className="contact-map-embed">
                                 <iframe
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d395808.1303024355!2d-7.254082999999999!3d33.76511265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4fbf8b6722d78561%3A0x324129eb691d0fa9!2sEM%20Taxi%20Maroc!5e1!3m2!1sen!2sma!4v1770894385745!5m2!1sen!2sma"
@@ -342,7 +342,7 @@ const Contact = () => {
                             <div className="contact-email-icon">
                                 <Mail size={32} />
                             </div>
-                            <h3 className="contact-email-title">{t('contact.emailCta.title')}</h3>
+                            <h2 className="contact-email-title">{t('contact.emailCta.title')}</h2>
                             <p className="contact-email-description">
                                 {t('contact.emailCta.description')}
                             </p>

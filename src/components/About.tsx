@@ -7,7 +7,7 @@ import './About.css';
 const About = () => {
     const { t } = useLanguage();
     const [seoExpanded, setSeoExpanded] = useState(false);
-    
+
     const features = [
         {
             id: 1,
@@ -111,9 +111,9 @@ const About = () => {
                 <div className="about-content">
                     {/* Left Side - Text Content */}
                     <div className="about-text">
-                        <h3 className="about-title">
+                        <h2 className="about-title">
                             {t('about.excellence.title')} <span className="highlight">{t('about.excellence.titleHighlight')}</span>
-                        </h3>
+                        </h2>
 
                         <div className="about-description">
                             <p>
@@ -132,7 +132,7 @@ const About = () => {
                                             <IconComponent size={20} />
                                         </div>
                                         <div className="about-feature-content">
-                                            <h4 className="about-feature-title">{feature.title}</h4>
+                                            <h3 className="about-feature-title">{feature.title}</h3>
                                             <p className="about-feature-description">{feature.description}</p>
                                         </div>
                                     </div>
@@ -168,15 +168,15 @@ const About = () => {
 
                 {/* Why Choose Section */}
                 <div className="about-why-choose">
-                    <h3 className="about-why-title">
+                    <h2 className="about-why-title">
                         {t('about.whyChoose.title')} <span className="highlight">{t('about.whyChoose.titleHighlight')}</span>?
-                    </h3>
+                    </h2>
                     <div className="about-why-grid">
                         <div className="about-why-card">
                             <div className="about-why-icon">
                                 <Shield size={28} />
                             </div>
-                            <h4 className="about-why-card-title">{t('about.whyChoose.security.title')}</h4>
+                            <h3 className="about-why-card-title">{t('about.whyChoose.security.title')}</h3>
                             <p className="about-why-card-description">
                                 {t('about.whyChoose.security.description')}
                             </p>
@@ -185,7 +185,7 @@ const About = () => {
                             <div className="about-why-icon">
                                 <Award size={28} />
                             </div>
-                            <h4 className="about-why-card-title">{t('about.whyChoose.quality.title')}</h4>
+                            <h3 className="about-why-card-title">{t('about.whyChoose.quality.title')}</h3>
                             <p className="about-why-card-description">
                                 {t('about.whyChoose.quality.description')}
                             </p>
@@ -194,7 +194,7 @@ const About = () => {
                             <div className="about-why-icon">
                                 <Award size={28} />
                             </div>
-                            <h4 className="about-why-card-title">{t('about.whyChoose.reference.title')}</h4>
+                            <h3 className="about-why-card-title">{t('about.whyChoose.reference.title')}</h3>
                             <p className="about-why-card-description">
                                 {t('about.whyChoose.reference.description')}
                             </p>

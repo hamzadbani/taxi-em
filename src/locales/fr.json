@@ -78,7 +78,9 @@
       "allStandard": "Toutes les options Standard",
       "allBusiness": "Toutes les options Affaires"
     },
-    "button": "Réserver Maintenant",
+    "buttonStandard": "Réserver Standard",
+    "buttonBusiness": "Réserver Affaires",
+    "buttonPremium": "Réserver Premium",
     "customQuote": {
       "title": "Besoin d'un Devis Personnalisé ?",
       "description": "Pour les trajets longue distance, forfaits horaires ou événements spéciaux, contactez-nous pour un devis personnalisé adapté à vos besoins.",
@@ -192,11 +194,11 @@
     "info": {
       "phone": {
         "title": "Téléphone",
-        "subtitle": "L'appel pour réserver"
+        "subtitle": "Nous appeler pour réserver"
       },
       "whatsapp": {
         "title": "WhatsApp",
-        "subtitle": "L'appel pour réserver"
+        "subtitle": "Nous écrire sur WhatsApp"
       },
       "email": {
         "title": "Email",

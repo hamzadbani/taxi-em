@@ -12,7 +12,7 @@ const SEO = () => {
         const updateMetaTag = (name: string, content: string, isProperty = false) => {
             const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
             let meta = document.querySelector(selector) as HTMLMetaElement;
-            
+
             if (!meta) {
                 meta = document.createElement('meta');
                 if (isProperty) {
@@ -29,12 +29,12 @@ const SEO = () => {
         const seoContent = {
             fr: {
                 title: 'EM Taxi | Transport premium & taxi touristique | Maroc',
-                description: 'Chauffeur privé et voitures de luxe au Maroc. Transport premium, transferts aéroport Rabat-Salé, Casablanca, Marrakech. Transport touristique et professionnel. Réservez 24/7.',
+                description: 'Chauffeur privé et transport de luxe au Maroc. Transferts aéroport Rabat, Casablanca, Marrakech. Transport touristique. Réservez 24/7.',
                 keywords: 'transport de luxe maroc, services de transport de luxe au maroc, voitures de luxe avec chauffeur, chauffeur privé maroc, transport touristique maroc, transfert aéroport casablanca, taxi aéroport maroc, navette aéroport, Mercedes chauffeur maroc, réservation chauffeur privé, VIP transport maroc, Casablanca Marrakech Rabat',
             },
             en: {
                 title: 'EM Taxi | Premium transport & tourist taxi | Morocco',
-                description: 'Private chauffeur and luxury cars in Morocco. Premium transport, airport transfers Rabat-Salé, Casablanca, Marrakech. Tourist and business transport. Book 24/7.',
+                description: 'Private chauffeur and luxury transport in Morocco. Airport transfers Rabat, Casablanca, Marrakech. Tourist and business trips. Book 24/7.',
                 keywords: 'luxury transport morocco, luxury chauffeur service morocco, private chauffeur morocco, tourist transport morocco, airport transfer casablanca, taxi airport morocco, Mercedes chauffeur morocco, VIP transport morocco, Casablanca Marrakech Rabat',
             },
             ar: {
@@ -74,11 +74,11 @@ const SEO = () => {
         '@id': 'https://em-taxi.com/#organization',
         name: 'EM Taxi Touristique',
         alternateName: 'EM Taxi',
-        description: language === 'en' 
+        description: language === 'en'
             ? 'Luxury transport service in Morocco since 2009. Private chauffeur, Mercedes & BMW. Airport transfers, tourist transport. Casablanca, Marrakech, Rabat. 24/7.'
             : language === 'ar'
-            ? 'خدمة نقل فاخر في المغرب منذ 2009. سائق خاص، مرسيدس وبي إم دبليو. نقل المطار، النقل السياحي. الدار البيضاء، مراكش، الرباط. 24/7.'
-            : 'Services de transport de luxe au Maroc depuis 2009. Chauffeur privé, Mercedes & BMW. Transferts aéroport, transport touristique. Casablanca, Marrakech, Rabat. 24/7.',
+                ? 'خدمة نقل فاخر في المغرب منذ 2009. سائق خاص، مرسيدس وبي إم دبليو. نقل المطار، النقل السياحي. الدار البيضاء، مراكش، الرباط. 24/7.'
+                : 'Services de transport de luxe au Maroc depuis 2009. Chauffeur privé, Mercedes & BMW. Transferts aéroport, transport touristique. Casablanca, Marrakech, Rabat. 24/7.',
         url: 'https://em-taxi.com',
         telephone: '+212762728706',
         email: 'em.taxi.maroc@gmail.com',
