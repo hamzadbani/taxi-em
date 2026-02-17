@@ -1,4 +1,4 @@
-/* Reviews Section */
+/* Reviews Section – Elfsight Google Reviews widget */
 .reviews {
     padding: 6rem 0;
     background: linear-gradient(180deg, #f8f8f8 0%, #ffffff 100%);
@@ -46,90 +46,10 @@
     line-height: 1.7;
 }
 
-.reviews-loading {
-    text-align: center;
-    color: var(--color-gray);
-    padding: 2rem;
-}
-
-.reviews-fallback {
-    text-align: center;
-    color: var(--color-gray);
-    margin-bottom: 2rem;
-}
-
-.reviews-grid-wrapper {
-    overflow-x: auto;
-    overflow-y: hidden;
+/* Elfsight widget container */
+.reviews-container .elfsight-app-672449bc-01f4-41a0-9f2f-09dccff73400 {
     margin-bottom: 2.5rem;
-    padding-bottom: 0.5rem;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-}
-
-.reviews-grid-wrapper::-webkit-scrollbar {
-    height: 8px;
-}
-
-.reviews-grid-wrapper::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.06);
-    border-radius: 4px;
-}
-
-.reviews-grid-wrapper::-webkit-scrollbar-thumb {
-    background: var(--color-primary);
-    border-radius: 4px;
-}
-
-.reviews-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 1.5rem;
-    padding-right: 2rem;
-}
-
-.review-card {
-    flex: 0 0 auto;
-    width: min(320px, calc(100vw - 4rem));
-    min-width: 280px;
-    background: #fff;
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.review-card-stars {
-    display: flex;
-    gap: 2px;
-    color: #f59e0b;
-}
-
-.review-card-stars .empty {
-    color: #e5e7eb;
-}
-
-.review-card-text {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--color-dark);
-    flex: 1;
-}
-
-.review-card-meta {
-    font-size: 0.85rem;
-    color: var(--color-gray);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.review-card-date {
-    opacity: 0.9;
+    min-height: 200px;
 }
 
 .reviews-cta {
@@ -166,7 +86,6 @@
 
 .reviews-btn-secondary {
     background: #fff;
-    color: var(--color-dark);
     border: 2px solid var(--color-primary);
     color: var(--color-primary);
 }
@@ -192,15 +111,6 @@
 
     .reviews-title {
         font-size: 2.25rem;
-    }
-
-    .review-card {
-        min-width: 260px;
-        width: min(300px, calc(100vw - 3rem));
-    }
-
-    .reviews-grid {
-        padding-right: 1.5rem;
     }
 
     .reviews-cta {

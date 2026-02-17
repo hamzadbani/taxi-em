@@ -20,6 +20,17 @@ const Footer = lazy(() => import('./components/Footer'))
 
 function App() {
   useEffect(() => {
+    const t = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('react-ready'));
+        }, 200);
+      });
+    });
+    return () => cancelAnimationFrame(t);
+  }, []);
+
+  useEffect(() => {
     // Defer AOS until after load or first scroll so it doesn't delay "All Scripts Complete"
     const initAOS = () => {
       Promise.all([

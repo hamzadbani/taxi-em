@@ -25,9 +25,6 @@ if (rootEl) {
         </AppErrorBoundary>
       </StrictMode>,
     )
-    setTimeout(function () {
-      window.dispatchEvent(new CustomEvent('react-ready'))
-    }, 150)
   } catch (e) {
     console.error('React init error', e)
   }
