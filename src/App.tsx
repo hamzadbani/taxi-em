@@ -19,8 +19,16 @@ const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
 
 function App() {
+  // Delay hiding static SEO content until React has painted (fixes blank page on mobile)
   useEffect(() => {
-    document.body.classList.add('js-loaded');
+    const showReact = () => document.body.classList.add('js-loaded');
+    const delay = typeof window !== 'undefined' && window.innerWidth < 768 ? 400 : 100;
+    const raf = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setTimeout(showReact, delay);
+      });
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
