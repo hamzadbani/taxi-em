@@ -19,15 +19,11 @@ const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
 
 function App() {
-  // Delay hiding static SEO content until React has painted (fixes blank page on iPhone/Safari iOS)
+  // Same behaviour desktop + phone: show React app after one paint (no extra wait on mobile)
   useEffect(() => {
     const showReact = () => document.body.classList.add('js-loaded');
-    const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const delay = isIOS ? 500 : (typeof window !== 'undefined' && window.innerWidth < 768 ? 350 : 100);
     const raf = requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setTimeout(showReact, delay);
-      });
+      requestAnimationFrame(() => setTimeout(showReact, 50));
     });
     return () => cancelAnimationFrame(raf);
   }, []);
