@@ -36,12 +36,16 @@
 
 html {
   scroll-behavior: smooth;
+  /* iOS Safari: avoid 100vh including browser chrome */
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: -webkit-fill-available;
   background-color: var(--color-white);
   color: var(--color-dark);
   overflow-x: hidden;
@@ -109,10 +113,11 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* App Container */
+/* App Container (iOS: -webkit-fill-available fixes blank hero on Safari) */
 .app {
   width: 100%;
   min-height: 100vh;
+  min-height: -webkit-fill-available;
 }
 
 /* Utility Classes */

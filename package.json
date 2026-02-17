@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "optimize-video": "bash scripts/optimize-video.sh",
-    "commit": "bash scripts/commit-no-push.sh"
+    "commit": "bash scripts/commit-no-push.sh",
+    "commit-push": "bash scripts/commit-push.sh"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
