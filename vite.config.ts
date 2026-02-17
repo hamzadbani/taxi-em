@@ -5,7 +5,7 @@ import { compressAssetPlugin } from './vite-plugin-compress-assets'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), compressAssetPlugin()],
-  base: '/',
+  base: './',
   build: {
     rollupOptions: {
       output: {

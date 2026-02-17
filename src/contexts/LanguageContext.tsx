@@ -19,14 +19,28 @@ const translations = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+function getStoredLanguage(): Language {
+    try {
+        const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('language') : null;
+        return saved && ['fr', 'en', 'ar'].includes(saved) ? (saved as Language) : 'fr';
+    } catch {
+        return 'fr';
+    }
+}
+
+function setStoredLanguage(lang: string): void {
+    try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem('language', lang);
+    } catch {
+        // ignore (private mode, quota, disabled)
+    }
+}
+
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-    const [language, setLanguageState] = useState<Language>(() => {
-        const saved = localStorage.getItem('language') as Language;
-        return saved && ['fr', 'en', 'ar'].includes(saved) ? saved : 'fr';
-    });
+    const [language, setLanguageState] = useState<Language>(getStoredLanguage);
 
     useEffect(() => {
-        localStorage.setItem('language', language);
+        setStoredLanguage(language);
         document.documentElement.lang = language;
         document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     }, [language]);

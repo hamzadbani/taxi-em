@@ -1,16 +1,13 @@
 import { useState, useCallback } from 'react';
-import { Twitter, Facebook, Linkedin, MessageCircle, Mail, Copy } from 'lucide-react';
+import { Twitter, Facebook, Linkedin, MessageCircle, Mail, Copy, Send } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import './ShareButtons.css';
 
 const SHARE_TEXT = 'EM Taxi - Chauffeur Privé & Transport Premium Maroc';
 
+/** Telegram: use Send (paper plane) from lucide to avoid Safari SVG path parsing errors with custom path. */
 function TelegramIcon({ size = 20 }: { size?: number }) {
-    return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14.108.105.156.247.157.346 0 .1-.053.319-.157.466l-1.957 5.827c-.14.42-.465.1-.465.1l-1.12-1.12-2.24-1.56-3.36-1.12.465-.14 2.24 1.56 2.8 2.24.7.14.1-.32-.14-.56-.42-.84-1.12-2.24-1.56-2.8-.14-.24.1-.42.28-.14.7l1.12 2.8.28.56-.28.14-2.8-2.1-1.96-.7-.14-.14.14-.42 3.36 1.56 3.92 2.8.56.42.14-.28-.28-.56z" />
-        </svg>
-    );
+    return <Send size={size} aria-hidden="true" />;
 }
 
 export default function ShareButtons({ className = '' }: { className?: string }) {
