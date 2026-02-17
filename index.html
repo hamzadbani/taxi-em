@@ -104,6 +104,21 @@
       padding: 0 1.5rem;
       font-family: system-ui, sans-serif;
     }
+
+    /* Sur mobile : message de chargement tant que la landing n’est pas affichée */
+    .static-seo-loading {
+      display: none;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      color: #ff6b35;
+      background: #fff5f0;
+    }
+    @media (max-width: 768px) {
+      body:not(.js-loaded) .static-seo-loading {
+        display: block;
+      }
+    }
   </style>
 
   <!-- Google Analytics (GA4): deferred until after load to improve mobile PageSpeed -->
@@ -137,6 +152,7 @@
 <body>
   <!-- Static content for crawlers, no-JS users and LLM readability: full outline (Services, Tarifs, Avis, Contact) + 250+ words. Hidden when React loads. Reduces "dynamically rendered" ratio. -->
   <main id="static-content" class="static-seo-content">
+    <p class="static-seo-loading" aria-live="polite">Chargement de la page…</p>
     <h1>EM Taxi — Transport premium & taxi touristique, Aéroport Rabat-Salé</h1>
     <nav aria-label="Navigation principale">
       <p>Navigation :</p>

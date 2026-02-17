@@ -23,7 +23,7 @@ function App() {
   useEffect(() => {
     const showReact = () => document.body.classList.add('js-loaded');
     const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const delay = isIOS ? 900 : (typeof window !== 'undefined' && window.innerWidth < 768 ? 400 : 100);
+    const delay = isIOS ? 500 : (typeof window !== 'undefined' && window.innerWidth < 768 ? 350 : 100);
     const raf = requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         setTimeout(showReact, delay);
