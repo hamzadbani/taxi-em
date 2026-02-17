@@ -19,15 +19,6 @@ const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
 
 function App() {
-  // Same behaviour desktop + phone: show React app after one paint (no extra wait on mobile)
-  useEffect(() => {
-    const showReact = () => document.body.classList.add('js-loaded');
-    const raf = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setTimeout(showReact, 50));
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   useEffect(() => {
     // Defer AOS until after load or first scroll so it doesn't delay "All Scripts Complete"
     const initAOS = () => {

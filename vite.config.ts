@@ -17,7 +17,7 @@ export default defineConfig({
     },
     cssCodeSplit: true,
     minify: 'esbuild',
-    target: 'esnext',
+    target: 'es2020',
     reportCompressedSize: true,
   },
 })

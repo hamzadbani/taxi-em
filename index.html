@@ -219,6 +219,15 @@
     <p class="static-seo-noscript">JavaScript est désactivé. Le contenu principal est affiché ci-dessus. <a
         href="tel:+212762728706">06 72 72 87 06</a></p>
   </noscript>
+  <script>
+    window.addEventListener('react-ready', function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.body.classList.add('js-loaded');
+        });
+      });
+    });
+  </script>
   <script type="module" src="./src/main.tsx"></script>
 </body>
 

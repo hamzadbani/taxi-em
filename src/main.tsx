@@ -8,17 +8,27 @@ import './index.css'
 
 const NotFound = lazy(() => import('./components/NotFound'))
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <AppErrorBoundary>
-      <LanguageProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<App />} />
-            <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
-          </Routes>
-        </BrowserRouter>
-      </LanguageProvider>
-    </AppErrorBoundary>
-  </StrictMode>,
-)
+const rootEl = document.getElementById('root')
+if (rootEl) {
+  try {
+    createRoot(rootEl).render(
+      <StrictMode>
+        <AppErrorBoundary>
+          <LanguageProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route path="/" element={<App />} />
+                <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
+              </Routes>
+            </BrowserRouter>
+          </LanguageProvider>
+        </AppErrorBoundary>
+      </StrictMode>,
+    )
+    setTimeout(function () {
+      window.dispatchEvent(new CustomEvent('react-ready'))
+    }, 150)
+  } catch (e) {
+    console.error('React init error', e)
+  }
+}
