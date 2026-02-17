@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import SEO from './components/SEO'
 import LazyWhenVisible from './components/LazyWhenVisible'
+import { SectionErrorBoundary } from './components/SectionErrorBoundary'
 import './App.css'
 
 // Lazy load non-LCP UI to shrink main bundle
@@ -60,12 +61,18 @@ function App() {
     <>
       <SEO />
       <div className="app">
-        <Suspense fallback={null}>
-          <ScrollProgress />
-          <WelcomeAssistant />
-        </Suspense>
-        <Navbar />
-        <Hero />
+        <SectionErrorBoundary>
+          <Suspense fallback={null}>
+            <ScrollProgress />
+            <WelcomeAssistant />
+          </Suspense>
+        </SectionErrorBoundary>
+        <SectionErrorBoundary>
+          <Navbar />
+        </SectionErrorBoundary>
+        <SectionErrorBoundary>
+          <Hero />
+        </SectionErrorBoundary>
         <LazyWhenVisible component={About} minHeight={700} />
         <LazyWhenVisible component={Reviews} minHeight={500} />
         <LazyWhenVisible component={ShareSection} minHeight={280} />
