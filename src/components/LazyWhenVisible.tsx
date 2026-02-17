@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, Suspense, type LazyExoticComponent, type ComponentType } from 'react'
+import { SectionErrorBoundary } from './SectionErrorBoundary'
 
 type Props = {
   /** Lazy-loaded component (from React.lazy()) */
@@ -43,9 +44,11 @@ const LazyWhenVisible = ({
       style={{ ['--section-min-height']: height } as React.CSSProperties}
     >
       {inView && (
-        <Suspense fallback={null}>
-          <LazyComponent />
-        </Suspense>
+        <SectionErrorBoundary>
+          <Suspense fallback={null}>
+            <LazyComponent />
+          </Suspense>
+        </SectionErrorBoundary>
       )}
     </div>
   )

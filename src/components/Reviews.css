@@ -52,6 +52,11 @@
     min-height: 200px;
 }
 
+/* Hide Elfsight "Free Google Reviews Widget" branding link */
+.reviews a[href*="elfsight.com"] {
+    display: none !important;
+}
+
 .reviews-cta {
     display: flex;
     flex-wrap: wrap;
