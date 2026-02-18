@@ -12,6 +12,8 @@ const Contact = () => {
         phone: '',
         serviceType: '',
         flightNumber: '',
+        dateDepart: '',
+        dateArriver: '',
         message: '',
     });
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -58,6 +60,8 @@ const Contact = () => {
             .replace('{phone}', formData.phone || 'N/A')
             .replace('{service}', formData.serviceType)
             .replace('{flightNumber}', formData.flightNumber || 'N/A')
+            .replace('{dateDepart}', formData.dateDepart || 'N/A')
+            .replace('{dateArriver}', formData.dateArriver || 'N/A')
             .replace('{email}', formData.email || 'N/A')
             .replace('{message}', formData.message);
 
@@ -69,7 +73,7 @@ const Contact = () => {
             console.log('Localhost detected: Opening WhatsApp and simulating success.');
             setStatus('success');
             window.open(whatsappUrl, '_blank');
-            setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', message: '' });
+            setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateDepart: '', dateArriver: '', message: '' });
             setTimeout(() => setStatus('idle'), 5000);
             return;
         }
@@ -102,7 +106,7 @@ const Contact = () => {
                     alert('Le message a été envoyé par email, mais l\'ouverture de WhatsApp a été bloquée par votre navigateur. Veuillez autoriser les pop-ups pour ce site.');
                 }
 
-                setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', message: '' });
+                setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateDepart: '', dateArriver: '', message: '' });
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
                 console.error('PHP returned success: false', result.message);
@@ -226,6 +230,32 @@ const Contact = () => {
                                     value={formData.flightNumber}
                                     onChange={handleChange}
                                     placeholder={t('contact.form.flightNumberPlaceholder')}
+                                    disabled={status === 'submitting'}
+                                />
+                            </div>
+
+                            {/* Date départ */}
+                            <div className="form-group">
+                                <label htmlFor="dateDepart">{t('contact.form.dateDepart')}</label>
+                                <input
+                                    type="date"
+                                    id="dateDepart"
+                                    name="dateDepart"
+                                    value={formData.dateDepart}
+                                    onChange={handleChange}
+                                    disabled={status === 'submitting'}
+                                />
+                            </div>
+
+                            {/* Date arrivée */}
+                            <div className="form-group">
+                                <label htmlFor="dateArriver">{t('contact.form.dateArriver')}</label>
+                                <input
+                                    type="date"
+                                    id="dateArriver"
+                                    name="dateArriver"
+                                    value={formData.dateArriver}
+                                    onChange={handleChange}
                                     disabled={status === 'submitting'}
                                 />
                             </div>

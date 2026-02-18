@@ -175,6 +175,8 @@
       "phonePlaceholder": "+212 6XX XX XX XX",
       "flightNumber": "Flight Number",
       "flightNumberPlaceholder": "e.g. AF1234",
+      "dateDepart": "Departure date",
+      "dateArriver": "Arrival date",
       "service": "Service Type",
       "servicePlaceholder": "Select a service",
       "serviceOptions": {
@@ -189,7 +191,7 @@
       "sending": "Sending...",
       "success": "Message sent successfully!",
       "error": "Error sending message. Please try again.",
-      "whatsappMessage": "Hello EM Taxi,\nI am requesting a service:\n*Name*: {name}\n*Phone*: {phone}\n*Service*: {service}\n*Flight Number*: {flightNumber}\n*Email*: {email}\n*Message*: {message}"
+      "whatsappMessage": "Hello EM Taxi,\nI am requesting a service:\n*Name*: {name}\n*Phone*: {phone}\n*Service*: {service}\n*Flight Number*: {flightNumber}\n*Departure date*: {dateDepart}\n*Arrival date*: {dateArriver}\n*Email*: {email}\n*Message*: {message}"
     },
     "info": {
       "phone": {
