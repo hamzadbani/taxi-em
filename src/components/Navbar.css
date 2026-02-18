@@ -188,7 +188,7 @@
     transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     z-index: 999;
-    max-height: calc(100vh - 82px);
+    max-height: calc(100dvh - 82px);
     overflow-y: auto;
 }
 
@@ -356,7 +356,7 @@
 
     .navbar.navbar-scrolled .mobile-menu {
         top: 70px;
-        max-height: calc(100vh - 70px);
+        max-height: calc(100dvh - 70px);
     }
 }
 
@@ -376,11 +376,11 @@
     .mobile-menu {
         padding: 1.5rem;
         top: 70px;
-        max-height: calc(100vh - 70px);
+        max-height: calc(100dvh - 70px);
     }
 
     .navbar.navbar-scrolled .mobile-menu {
         top: 60px;
-        max-height: calc(100vh - 60px);
+        max-height: calc(100dvh - 60px);
     }
 }

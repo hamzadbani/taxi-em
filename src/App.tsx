@@ -47,13 +47,11 @@ function App() {
         });
       });
     };
+    const runAOS = () => (typeof requestIdleCallback !== 'undefined' ? requestIdleCallback(initAOS, { timeout: 3000 }) : setTimeout(initAOS, 500));
     if (document.readyState === 'complete') {
-      requestIdleCallback ? requestIdleCallback(initAOS, { timeout: 3000 }) : setTimeout(initAOS, 500);
+      runAOS();
     } else {
-      const onLoad = () => {
-        requestIdleCallback ? requestIdleCallback(initAOS, { timeout: 3000 }) : setTimeout(initAOS, 500);
-      };
-      window.addEventListener('load', onLoad, { once: true });
+      window.addEventListener('load', runAOS, { once: true });
     }
   }, []);
 
