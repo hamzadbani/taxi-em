@@ -184,7 +184,7 @@
       "sending": "جاري الإرسال...",
       "success": "تم إرسال الرسالة بنجاح!",
       "error": "خطأ في الإرسال. يرجى المحاولة مرة أخرى.",
-      "whatsappMessage":   "مرحباً EM  Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ المغادرة*: {dateDepart}\n*تاريخ الوصول*: {dateArriver}\n*البريد الإلكتروني*: {email}\n*الرسالة*: {message}"
+      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ المغادرة*: {dateDepart}\n*تاريخ الوصول*: {dateArriver}\n*البريد الإلكتروني*: {email}\n*الرسالة*: {message}"
     },
     "info": {
       "phone": {

@@ -191,7 +191,7 @@
       "sending": "Sending...",
       "success": "Message sent successfully!",
       "error": "Error sending message. Please try again.",
-      "whatsappMessage": "Hello EM Taxi,\nI am requesting a service:\n*Name*: {name}\n*Phone*: {phone}\n*Service*: {service}\n*Flight Number*: {flightNumber}\n*Departure date*: {dateDepart}\n*Arrival date*: {dateArriver}\n*Email*: {email}\n*Message*: {message}"
+      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ المغادرة*: {dateDepart}\n*تاريخ الوصول*: {dateArriver}\n*البريد الإلكتروني*: {email}\n*الرسالة*: {message}"
     },
     "info": {
       "phone": {
