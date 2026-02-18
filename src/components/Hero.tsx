@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import './Hero.css';
 
-const HERO_VIDEO_SRC = '/hero-video.mp4';
+import heroVideoUrl from '../assets/video car.webm';
 
 const Hero = () => {
     const { t } = useLanguage();
@@ -52,7 +52,7 @@ const Hero = () => {
                 height={1080}
                 aria-label="Vidéo de présentation EM Taxi Touristique - Transport premium au Maroc"
             >
-                {videoReady && <source src={HERO_VIDEO_SRC} type="video/mp4" />}
+                {videoReady && <source src={heroVideoUrl} type="video/webm" />}
                 Votre navigateur ne supporte pas la vidéo.
             </video>
 
