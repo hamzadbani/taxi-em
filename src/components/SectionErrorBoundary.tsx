@@ -42,10 +42,10 @@ export class SectionErrorBoundary extends Component<Props, State> {
             onClick={() => this.setState({ hasError: false })}
             style={{
               padding: '0.5rem 1rem',
-              color: '#ff6b35',
+              color: '#d71920',
               fontWeight: 600,
               background: 'none',
-              border: '1px solid #ff6b35',
+              border: '1px solid #d71920',
               borderRadius: '8px',
               cursor: 'pointer',
             }}

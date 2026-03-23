@@ -52,6 +52,40 @@
     min-height: 200px;
 }
 
+.reviews-client-photos {
+    margin: 0 auto 2.5rem;
+    max-width: 920px;
+}
+
+.reviews-client-photos-title {
+    text-align: center;
+    color: var(--color-dark);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.reviews-client-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.reviews-client-photo-card {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.reviews-client-photo-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
 /* Hide Elfsight "Free Google Reviews Widget" branding link */
 .reviews a[href*="elfsight.com"] {
     display: none !important;
@@ -96,7 +130,7 @@
 }
 
 .reviews-btn-secondary:hover {
-    background: rgba(255, 107, 53, 0.08);
+    background: rgba(215, 25, 32, 0.08);
     transform: translateY(-2px);
 }
 
@@ -127,5 +161,13 @@
         width: 100%;
         max-width: 280px;
         justify-content: center;
+    }
+
+    .reviews-client-photos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-client-photo-card img {
+        height: 240px;
     }
 }

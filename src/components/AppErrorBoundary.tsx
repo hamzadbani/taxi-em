@@ -22,7 +22,7 @@ export class AppErrorBoundary extends Component<Props, State> {
       return (
         <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'system-ui, sans-serif', color: '#333', maxWidth: '400px', margin: '0 auto' }}>
           <p style={{ marginBottom: '1rem' }}>Une erreur s&apos;est produite.</p>
-          <a href="/" style={{ color: '#ff6b35', fontWeight: 600 }}>Recharger la page</a>
+          <a href="/" style={{ color: '#d71920', fontWeight: 600 }}>Recharger la page</a>
         </div>
       )
     }

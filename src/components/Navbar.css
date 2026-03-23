@@ -86,12 +86,12 @@
     left: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #ff6b35, #ff8c42);
+    background: linear-gradient(90deg, #d71920, #ef3340);
     transition: width 0.3s ease;
 }
 
 .navbar-links a:hover {
-    color: #ff6b35;
+    color: #d71920;
 }
 
 .navbar-links a:hover::after {
@@ -128,7 +128,7 @@
 }
 
 .btn-call {
-    background: linear-gradient(135deg, #ff6b35, #ff8c42);
+    background: linear-gradient(135deg, #d71920, #ef3340);
     color: #ffffff;
     border: none;
     padding: 0.75rem 2rem;
@@ -141,14 +141,14 @@
     gap: 0.5rem;
     transition: all 0.3s ease;
     letter-spacing: 0.5px;
-    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    box-shadow: 0 4px 15px rgba(215, 25, 32, 0.3);
     text-decoration: none;
 }
 
 .btn-call:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
-    background: linear-gradient(135deg, #ff8c42, #ff6b35);
+    box-shadow: 0 6px 20px rgba(215, 25, 32, 0.4);
+    background: linear-gradient(135deg, #ef3340, #d71920);
 }
 
 .btn-call:active {
@@ -168,7 +168,7 @@
 
 
 .mobile-menu-toggle:hover {
-    color: #ff6b35;
+    color: #d71920;
 }
 
 /* Mobile Menu */
@@ -222,7 +222,7 @@
 
 
 .mobile-menu-links a:hover {
-    color: #ff6b35;
+    color: #d71920;
     padding-left: 1rem;
 }
 
@@ -299,7 +299,7 @@
 }
 
 .language-option.active {
-    background: rgba(255, 107, 53, 0.1);
+    background: rgba(215, 25, 32, 0.1);
     color: var(--color-primary);
     font-weight: 600;
 }
@@ -329,7 +329,7 @@
 }
 
 .mobile-language-btn.active {
-    background: rgba(255, 107, 53, 0.2);
+    background: rgba(215, 25, 32, 0.2);
     border-color: var(--color-primary);
 }
 

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ExternalLink, MessageCircle } from 'lucide-react';
+import clientPhoto1 from '../assets/client-1.jpeg';
+import clientPhoto2 from '../assets/client-2.jpeg';
 import './Reviews.css';
 
 const GOOGLE_MAPS_PLACE_URL = 'https://www.google.com/maps/place/EM+Taxi+Maroc/@33.7651126,-7.254083,17z/data=!3m1!4b1!4m8!3m7!1s0x4fbf8b6722d78561:0x324129eb691d0fa9!8m2!3d33.7651126!4d-7.254083!9m1!1b1!16s%2Fg%2F11n3wrtqpf?entry=ttu';
@@ -43,6 +45,18 @@ const Reviews = () => {
           className="elfsight-app-672449bc-01f4-41a0-9f2f-09dccff73400"
           data-elfsight-app-lazy
         />
+
+        <section className="reviews-client-photos" aria-label="Photos clients">
+          <h3 className="reviews-client-photos-title">Photos clients</h3>
+          <div className="reviews-client-photos-grid">
+            <figure className="reviews-client-photo-card">
+              <img src={clientPhoto1} alt="Client satisfait avec chauffeur" loading="lazy" />
+            </figure>
+            <figure className="reviews-client-photo-card">
+              <img src={clientPhoto2} alt="Client satisfait pendant le trajet" loading="lazy" />
+            </figure>
+          </div>
+        </section>
 
         <div className="reviews-cta">
           <a
