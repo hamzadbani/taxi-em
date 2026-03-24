@@ -1,6 +1,7 @@
 import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Services from './components/Services'
 import SEO from './components/SEO'
 import LazyWhenVisible from './components/LazyWhenVisible'
 import { SectionErrorBoundary } from './components/SectionErrorBoundary'
@@ -14,7 +15,6 @@ const WelcomeAssistant = lazy(() => import('./components/WelcomeAssistant'))
 const About = lazy(() => import('./components/About'))
 const Reviews = lazy(() => import('./components/Reviews'))
 const ShareSection = lazy(() => import('./components/ShareSection'))
-const Services = lazy(() => import('./components/Services'))
 const Pricing = lazy(() => import('./components/Pricing'))
 const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
@@ -38,13 +38,15 @@ function App() {
         import('aos/dist/aos.css'),
         import('aos'),
       ]).then(([, aos]) => {
-        aos.default.init({
+        const AOS = aos.default
+        AOS.init({
           duration: 800,
           easing: 'ease-out-cubic',
           once: true,
           offset: 100,
           delay: 100,
-        });
+        })
+        AOS.refresh()
       });
     };
     const runAOS = () => (typeof requestIdleCallback !== 'undefined' ? requestIdleCallback(initAOS, { timeout: 3000 }) : setTimeout(initAOS, 500));
@@ -74,7 +76,9 @@ function App() {
         <LazyWhenVisible component={About} minHeight={700} />
         <LazyWhenVisible component={Reviews} minHeight={500} />
         <LazyWhenVisible component={ShareSection} minHeight={280} />
-        <LazyWhenVisible component={Services} minHeight={800} />
+        <SectionErrorBoundary>
+          <Services />
+        </SectionErrorBoundary>
         <LazyWhenVisible component={Pricing} minHeight={600} />
         <LazyWhenVisible component={Contact} minHeight={700} />
         <LazyWhenVisible component={Footer} minHeight={400} />

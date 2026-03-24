@@ -20,7 +20,7 @@ const Services = () => {
         <section className="services" id="services" aria-label="Nos services de transport premium">
             <div className="services-container">
                 {/* Section Header */}
-                <header className="services-header" data-aos="fade-up">
+                <header className="services-header">
                     <p className="services-label">{t('services.label')}</p>
                     <h2 className="services-title">
                         {t('services.title')} <span className="highlight">{t('services.titleHighlight')}</span>
@@ -32,15 +32,13 @@ const Services = () => {
 
                 {/* Services Grid */}
                 <div className="services-grid">
-                    {services.map((service, index) => {
+                    {services.map((service) => {
                         const IconComponent = service.icon;
                         return (
                             <div
                                 key={service.id}
                                 id={`service-${service.slug}`}
                                 className="service-card"
-                                data-aos="fade-up"
-                                data-aos-delay={index * 100}
                             >
                                 {/* Background Image */}
                                 <div className="service-card-bg">
