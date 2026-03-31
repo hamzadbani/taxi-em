@@ -99,6 +99,7 @@ const Navbar = () => {
 
                 {/* Right Side Actions */}
                 <div className="navbar-actions">
+                    <a href="/facture" className="btn-facture">{t('navbar.generatePdf')}</a>
                     <a href="#contact" className="btn-contact">{t('navbar.contact')}</a>
                     <a href="tel:+212762728706" className="btn-call">
                         <Phone size={18} />
@@ -161,6 +162,7 @@ const Navbar = () => {
                     ))}
                 </ul>
                 <div className="mobile-menu-actions">
+                    <a href="/facture" className="btn-facture" onClick={() => setIsMobileMenuOpen(false)}>{t('navbar.generatePdf')}</a>
                     <a href="#contact" className="btn-contact" onClick={() => setIsMobileMenuOpen(false)}>{t('navbar.contact')}</a>
                     <a href="tel:+212762728706" className="btn-call">
                         <Phone size={18} />

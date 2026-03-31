@@ -158,6 +158,7 @@
   height: auto;
   display: block;
   margin: 0 auto;
+  border-radius: 8px;
 }
 
 .invoice-company h2 {
@@ -215,6 +216,24 @@
   margin-top: 8px !important;
 }
 
+.invoice-contact {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.invoice-contact p {
+  margin: 2px 0;
+}
+
+.invoice-contact a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
 @media (max-width: 960px) {
   .facture-layout {
     grid-template-columns: 1fr;
@@ -227,6 +246,10 @@
 }
 
 @media print {
+  @page {
+    margin: 10mm;
+  }
+
   body {
     margin: 0;
     background: #fff;

@@ -6,7 +6,8 @@
     "about": "About",
     "reviews": "Reviews",
     "contact": "Contact",
-    "call": "Call"
+    "call": "Call",
+    "generatePdf": "Generate PDF"
   },
   "hero": {
     "subtitle": "LUXURY TRANSPORT SERVICE IN MOROCCO — RABAT-SALÉ AIRPORT",
@@ -250,6 +251,61 @@
     "cta": "Request a ride",
     "close": "Close assistant",
     "open": "Open assistant"
+  },
+  "facture": {
+    "defaultDetails": "Tourist transportation service",
+    "missingConfigError": "Missing login configuration in .env",
+    "invalidCredentials": "Invalid credentials.",
+    "loginTitle": "Invoice Login",
+    "loginSubtitle": "Sign in to access invoice space.",
+    "missingEnvHint": "Add credentials in the .env file.",
+    "emailLabel": "Gmail",
+    "emailPlaceholder": "email@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter password",
+    "loginButton": "Sign in",
+    "backToSite": "Back to website",
+    "generatorTitle": "Invoice Generator",
+    "generatorSubtitle": "Fill in details, then print or export as PDF.",
+    "logout": "Logout",
+    "printPdf": "Print / PDF",
+    "previewAria": "Invoice preview",
+    "invoiceLabel": "Invoice",
+    "dateLabel": "Date",
+    "tripDateLabel": "Trip date",
+    "billTo": "Bill to",
+    "thanks": "Thank you for your trust.",
+    "totalAmount": "Total amount",
+    "form": {
+      "invoiceNumber": "Invoice number",
+      "issueDate": "Issue date",
+      "clientName": "Client",
+      "clientNamePlaceholder": "Full name",
+      "clientEmail": "Client email",
+      "clientEmailPlaceholder": "client@email.com",
+      "clientPhone": "Client phone",
+      "clientPhonePlaceholder": "+212 6 00 00 00 00",
+      "tripDate": "Trip date",
+      "route": "Route",
+      "routePlaceholder": "Marrakech -> Agadir",
+      "details": "Service details",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price (MAD)"
+    },
+    "table": {
+      "description": "Description",
+      "route": "Route",
+      "quantity": "Qty",
+      "price": "Price",
+      "total": "Total"
+    },
+    "contact": {
+      "phone": "Phone",
+      "email": "Email",
+      "website": "Website",
+      "whatsapp": "WhatsApp",
+      "address": "Sale, Rabat 11025"
+    }
   },
   "notFound": {
     "title": "Page not found",

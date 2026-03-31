@@ -6,7 +6,8 @@
     "about": "À propos",
     "reviews": "Avis",
     "contact": "Contact",
-    "call": "Appeler"
+    "call": "Appeler",
+    "generatePdf": "Generer PDF"
   },
   "hero": {
     "subtitle": "SERVICE DE TRANSPORT DE LUXE AU MAROC — AÉROPORT RABAT-SALÉ",
@@ -250,6 +251,61 @@
     "cta": "Demander un trajet",
     "close": "Fermer l'assistant",
     "open": "Ouvrir l'assistant"
+  },
+  "facture": {
+    "defaultDetails": "Service de transport touristique",
+    "missingConfigError": "Configuration login manquante dans .env",
+    "invalidCredentials": "Identifiants incorrects.",
+    "loginTitle": "Connexion Facture",
+    "loginSubtitle": "Connectez-vous pour acceder a l'espace facture.",
+    "missingEnvHint": "Ajoutez les identifiants dans le fichier .env.",
+    "emailLabel": "Gmail",
+    "emailPlaceholder": "email@exemple.com",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "Entrez le mot de passe",
+    "loginButton": "Se connecter",
+    "backToSite": "Retour au site",
+    "generatorTitle": "Generateur de Facture",
+    "generatorSubtitle": "Renseignez les informations puis imprimez ou exportez en PDF.",
+    "logout": "Deconnexion",
+    "printPdf": "Imprimer / PDF",
+    "previewAria": "Apercu de facture",
+    "invoiceLabel": "Facture",
+    "dateLabel": "Date",
+    "tripDateLabel": "Date course",
+    "billTo": "Facturer a",
+    "thanks": "Merci pour votre confiance.",
+    "totalAmount": "Montant total",
+    "form": {
+      "invoiceNumber": "Numero facture",
+      "issueDate": "Date emission",
+      "clientName": "Client",
+      "clientNamePlaceholder": "Nom complet",
+      "clientEmail": "Email client",
+      "clientEmailPlaceholder": "client@email.com",
+      "clientPhone": "Telephone client",
+      "clientPhonePlaceholder": "+212 6 00 00 00 00",
+      "tripDate": "Date course",
+      "route": "Trajet",
+      "routePlaceholder": "Marrakech -> Agadir",
+      "details": "Details service",
+      "quantity": "Quantite",
+      "unitPrice": "Prix unitaire (MAD)"
+    },
+    "table": {
+      "description": "Description",
+      "route": "Trajet",
+      "quantity": "Qt",
+      "price": "Prix",
+      "total": "Total"
+    },
+    "contact": {
+      "phone": "Tel",
+      "email": "Email",
+      "website": "Site web",
+      "whatsapp": "WhatsApp",
+      "address": "Sale, Rabat 11025"
+    }
   },
   "notFound": {
     "title": "Page introuvable",

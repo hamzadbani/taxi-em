@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import logoFacture from '../assets/logo-facture.jpeg'
+import { useLanguage } from '../contexts/LanguageContext'
 import './Facture.css'
 
 const SESSION_KEY = 'facture-authenticated'
@@ -32,6 +33,7 @@ const createInvoiceNumber = () => {
 const getTodayDate = () => new Date().toISOString().slice(0, 10)
 
 const Facture = () => {
+  const { t, language } = useLanguage()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [authError, setAuthError] = useState('')
@@ -44,18 +46,19 @@ const Facture = () => {
     clientPhone: '',
     tripDate: getTodayDate(),
     route: '',
-    details: 'Service de transport touristique',
+    details: t('facture.defaultDetails'),
     quantity: 1,
     unitPrice: 0,
   })
 
   const total = useMemo(() => formData.quantity * formData.unitPrice, [formData.quantity, formData.unitPrice])
+  const numberLocale = language === 'ar' ? 'ar-MA' : language === 'en' ? 'en-US' : 'fr-MA'
 
   const onLogin = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     if (!IS_AUTH_CONFIGURED) {
-      setAuthError('Configuration login manquante dans .env')
+      setAuthError(t('facture.missingConfigError'))
       return
     }
 
@@ -66,7 +69,7 @@ const Facture = () => {
       return
     }
 
-    setAuthError('Identifiants incorrects.')
+    setAuthError(t('facture.invalidCredentials'))
   }
 
   const onLogout = () => {
@@ -85,35 +88,35 @@ const Facture = () => {
       <main className="facture-page">
         <section className="facture-login-card" aria-labelledby="facture-login-title">
           <img src={logoFacture} alt="EM Taxi Touristique" className="facture-login-logo" />
-          <h1 id="facture-login-title">Connexion Facture</h1>
-          <p>Connectez-vous pour acceder a l&apos;espace facture.</p>
-          {!IS_AUTH_CONFIGURED && <p className="facture-error">Ajoutez les identifiants dans le fichier .env.</p>}
+          <h1 id="facture-login-title">{t('facture.loginTitle')}</h1>
+          <p>{t('facture.loginSubtitle')}</p>
+          {!IS_AUTH_CONFIGURED && <p className="facture-error">{t('facture.missingEnvHint')}</p>}
 
           <form onSubmit={onLogin} className="facture-login-form">
-            <label htmlFor="facture-email">Gmail</label>
+            <label htmlFor="facture-email">{t('facture.emailLabel')}</label>
             <input
               id="facture-email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder={AUTH_EMAIL || 'email@exemple.com'}
+              placeholder={AUTH_EMAIL || t('facture.emailPlaceholder')}
               required
             />
 
-            <label htmlFor="facture-password">Mot de passe</label>
+            <label htmlFor="facture-password">{t('facture.passwordLabel')}</label>
             <input
               id="facture-password"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Entrez le mot de passe"
+              placeholder={t('facture.passwordPlaceholder')}
               required
             />
 
             {authError && <p className="facture-error">{authError}</p>}
 
-            <button type="submit" className="facture-primary-btn">Se connecter</button>
-            <Link to="/" className="facture-back-link">Retour au site</Link>
+            <button type="submit" className="facture-primary-btn">{t('facture.loginButton')}</button>
+            <Link to="/" className="facture-back-link">{t('facture.backToSite')}</Link>
           </form>
         </section>
       </main>
@@ -124,18 +127,18 @@ const Facture = () => {
     <main className="facture-page facture-page-auth">
       <section className="facture-controls no-print">
         <div>
-          <h1>Generateur de Facture</h1>
-          <p>Renseignez les informations puis imprimez ou exportez en PDF.</p>
+          <h1>{t('facture.generatorTitle')}</h1>
+          <p>{t('facture.generatorSubtitle')}</p>
         </div>
         <div className="facture-actions">
-          <button type="button" className="facture-secondary-btn" onClick={onLogout}>Deconnexion</button>
-          <button type="button" className="facture-primary-btn" onClick={onPrint}>Imprimer / PDF</button>
+          <button type="button" className="facture-secondary-btn" onClick={onLogout}>{t('facture.logout')}</button>
+          <button type="button" className="facture-primary-btn" onClick={onPrint}>{t('facture.printPdf')}</button>
         </div>
       </section>
 
       <section className="facture-layout">
         <form className="facture-form no-print" onSubmit={(event) => event.preventDefault()}>
-          <label htmlFor="invoiceNumber">Numero facture</label>
+          <label htmlFor="invoiceNumber">{t('facture.form.invoiceNumber')}</label>
           <input
             id="invoiceNumber"
             type="text"
@@ -143,7 +146,7 @@ const Facture = () => {
             onChange={(event) => setFormData((prev) => ({ ...prev, invoiceNumber: event.target.value }))}
           />
 
-          <label htmlFor="issueDate">Date emission</label>
+          <label htmlFor="issueDate">{t('facture.form.issueDate')}</label>
           <input
             id="issueDate"
             type="date"
@@ -151,34 +154,34 @@ const Facture = () => {
             onChange={(event) => setFormData((prev) => ({ ...prev, issueDate: event.target.value }))}
           />
 
-          <label htmlFor="clientName">Client</label>
+          <label htmlFor="clientName">{t('facture.form.clientName')}</label>
           <input
             id="clientName"
             type="text"
             value={formData.clientName}
             onChange={(event) => setFormData((prev) => ({ ...prev, clientName: event.target.value }))}
-            placeholder="Nom complet"
+            placeholder={t('facture.form.clientNamePlaceholder')}
           />
 
-          <label htmlFor="clientEmail">Email client</label>
+          <label htmlFor="clientEmail">{t('facture.form.clientEmail')}</label>
           <input
             id="clientEmail"
             type="email"
             value={formData.clientEmail}
             onChange={(event) => setFormData((prev) => ({ ...prev, clientEmail: event.target.value }))}
-            placeholder="client@email.com"
+            placeholder={t('facture.form.clientEmailPlaceholder')}
           />
 
-          <label htmlFor="clientPhone">Telephone client</label>
+          <label htmlFor="clientPhone">{t('facture.form.clientPhone')}</label>
           <input
             id="clientPhone"
             type="text"
             value={formData.clientPhone}
             onChange={(event) => setFormData((prev) => ({ ...prev, clientPhone: event.target.value }))}
-            placeholder="+212 6 00 00 00 00"
+            placeholder={t('facture.form.clientPhonePlaceholder')}
           />
 
-          <label htmlFor="tripDate">Date course</label>
+          <label htmlFor="tripDate">{t('facture.form.tripDate')}</label>
           <input
             id="tripDate"
             type="date"
@@ -186,16 +189,16 @@ const Facture = () => {
             onChange={(event) => setFormData((prev) => ({ ...prev, tripDate: event.target.value }))}
           />
 
-          <label htmlFor="route">Trajet</label>
+          <label htmlFor="route">{t('facture.form.route')}</label>
           <input
             id="route"
             type="text"
             value={formData.route}
             onChange={(event) => setFormData((prev) => ({ ...prev, route: event.target.value }))}
-            placeholder="Marrakech -> Agadir"
+            placeholder={t('facture.form.routePlaceholder')}
           />
 
-          <label htmlFor="details">Details service</label>
+          <label htmlFor="details">{t('facture.form.details')}</label>
           <textarea
             id="details"
             value={formData.details}
@@ -203,7 +206,7 @@ const Facture = () => {
             rows={4}
           />
 
-          <label htmlFor="quantity">Quantite</label>
+          <label htmlFor="quantity">{t('facture.form.quantity')}</label>
           <input
             id="quantity"
             type="number"
@@ -213,7 +216,7 @@ const Facture = () => {
             onChange={(event) => setFormData((prev) => ({ ...prev, quantity: Number(event.target.value) || 1 }))}
           />
 
-          <label htmlFor="unitPrice">Prix unitaire (MAD)</label>
+          <label htmlFor="unitPrice">{t('facture.form.unitPrice')}</label>
           <input
             id="unitPrice"
             type="number"
@@ -224,30 +227,28 @@ const Facture = () => {
           />
         </form>
 
-        <article className="invoice-preview print-zone" aria-label="Apercu de facture">
+        <article className="invoice-preview print-zone" aria-label={t('facture.previewAria')}>
           <header className="invoice-header">
             <img src={logoFacture} alt="EM Taxi Touristique logo" className="invoice-logo" />
             <div className="invoice-company">
               <h2>EM Taxi Touristique</h2>
-              <p>Rabat Sale Airport</p>
-              <p>+212 7 62 72 87 06</p>
             </div>
           </header>
 
           <section className="invoice-meta">
             <div>
-              <strong>Facture:</strong> {formData.invoiceNumber}
+              <strong>{t('facture.invoiceLabel')}:</strong> {formData.invoiceNumber}
             </div>
             <div>
-              <strong>Date:</strong> {formData.issueDate}
+              <strong>{t('facture.dateLabel')}:</strong> {formData.issueDate}
             </div>
             <div>
-              <strong>Date course:</strong> {formData.tripDate}
+              <strong>{t('facture.tripDateLabel')}:</strong> {formData.tripDate}
             </div>
           </section>
 
           <section className="invoice-customer">
-            <h3>Facturer a</h3>
+            <h3>{t('facture.billTo')}</h3>
             <p>{formData.clientName || '-'}</p>
             <p>{formData.clientEmail || '-'}</p>
             <p>{formData.clientPhone || '-'}</p>
@@ -256,11 +257,11 @@ const Facture = () => {
           <table className="invoice-table">
             <thead>
               <tr>
-                <th>Description</th>
-                <th>Trajet</th>
-                <th>Qt</th>
-                <th>Prix</th>
-                <th>Total</th>
+                <th>{t('facture.table.description')}</th>
+                <th>{t('facture.table.route')}</th>
+                <th>{t('facture.table.quantity')}</th>
+                <th>{t('facture.table.price')}</th>
+                <th>{t('facture.table.total')}</th>
               </tr>
             </thead>
             <tbody>
@@ -268,17 +269,34 @@ const Facture = () => {
                 <td>{formData.details || '-'}</td>
                 <td>{formData.route || '-'}</td>
                 <td>{formData.quantity}</td>
-                <td>{formData.unitPrice.toLocaleString('fr-MA')} MAD</td>
-                <td>{total.toLocaleString('fr-MA')} MAD</td>
+                <td>{formData.unitPrice.toLocaleString(numberLocale)} MAD</td>
+                <td>{total.toLocaleString(numberLocale)} MAD</td>
               </tr>
             </tbody>
           </table>
 
           <footer className="invoice-footer">
-            <p>Merci pour votre confiance.</p>
+            <p>{t('facture.thanks')}</p>
             <p className="invoice-total">
-              <strong>Montant total: {total.toLocaleString('fr-MA')} MAD</strong>
+              <strong>{t('facture.totalAmount')}: {total.toLocaleString(numberLocale)} MAD</strong>
             </p>
+            <div className="invoice-contact">
+              <p>{t('facture.contact.phone')}: +212 7 62 72 87 06</p>
+              <p>{t('facture.contact.email')}: em.taxi.maroc@gmail.com</p>
+              <p>
+                {t('facture.contact.website')}:{' '}
+                <a href="https://em-taxi.com/" target="_blank" rel="noreferrer">
+                  https://em-taxi.com/
+                </a>
+              </p>
+              <p>
+                {t('facture.contact.whatsapp')}:{' '}
+                <a href="https://wa.me/212762728706?text=slt%20em%20taxi" target="_blank" rel="noreferrer">
+                  https://wa.me/212762728706?text=slt%20em%20taxi
+                </a>
+              </p>
+              <p>{t('facture.contact.address')}</p>
+            </div>
           </footer>
         </article>
       </section>

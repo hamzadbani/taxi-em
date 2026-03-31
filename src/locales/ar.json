@@ -6,7 +6,8 @@
     "about": "من نحن",
     "reviews": "الآراء",
     "contact": "اتصل بنا",
-    "call": "اتصل"
+    "call": "اتصل",
+    "generatePdf": "إنشاء PDF"
   },
   "hero": {
     "subtitle": "خدمة نقل فاخر في المغرب — مطار الرباط-سلا",
@@ -243,6 +244,61 @@
     "cta": "اطلب رحلة",
     "close": "إغلاق المساعد",
     "open": "فتح المساعد"
+  },
+  "facture": {
+    "defaultDetails": "خدمة النقل السياحي",
+    "missingConfigError": "إعدادات تسجيل الدخول غير موجودة في .env",
+    "invalidCredentials": "بيانات الدخول غير صحيحة.",
+    "loginTitle": "تسجيل دخول الفاتورة",
+    "loginSubtitle": "سجل الدخول للوصول إلى مساحة الفاتورة.",
+    "missingEnvHint": "أضف بيانات الدخول في ملف .env.",
+    "emailLabel": "Gmail",
+    "emailPlaceholder": "email@example.com",
+    "passwordLabel": "كلمة المرور",
+    "passwordPlaceholder": "أدخل كلمة المرور",
+    "loginButton": "تسجيل الدخول",
+    "backToSite": "العودة إلى الموقع",
+    "generatorTitle": "مولد الفاتورة",
+    "generatorSubtitle": "املأ المعلومات ثم اطبع أو صدّر PDF.",
+    "logout": "تسجيل الخروج",
+    "printPdf": "طباعة / PDF",
+    "previewAria": "معاينة الفاتورة",
+    "invoiceLabel": "فاتورة",
+    "dateLabel": "التاريخ",
+    "tripDateLabel": "تاريخ الرحلة",
+    "billTo": "الفاتورة إلى",
+    "thanks": "شكراً لثقتكم.",
+    "totalAmount": "المبلغ الإجمالي",
+    "form": {
+      "invoiceNumber": "رقم الفاتورة",
+      "issueDate": "تاريخ الإصدار",
+      "clientName": "العميل",
+      "clientNamePlaceholder": "الاسم الكامل",
+      "clientEmail": "بريد العميل",
+      "clientEmailPlaceholder": "client@email.com",
+      "clientPhone": "هاتف العميل",
+      "clientPhonePlaceholder": "+212 6 00 00 00 00",
+      "tripDate": "تاريخ الرحلة",
+      "route": "المسار",
+      "routePlaceholder": "Marrakech -> Agadir",
+      "details": "تفاصيل الخدمة",
+      "quantity": "الكمية",
+      "unitPrice": "سعر الوحدة (MAD)"
+    },
+    "table": {
+      "description": "الوصف",
+      "route": "المسار",
+      "quantity": "الكمية",
+      "price": "السعر",
+      "total": "الإجمالي"
+    },
+    "contact": {
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "website": "الموقع",
+      "whatsapp": "واتساب",
+      "address": "Sale, Rabat 11025"
+    }
   },
   "notFound": {
     "title": "الصفحة غير موجودة",
