@@ -6,8 +6,10 @@ import { useLanguage } from '../contexts/LanguageContext'
 import './Facture.css'
 
 const SESSION_KEY = 'facture-authenticated'
-const AUTH_EMAIL = import.meta.env.VITE_FACTURE_LOGIN_EMAIL?.trim() ?? ''
-const AUTH_PASSWORD = import.meta.env.VITE_FACTURE_LOGIN_PASSWORD ?? ''
+const FALLBACK_EMAIL = 'em.taxi.maroc@gmail.com'
+const FALLBACK_PASSWORD = 'EmTaxi@2025'
+const AUTH_EMAIL = (import.meta.env.VITE_FACTURE_LOGIN_EMAIL || FALLBACK_EMAIL).trim()
+const AUTH_PASSWORD = import.meta.env.VITE_FACTURE_LOGIN_PASSWORD || FALLBACK_PASSWORD
 const IS_AUTH_CONFIGURED = AUTH_EMAIL.length > 0 && AUTH_PASSWORD.length > 0
 
 type FactureFormData = {
