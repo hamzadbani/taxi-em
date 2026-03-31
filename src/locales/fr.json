@@ -246,7 +246,7 @@
   "welcomeAssistant": {
     "title": "EM Assistant",
     "online": "En ligne",
-    "message": "Bonjour ! Bienvenue chez EM Taxi Touristique. Je suis votre assistant virtuel. Nous sommes là pour assurer votre confort et votre sécurité lors de tous vos déplacements. Comment puis-je vous aider aujourd'hui ?",
+    "message": "Bonjour ! Je suis EM Assistant. Comment puis-je vous aider ?",
     "cta": "Demander un trajet",
     "close": "Fermer l'assistant",
     "open": "Ouvrir l'assistant"

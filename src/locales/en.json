@@ -246,7 +246,7 @@
   "welcomeAssistant": {
     "title": "EM Assistant",
     "online": "Online",
-    "message": "Hello! Welcome to EM Taxi Touristique. I am your virtual assistant. We are here to ensure your comfort and safety during all your travels. How can I help you today?",
+    "message": "Hello! I am EM Assistant. How can I help you?",
     "cta": "Request a ride",
     "close": "Close assistant",
     "open": "Open assistant"

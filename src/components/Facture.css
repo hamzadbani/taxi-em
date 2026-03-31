@@ -1,0 +1,248 @@
+.facture-page {
+  min-height: 100vh;
+  background: linear-gradient(140deg, #081226, #13294b);
+  color: #0f172a;
+  padding: 32px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.facture-login-card {
+  width: min(460px, 100%);
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.facture-login-logo {
+  width: 180px;
+  height: auto;
+  display: block;
+  margin: 0 auto 16px;
+}
+
+.facture-login-card h1 {
+  margin-bottom: 8px;
+}
+
+.facture-login-card p {
+  margin: 0 0 16px;
+  color: #334155;
+}
+
+.facture-login-form {
+  display: grid;
+  gap: 10px;
+}
+
+.facture-login-form input,
+.facture-form input,
+.facture-form textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.facture-login-form input:focus,
+.facture-form input:focus,
+.facture-form textarea:focus {
+  outline: 2px solid #1d4ed8;
+  border-color: transparent;
+}
+
+.facture-error {
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.facture-primary-btn,
+.facture-secondary-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.facture-primary-btn {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.facture-secondary-btn {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.facture-back-link {
+  margin-top: 8px;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.facture-page-auth {
+  display: block;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.facture-controls {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.facture-controls h1 {
+  margin: 0 0 6px;
+}
+
+.facture-controls p {
+  margin: 0;
+  color: #334155;
+}
+
+.facture-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.facture-layout {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  align-items: start;
+}
+
+.facture-form {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.facture-form label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.invoice-preview {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.invoice-header {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.invoice-logo {
+  width: 180px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.invoice-company h2 {
+  margin: 0 0 6px;
+}
+
+.invoice-company p {
+  margin: 0;
+  color: #334155;
+}
+
+.invoice-meta,
+.invoice-customer {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.invoice-customer h3 {
+  margin: 0 0 4px;
+}
+
+.invoice-customer p {
+  margin: 0;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  padding: 10px;
+}
+
+.invoice-table th {
+  background: #f8fafc;
+}
+
+.invoice-footer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.invoice-footer p {
+  margin: 0;
+}
+
+.invoice-total {
+  margin-top: 8px !important;
+}
+
+@media (max-width: 960px) {
+  .facture-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .facture-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  body {
+    margin: 0;
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .facture-page {
+    background: #fff;
+    padding: 0;
+  }
+
+  .invoice-preview {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
