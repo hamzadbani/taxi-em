@@ -271,15 +271,41 @@
     "printPdf": "Print / PDF",
     "previewAria": "Invoice preview",
     "invoiceLabel": "Invoice",
+    "docTitle": "INVOICE",
     "dateLabel": "Date",
     "tripDateLabel": "Trip date",
+    "tripTimeLabel": "Time",
     "billTo": "Bill to",
+    "fromLabel": "Invoice from",
+    "toLabel": "Invoice to",
+    "invoiceNoLabel": "Invoice no.",
+    "clientSalutation": "Mr/Ms:",
+    "clientEmailPrefix": "EMAIL:",
+    "clientTelPrefix": "TEL:",
+    "signatureLabel": "Signature:",
+    "questionLine": "If you have any questions about this invoice, please contact us.",
     "thanks": "Thank you for your trust.",
     "totalAmount": "Total amount",
+    "company": {
+      "name": "EM-Taxi",
+      "line2": "TOURIST TRANSPORT",
+      "address": "Av. Mohammed V, Rue Moreno Rabat, Rabat 11025"
+    },
+    "legalFooter": "EM-Taxi tourist transport. Registered office Av. Mohammed V, Rue Moreno Rabat — Tax ID: 47259175 — Professional tax ID: 28502650 — Phone: +212 762 728 706 — Email: em.taxi.maroc@gmail.com",
+    "emptyDots": "………………………",
+    "totals": {
+      "subtotal": "Subtotal",
+      "vat": "VAT {{rate}}%",
+      "totalTtc": "Total incl. VAT"
+    },
     "form": {
       "invoiceNumber": "Invoice number",
       "issueDate": "Issue date",
+      "tripTime": "Trip time",
+      "vatRate": "VAT (%)",
       "clientName": "Client",
+      "clientLine2": "Client line 2 (optional)",
+      "clientLine2Placeholder": "Company, extra line…",
       "clientNamePlaceholder": "Full name",
       "clientEmail": "Client email",
       "clientEmailPlaceholder": "client@email.com",
@@ -293,11 +319,12 @@
       "unitPrice": "Unit price (MAD)"
     },
     "table": {
+      "id": "ID",
       "description": "Description",
       "route": "Route",
       "quantity": "Qty",
-      "price": "Price",
-      "total": "Total"
+      "price": "Price (MAD)",
+      "total": "Total (MAD)"
     },
     "contact": {
       "phone": "Phone",

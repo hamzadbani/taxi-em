@@ -264,15 +264,41 @@
     "printPdf": "طباعة / PDF",
     "previewAria": "معاينة الفاتورة",
     "invoiceLabel": "فاتورة",
+    "docTitle": "فاتورة",
     "dateLabel": "التاريخ",
     "tripDateLabel": "تاريخ الرحلة",
+    "tripTimeLabel": "الساعة",
     "billTo": "الفاتورة إلى",
+    "fromLabel": "فاتورة من",
+    "toLabel": "فاتورة إلى",
+    "invoiceNoLabel": "رقم الفاتورة",
+    "clientSalutation": "السيد/السيدة:",
+    "clientEmailPrefix": "البريد:",
+    "clientTelPrefix": "الهاتف:",
+    "signatureLabel": "التوقيع:",
+    "questionLine": "إن كان لديكم أي استفسار حول هذه الفاتورة، يرجى الاتصال بنا.",
     "thanks": "شكراً لثقتكم.",
     "totalAmount": "المبلغ الإجمالي",
+    "company": {
+      "name": "EM-Taxi",
+      "line2": "النقل السياحي",
+      "address": "شارع محمد الخامس، شارع مورينو الرباط، الرباط 11025"
+    },
+    "legalFooter": "EM-Taxi للنقل السياحي. المقر: شارع محمد الخامس، شارع مورينو الرباط — الرقم الضريبي: 47259175 — رقم التعريف بالضريبة المهنية: 28502650 — الهاتف: 0762728706 — البريد: em.taxi.maroc@gmail.com",
+    "emptyDots": "………………………",
+    "totals": {
+      "subtotal": "المجموع الفرعي",
+      "vat": "ضريبة القيمة المضافة {{rate}}٪",
+      "totalTtc": "الإجمالي شامل الضريبة"
+    },
     "form": {
       "invoiceNumber": "رقم الفاتورة",
       "issueDate": "تاريخ الإصدار",
+      "tripTime": "وقت الرحلة",
+      "vatRate": "ض.ق.م (٪)",
       "clientName": "العميل",
+      "clientLine2": "سطر ثانٍ (اختياري)",
+      "clientLine2Placeholder": "شركة، تفاصيل إضافية…",
       "clientNamePlaceholder": "الاسم الكامل",
       "clientEmail": "بريد العميل",
       "clientEmailPlaceholder": "client@email.com",
@@ -286,11 +312,12 @@
       "unitPrice": "سعر الوحدة (MAD)"
     },
     "table": {
+      "id": "م",
       "description": "الوصف",
       "route": "المسار",
       "quantity": "الكمية",
-      "price": "السعر",
-      "total": "الإجمالي"
+      "price": "السعر (درهم)",
+      "total": "الإجمالي (درهم)"
     },
     "contact": {
       "phone": "الهاتف",

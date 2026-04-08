@@ -12,17 +12,27 @@ const AUTH_EMAIL = (import.meta.env.VITE_FACTURE_LOGIN_EMAIL || FALLBACK_EMAIL).
 const AUTH_PASSWORD = import.meta.env.VITE_FACTURE_LOGIN_PASSWORD || FALLBACK_PASSWORD
 const IS_AUTH_CONFIGURED = AUTH_EMAIL.length > 0 && AUTH_PASSWORD.length > 0
 
+const pad2 = (n: number) => String(n).padStart(2, '0')
+
+const initialTripTime = () => {
+  const now = new Date()
+  return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`
+}
+
 type FactureFormData = {
   invoiceNumber: string
   issueDate: string
   clientName: string
   clientEmail: string
   clientPhone: string
+  clientLine2: string
   tripDate: string
+  tripTime: string
   route: string
   details: string
   quantity: number
   unitPrice: number
+  vatRate: number
 }
 
 const createInvoiceNumber = () => {
@@ -33,6 +43,16 @@ const createInvoiceNumber = () => {
 }
 
 const getTodayDate = () => new Date().toISOString().slice(0, 10)
+
+const formatDateLocale = (iso: string, language: 'fr' | 'en' | 'ar') => {
+  if (!iso) return '—'
+  const d = new Date(`${iso}T12:00:00`)
+  if (Number.isNaN(d.getTime())) return iso
+  const loc = language === 'ar' ? 'ar-MA' : language === 'en' ? 'en-GB' : 'fr-FR'
+  return d.toLocaleDateString(loc)
+}
+
+const formatTimeDisplay = (hhmm: string) => (hhmm && hhmm.includes(':') ? hhmm.replace(':', 'h') : hhmm || '—')
 
 const Facture = () => {
   const { t, language } = useLanguage()
@@ -46,15 +66,29 @@ const Facture = () => {
     clientName: '',
     clientEmail: '',
     clientPhone: '',
+    clientLine2: '',
     tripDate: getTodayDate(),
+    tripTime: initialTripTime(),
     route: '',
     details: t('facture.defaultDetails'),
     quantity: 1,
     unitPrice: 0,
+    vatRate: 12,
   })
 
-  const total = useMemo(() => formData.quantity * formData.unitPrice, [formData.quantity, formData.unitPrice])
+  const subtotalHt = useMemo(
+    () => formData.quantity * formData.unitPrice,
+    [formData.quantity, formData.unitPrice],
+  )
+  const vatAmount = useMemo(
+    () => subtotalHt * (formData.vatRate / 100),
+    [subtotalHt, formData.vatRate],
+  )
+  const totalTtc = useMemo(() => subtotalHt + vatAmount, [subtotalHt, vatAmount])
+
   const numberLocale = language === 'ar' ? 'ar-MA' : language === 'en' ? 'en-US' : 'fr-MA'
+  const emptyDots = t('facture.emptyDots')
+  const vatLabel = t('facture.totals.vat').replace(/\{\{rate\}\}/g, String(formData.vatRate))
 
   const onLogin = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -165,6 +199,15 @@ const Facture = () => {
             placeholder={t('facture.form.clientNamePlaceholder')}
           />
 
+          <label htmlFor="clientLine2">{t('facture.form.clientLine2')}</label>
+          <input
+            id="clientLine2"
+            type="text"
+            value={formData.clientLine2}
+            onChange={(event) => setFormData((prev) => ({ ...prev, clientLine2: event.target.value }))}
+            placeholder={t('facture.form.clientLine2Placeholder')}
+          />
+
           <label htmlFor="clientEmail">{t('facture.form.clientEmail')}</label>
           <input
             id="clientEmail"
@@ -189,6 +232,14 @@ const Facture = () => {
             type="date"
             value={formData.tripDate}
             onChange={(event) => setFormData((prev) => ({ ...prev, tripDate: event.target.value }))}
+          />
+
+          <label htmlFor="tripTime">{t('facture.form.tripTime')}</label>
+          <input
+            id="tripTime"
+            type="time"
+            value={formData.tripTime}
+            onChange={(event) => setFormData((prev) => ({ ...prev, tripTime: event.target.value }))}
           />
 
           <label htmlFor="route">{t('facture.form.route')}</label>
@@ -227,78 +278,136 @@ const Facture = () => {
             value={formData.unitPrice}
             onChange={(event) => setFormData((prev) => ({ ...prev, unitPrice: Number(event.target.value) || 0 }))}
           />
+
+          <label htmlFor="vatRate">{t('facture.form.vatRate')}</label>
+          <input
+            id="vatRate"
+            type="number"
+            min={0}
+            max={100}
+            step={0.5}
+            value={formData.vatRate}
+            onChange={(event) => setFormData((prev) => ({ ...prev, vatRate: Number(event.target.value) || 0 }))}
+          />
         </form>
 
-        <article className="invoice-preview print-zone" aria-label={t('facture.previewAria')}>
-          <header className="invoice-header">
-            <img src={logoFacture} alt="EM Taxi Touristique logo" className="invoice-logo" />
-            <div className="invoice-company">
-              <h2>EM Taxi Touristique</h2>
+        <article
+          className="invoice-doc print-zone"
+          dir={language === 'ar' ? 'rtl' : 'ltr'}
+          aria-label={t('facture.previewAria')}
+        >
+          <header className="invoice-doc-top">
+            <div className="invoice-doc-brand">
+              <img src={logoFacture} alt="EM Taxi Touristique" className="invoice-doc-logo" />
+              <div className="invoice-doc-brand-text">
+                <div className="invoice-doc-company-name">{t('facture.company.name')}</div>
+                <div className="invoice-doc-tagline-row" aria-hidden>
+                  <span className="invoice-doc-tagline-line" />
+                  <span className="invoice-doc-tagline">{t('facture.company.line2')}</span>
+                  <span className="invoice-doc-tagline-line" />
+                </div>
+                <div className="invoice-doc-address">{t('facture.company.address')}</div>
+              </div>
             </div>
+            <div className="invoice-doc-title">{t('facture.docTitle')}</div>
           </header>
 
-          <section className="invoice-meta">
-            <div>
-              <strong>{t('facture.invoiceLabel')}:</strong> {formData.invoiceNumber}
+          <section className="invoice-doc-columns">
+            <div className="invoice-doc-col">
+              <div className="invoice-doc-col-label">{t('facture.fromLabel')}</div>
+              <div className="invoice-doc-col-body invoice-doc-upper">
+                <div>{t('facture.company.name')}</div>
+                <div>{t('facture.company.line2')}</div>
+                <div>{t('facture.company.address')}</div>
+              </div>
             </div>
-            <div>
-              <strong>{t('facture.dateLabel')}:</strong> {formData.issueDate}
+            <div className="invoice-doc-col">
+              <div className="invoice-doc-col-label">{t('facture.toLabel')}</div>
+              <div className="invoice-doc-col-body invoice-doc-upper">
+                <div>{t('facture.clientSalutation')}</div>
+                <div>{formData.clientName || emptyDots}</div>
+                <div>{formData.clientLine2 || emptyDots}</div>
+                <div>
+                  {t('facture.clientEmailPrefix')} {formData.clientEmail || emptyDots}
+                </div>
+                <div>
+                  {t('facture.clientTelPrefix')} {formData.clientPhone || emptyDots}
+                </div>
+              </div>
             </div>
-            <div>
-              <strong>{t('facture.tripDateLabel')}:</strong> {formData.tripDate}
+            <div className="invoice-doc-col invoice-doc-col-meta">
+              <div>
+                <div className="invoice-doc-col-label">{t('facture.invoiceNoLabel')}</div>
+                <div className="invoice-doc-meta-value">{formData.invoiceNumber}</div>
+              </div>
+              <div>
+                <div className="invoice-doc-col-label">{t('facture.tripDateLabel')}</div>
+                <div className="invoice-doc-meta-value">{formatDateLocale(formData.tripDate, language)}</div>
+              </div>
+              <div>
+                <div className="invoice-doc-col-label">{t('facture.tripTimeLabel')}</div>
+                <div className="invoice-doc-meta-value">{formatTimeDisplay(formData.tripTime)}</div>
+              </div>
             </div>
           </section>
 
-          <section className="invoice-customer">
-            <h3>{t('facture.billTo')}</h3>
-            <p>{formData.clientName || '-'}</p>
-            <p>{formData.clientEmail || '-'}</p>
-            <p>{formData.clientPhone || '-'}</p>
-          </section>
+          <div className="invoice-sheet">
+            <table className="invoice-grid-table">
+              <thead>
+                <tr>
+                  <th className="invoice-th-id">{t('facture.table.id')}</th>
+                  <th className="invoice-th-desc">{t('facture.table.description')}</th>
+                  <th className="invoice-th-qty">{t('facture.table.quantity')}</th>
+                  <th className="invoice-th-num">{t('facture.table.price')}</th>
+                  <th className="invoice-th-num">{t('facture.table.total')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="invoice-td-id">1</td>
+                  <td className="invoice-td-desc">
+                    <span className="invoice-desc-main">{formData.details || '—'}</span>
+                    {formData.route ? (
+                      <span className="invoice-desc-sub">{formData.route}</span>
+                    ) : null}
+                  </td>
+                  <td className="invoice-td-qty">{formData.quantity}</td>
+                  <td className="invoice-td-num">{formData.unitPrice.toLocaleString(numberLocale)}</td>
+                  <td className="invoice-td-num">{subtotalHt.toLocaleString(numberLocale)}</td>
+                </tr>
+              </tbody>
+            </table>
 
-          <table className="invoice-table">
-            <thead>
-              <tr>
-                <th>{t('facture.table.description')}</th>
-                <th>{t('facture.table.route')}</th>
-                <th>{t('facture.table.quantity')}</th>
-                <th>{t('facture.table.price')}</th>
-                <th>{t('facture.table.total')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>{formData.details || '-'}</td>
-                <td>{formData.route || '-'}</td>
-                <td>{formData.quantity}</td>
-                <td>{formData.unitPrice.toLocaleString(numberLocale)} MAD</td>
-                <td>{total.toLocaleString(numberLocale)} MAD</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <footer className="invoice-footer">
-            <p>{t('facture.thanks')}</p>
-            <p className="invoice-total">
-              <strong>{t('facture.totalAmount')}: {total.toLocaleString(numberLocale)} MAD</strong>
-            </p>
-            <div className="invoice-contact">
-              <p>{t('facture.contact.phone')}: +212 7 62 72 87 06</p>
-              <p>{t('facture.contact.email')}: em.taxi.maroc@gmail.com</p>
-              <p>
-                {t('facture.contact.website')}:{' '}
-                <a href="https://em-taxi.com/" target="_blank" rel="noreferrer">
-                  https://em-taxi.com/
-                </a>
-              </p>
-              <p>
-                {t('facture.contact.whatsapp')}:{' '}
-                <a href="https://wa.me/212762728706?text=slt%20em%20taxi" target="_blank" rel="noreferrer">
-                  https://wa.me/212762728706?text=slt%20em%20taxi
-                </a>
-              </p>
-              <p>{t('facture.contact.address')}</p>
+            <div className="invoice-totals-wrap">
+              <table className="invoice-totals-table">
+                <tbody>
+                  <tr>
+                    <td className="invoice-totals-label">{t('facture.totals.subtotal')}</td>
+                    <td className="invoice-totals-value">{subtotalHt.toLocaleString(numberLocale)}</td>
+                  </tr>
+                  <tr>
+                    <td className="invoice-totals-label">{vatLabel}</td>
+                    <td className="invoice-totals-value">{vatAmount.toLocaleString(numberLocale)}</td>
+                  </tr>
+                  <tr>
+                    <td className="invoice-totals-label invoice-totals-strong">{t('facture.totals.totalTtc')}</td>
+                    <td className="invoice-totals-value invoice-totals-strong">{totalTtc.toLocaleString(numberLocale)}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+          </div>
+
+          <p className="invoice-question">{t('facture.questionLine')}</p>
+
+          <div className="invoice-signature-block">
+            <span className="invoice-signature-label">{t('facture.signatureLabel')}</span>
+            <div className="invoice-signature-area" />
+          </div>
+
+          <footer className="invoice-legal-footer">
+            <div className="invoice-legal-sep" role="separator" />
+            <p>{t('facture.legalFooter')}</p>
           </footer>
         </article>
       </section>

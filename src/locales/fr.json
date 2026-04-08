@@ -271,15 +271,41 @@
     "printPdf": "Imprimer / PDF",
     "previewAria": "Apercu de facture",
     "invoiceLabel": "Facture",
+    "docTitle": "FACTURE",
     "dateLabel": "Date",
-    "tripDateLabel": "Date course",
+    "tripDateLabel": "Date de course",
+    "tripTimeLabel": "Heure",
     "billTo": "Facturer a",
+    "fromLabel": "Facture de",
+    "toLabel": "Facture à",
+    "invoiceNoLabel": "Facture n°",
+    "clientSalutation": "M./Mme :",
+    "clientEmailPrefix": "EMAIL :",
+    "clientTelPrefix": "TEL :",
+    "signatureLabel": "Signature :",
+    "questionLine": "Si vous avez une question concernant la presente facture, n'hesitez pas a nous contacter.",
     "thanks": "Merci pour votre confiance.",
     "totalAmount": "Montant total",
+    "company": {
+      "name": "EM-Taxi",
+      "line2": "TRANSPORT TOURISTIQUE",
+      "address": "Av. Mohammed V, Rue Moreno Rabat, Rabat 11025"
+    },
+    "legalFooter": "EM-Taxi transport touristique. Siege social Av. Mohammed V, Rue Moreno Rabat — N° d'identification fiscale : 47259175 — Numero d'identification a la taxe professionnelle : 28502650 — TEL : 0762728706 — EMAIL : em.taxi.maroc@gmail.com",
+    "emptyDots": "………………………",
+    "totals": {
+      "subtotal": "Sous-total",
+      "vat": "TVA {{rate}}%",
+      "totalTtc": "Total TTC"
+    },
     "form": {
       "invoiceNumber": "Numero facture",
       "issueDate": "Date emission",
+      "tripTime": "Heure de course",
+      "vatRate": "TVA (%)",
       "clientName": "Client",
+      "clientLine2": "Ligne 2 client (optionnel)",
+      "clientLine2Placeholder": "Societe, complement…",
       "clientNamePlaceholder": "Nom complet",
       "clientEmail": "Email client",
       "clientEmailPlaceholder": "client@email.com",
@@ -293,11 +319,12 @@
       "unitPrice": "Prix unitaire (MAD)"
     },
     "table": {
+      "id": "ID",
       "description": "Description",
       "route": "Trajet",
-      "quantity": "Qt",
-      "price": "Prix",
-      "total": "Total"
+      "quantity": "Qte",
+      "price": "Prix (DH)",
+      "total": "Total (DH)"
     },
     "contact": {
       "phone": "Tel",
