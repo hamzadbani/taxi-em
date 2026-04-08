@@ -24,13 +24,19 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      # FTP-Deploy-Action speaks FTP/FTPS only — not SFTP (port 22). If hPanel lists "SFTP" only, use another action + SSH key.
       - name: Deploy to Hostinger (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_HOST }}
           username: ${{ secrets.HOSTINGER_USERNAME }}
           password: ${{ secrets.HOSTINGER_PASSWORD }}
-          port: ${{ secrets.HOSTINGER_PORT }}
+          # If HOSTINGER_PORT is unset, empty string breaks the FTP client — default 21.
+          port: ${{ secrets.HOSTINGER_PORT || '21' }}
+          # Optional: set repo secret HOSTINGER_FTP_PROTOCOL to ftps or ftps-legacy if plain ftp fails.
+          protocol: ${{ secrets.HOSTINGER_FTP_PROTOCOL || 'ftp' }}
           server-dir: ${{ secrets.HOSTINGER_SERVER_DIR }}
           local-dir: ./dist/
           dangerous-clean-slate: true
+          timeout: 120000
+          log-level: verbose
