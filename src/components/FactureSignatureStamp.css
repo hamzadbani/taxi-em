@@ -1,0 +1,152 @@
+.invoice-cachet {
+  width: min(280px, 100%);
+  flex-shrink: 0;
+}
+
+.invoice-cachet-border {
+  border: 3px double var(--inv-blue, #3d7dd9);
+  border-radius: 14px;
+  padding: 10px 12px 8px;
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 35%);
+  box-shadow: inset 0 0 0 1px rgba(61, 125, 217, 0.12);
+}
+
+.invoice-cachet-header {
+  text-align: center;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--inv-border, #d0d7e2);
+}
+
+.invoice-cachet-brand {
+  display: block;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--inv-blue, #3d7dd9);
+  text-transform: uppercase;
+}
+
+.invoice-cachet-tagline {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: var(--inv-muted, #555);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.invoice-cachet-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--inv-border, #d0d7e2);
+}
+
+.invoice-cachet-address,
+.invoice-cachet-phone {
+  display: block;
+  font-size: 0.55rem;
+  line-height: 1.35;
+  color: var(--inv-muted, #555);
+  max-width: 100%;
+}
+
+.invoice-cachet-pad {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--inv-border, #d0d7e2);
+  overflow: hidden;
+  min-height: 112px;
+}
+
+.invoice-sig-canvas {
+  display: block;
+  width: 100%;
+  height: 112px;
+  touch-action: none;
+  cursor: crosshair;
+  vertical-align: top;
+}
+
+.invoice-sig-print {
+  display: none;
+  width: 100%;
+  height: auto;
+  min-height: 112px;
+  object-fit: contain;
+  background: #fff;
+  vertical-align: top;
+}
+
+.invoice-signature-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 8px;
+  width: min(280px, 100%);
+  justify-content: flex-end;
+}
+
+.invoice-doc[dir='rtl'] .invoice-signature-toolbar {
+  justify-content: flex-start;
+}
+
+.invoice-sig-clear {
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 0.85rem;
+}
+
+.invoice-sig-hint {
+  font-size: 0.78rem;
+  color: var(--inv-muted, #555);
+  flex: 1 1 140px;
+  text-align: end;
+}
+
+.invoice-doc[dir='rtl'] .invoice-sig-hint {
+  text-align: start;
+}
+
+@media screen and (max-width: 720px) {
+  .invoice-signature-block {
+    align-items: stretch;
+  }
+
+  .invoice-cachet {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media print {
+  .invoice-sig-canvas {
+    display: none !important;
+  }
+
+  .invoice-sig-print {
+    display: block !important;
+    min-height: 0;
+    max-height: 120px;
+  }
+
+  .invoice-cachet-pad {
+    border-color: #ccc;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .invoice-cachet-border {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

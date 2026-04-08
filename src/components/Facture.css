@@ -477,13 +477,6 @@
   font-size: 0.88rem;
 }
 
-.invoice-signature-area {
-  width: min(260px, 100%);
-  min-height: 70px;
-  border: 1px dashed var(--inv-border);
-  background: #fafafa;
-}
-
 .invoice-legal-footer {
   margin-top: 4px;
 }
@@ -629,11 +622,6 @@
 
   .invoice-signature-block {
     align-items: stretch;
-  }
-
-  .invoice-signature-area {
-    width: 100%;
-    max-width: none;
   }
 }
 
