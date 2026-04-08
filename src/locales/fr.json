@@ -291,7 +291,21 @@
       "line2": "TRANSPORT TOURISTIQUE",
       "address": "Av. Mohammed V, Rue Moreno, Rabat 11025"
     },
-    "legalFooter": "EM-Taxi transport touristique. Siège social av. Mohammed V, Rue Moreno, Rabat 11025 — N° d'identification fiscale : 47259175 — Numéro d'identification à la taxe professionnelle : 28502650 — Site web : www.em-taxi.com — TEL : 0762728706 — EMAIL : em.taxi.maroc@gmail.com",
+    "legalFooter": {
+      "intro": "EM-Taxi transport touristique",
+      "addressLabel": "Siège social",
+      "address": "av. Mohammed V, Rue Moreno, Rabat 11025",
+      "taxIdLabel": "N° d'identification fiscale",
+      "taxId": "47259175",
+      "profTaxLabel": "Numéro d'identification à la taxe professionnelle",
+      "profTax": "28502650",
+      "websiteLabel": "Site web",
+      "websiteDisplay": "www.em-taxi.com",
+      "phoneLabel": "TEL",
+      "phoneDisplay": "+212 762 728 706",
+      "emailLabel": "EMAIL",
+      "email": "em.taxi.maroc@gmail.com"
+    },
     "emptyDots": "………………………",
     "totals": {
       "subtotal": "Sous-total",

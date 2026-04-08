@@ -12,6 +12,10 @@ const AUTH_EMAIL = (import.meta.env.VITE_FACTURE_LOGIN_EMAIL || FALLBACK_EMAIL).
 const AUTH_PASSWORD = import.meta.env.VITE_FACTURE_LOGIN_PASSWORD || FALLBACK_PASSWORD
 const IS_AUTH_CONFIGURED = AUTH_EMAIL.length > 0 && AUTH_PASSWORD.length > 0
 
+const LEGAL_WEBSITE_HREF = 'https://www.em-taxi.com/'
+const LEGAL_EMAIL_HREF = 'mailto:em.taxi.maroc@gmail.com'
+const LEGAL_PHONE_HREF = 'tel:+212762728706'
+
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
 const initialTripTime = () => {
@@ -352,45 +356,47 @@ const Facture = () => {
           </section>
 
           <div className="invoice-sheet">
-            <table className="invoice-grid-table">
-              <thead>
-                <tr>
-                  <th className="invoice-th-id">{t('facture.table.id')}</th>
-                  <th className="invoice-th-desc">{t('facture.table.description')}</th>
-                  <th className="invoice-th-qty">{t('facture.table.quantity')}</th>
-                  <th className="invoice-th-num">{t('facture.table.price')}</th>
-                  <th className="invoice-th-num">{t('facture.table.total')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="invoice-td-id">1</td>
-                  <td className="invoice-td-desc">
-                    <span className="invoice-desc-main">{formData.details || '—'}</span>
-                    {formData.route ? (
-                      <span className="invoice-desc-sub">{formData.route}</span>
-                    ) : null}
-                  </td>
-                  <td className="invoice-td-qty">{formData.quantity}</td>
-                  <td className="invoice-td-num">{formData.unitPrice.toLocaleString(numberLocale)}</td>
-                  <td className="invoice-td-num">{subtotalHt.toLocaleString(numberLocale)}</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div className="invoice-totals-wrap">
-              <table className="invoice-totals-table">
+            <div className="invoice-table-scroll">
+              <table className="invoice-grid-table">
+                <colgroup>
+                  <col className="invoice-col-id" />
+                  <col className="invoice-col-desc" />
+                  <col className="invoice-col-qty" />
+                  <col className="invoice-col-num" />
+                  <col className="invoice-col-num" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th className="invoice-th-id">{t('facture.table.id')}</th>
+                    <th className="invoice-th-desc">{t('facture.table.description')}</th>
+                    <th className="invoice-th-qty">{t('facture.table.quantity')}</th>
+                    <th className="invoice-th-num">{t('facture.table.price')}</th>
+                    <th className="invoice-th-num">{t('facture.table.total')}</th>
+                  </tr>
+                </thead>
                 <tbody>
                   <tr>
-                    <td className="invoice-totals-label">{t('facture.totals.subtotal')}</td>
+                    <td className="invoice-td-id">1</td>
+                    <td className="invoice-td-desc">
+                      <span className="invoice-desc-main">{formData.details || '—'}</span>
+                      {formData.route ? (
+                        <span className="invoice-desc-sub">{formData.route}</span>
+                      ) : null}
+                    </td>
+                    <td className="invoice-td-qty">{formData.quantity}</td>
+                    <td className="invoice-td-num">{formData.unitPrice.toLocaleString(numberLocale)}</td>
+                    <td className="invoice-td-num">{subtotalHt.toLocaleString(numberLocale)}</td>
+                  </tr>
+                  <tr className="invoice-totals-inline-row">
+                    <td className="invoice-totals-label" colSpan={4}>{t('facture.totals.subtotal')}</td>
                     <td className="invoice-totals-value">{subtotalHt.toLocaleString(numberLocale)}</td>
                   </tr>
-                  <tr>
-                    <td className="invoice-totals-label">{vatLabel}</td>
+                  <tr className="invoice-totals-inline-row">
+                    <td className="invoice-totals-label" colSpan={4}>{vatLabel}</td>
                     <td className="invoice-totals-value">{vatAmount.toLocaleString(numberLocale)}</td>
                   </tr>
-                  <tr>
-                    <td className="invoice-totals-label invoice-totals-strong">{t('facture.totals.totalTtc')}</td>
+                  <tr className="invoice-totals-inline-row invoice-totals-inline-row--ttc">
+                    <td className="invoice-totals-label invoice-totals-strong" colSpan={4}>{t('facture.totals.totalTtc')}</td>
                     <td className="invoice-totals-value invoice-totals-strong">{totalTtc.toLocaleString(numberLocale)}</td>
                   </tr>
                 </tbody>
@@ -407,7 +413,42 @@ const Facture = () => {
 
           <footer className="invoice-legal-footer">
             <div className="invoice-legal-sep" role="separator" />
-            <p>{t('facture.legalFooter')}</p>
+            <div className="invoice-legal-body">
+              <p className="invoice-legal-intro">{t('facture.legalFooter.intro')}</p>
+              <p className="invoice-legal-row">
+                <span className="invoice-legal-label">{t('facture.legalFooter.addressLabel')}</span>
+                {' : '}
+                {t('facture.legalFooter.address')}
+              </p>
+              <p className="invoice-legal-row">
+                <span className="invoice-legal-label">{t('facture.legalFooter.taxIdLabel')}</span>
+                {' : '}
+                {t('facture.legalFooter.taxId')}
+                <span className="invoice-legal-punct" aria-hidden="true"> · </span>
+                <span className="invoice-legal-label">{t('facture.legalFooter.profTaxLabel')}</span>
+                {' : '}
+                {t('facture.legalFooter.profTax')}
+              </p>
+              <p className="invoice-legal-row invoice-legal-row--contact">
+                <span className="invoice-legal-item">
+                  <span className="invoice-legal-label">{t('facture.legalFooter.websiteLabel')}</span>
+                  {' : '}
+                  <a href={LEGAL_WEBSITE_HREF} target="_blank" rel="noreferrer">
+                    {t('facture.legalFooter.websiteDisplay')}
+                  </a>
+                </span>
+                <span className="invoice-legal-item">
+                  <span className="invoice-legal-label">{t('facture.legalFooter.phoneLabel')}</span>
+                  {' : '}
+                  <a href={LEGAL_PHONE_HREF}>{t('facture.legalFooter.phoneDisplay')}</a>
+                </span>
+                <span className="invoice-legal-item">
+                  <span className="invoice-legal-label">{t('facture.legalFooter.emailLabel')}</span>
+                  {' : '}
+                  <a href={LEGAL_EMAIL_HREF}>{t('facture.legalFooter.email')}</a>
+                </span>
+              </p>
+            </div>
           </footer>
         </article>
       </section>

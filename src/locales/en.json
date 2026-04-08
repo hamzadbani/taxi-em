@@ -291,7 +291,21 @@
       "line2": "TOURIST TRANSPORT",
       "address": "Av. Mohammed V, Rue Moreno, Rabat 11025"
     },
-    "legalFooter": "EM-Taxi tourist transport. Registered office av. Mohammed V, Rue Moreno, Rabat 11025 — Tax ID: 47259175 — Professional tax ID: 28502650 — Website: www.em-taxi.com — Tel: 0762728706 — Email: em.taxi.maroc@gmail.com",
+    "legalFooter": {
+      "intro": "EM-Taxi tourist transport",
+      "addressLabel": "Registered office",
+      "address": "av. Mohammed V, Rue Moreno, Rabat 11025",
+      "taxIdLabel": "Tax ID (IF)",
+      "taxId": "47259175",
+      "profTaxLabel": "Professional tax ID (TP)",
+      "profTax": "28502650",
+      "websiteLabel": "Website",
+      "websiteDisplay": "www.em-taxi.com",
+      "phoneLabel": "Tel.",
+      "phoneDisplay": "+212 762 728 706",
+      "emailLabel": "Email",
+      "email": "em.taxi.maroc@gmail.com"
+    },
     "emptyDots": "………………………",
     "totals": {
       "subtotal": "Subtotal",

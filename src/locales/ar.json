@@ -284,7 +284,21 @@
       "line2": "النقل السياحي",
       "address": "شارع محمد الخامس، شارع مورينو، الرباط 11025"
     },
-    "legalFooter": "EM-Taxi للنقل السياحي. المقر: شارع محمد الخامس، شارع مورينو، الرباط 11025 — الرقم الضريبي: 47259175 — رقم التعريف بالضريبة المهنية: 28502650 — الموقع: www.em-taxi.com — الهاتف: 0762728706 — البريد: em.taxi.maroc@gmail.com",
+    "legalFooter": {
+      "intro": "EM-Taxi للنقل السياحي",
+      "addressLabel": "المقر",
+      "address": "شارع محمد الخامس، شارع مورينو، الرباط 11025",
+      "taxIdLabel": "الرقم الضريبي",
+      "taxId": "47259175",
+      "profTaxLabel": "رقم التعريف بالضريبة المهنية",
+      "profTax": "28502650",
+      "websiteLabel": "الموقع",
+      "websiteDisplay": "www.em-taxi.com",
+      "phoneLabel": "الهاتف",
+      "phoneDisplay": "+212 762 728 706",
+      "emailLabel": "البريد",
+      "email": "em.taxi.maroc@gmail.com"
+    },
     "emptyDots": "………………………",
     "totals": {
       "subtotal": "المجموع الفرعي",
