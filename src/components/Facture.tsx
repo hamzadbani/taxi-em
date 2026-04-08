@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import logoFacture from '../assets/logo-facture.jpeg'
@@ -58,11 +58,21 @@ const formatDateLocale = (iso: string, language: 'fr' | 'en' | 'ar') => {
 
 const formatTimeDisplay = (hhmm: string) => (hhmm && hhmm.includes(':') ? hhmm.replace(':', 'h') : hhmm || '—')
 
+/** iOS / iPadOS WebKit often mis-handles window.print() on the SPA root; print from a minimal child window instead. */
+function isLikelyIOS(): boolean {
+  if (typeof navigator === 'undefined') return false
+  const ua = navigator.userAgent
+  if (/iPad|iPhone|iPod/.test(ua)) return true
+  if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true
+  return false
+}
+
 const Facture = () => {
   const { t, language } = useLanguage()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [authError, setAuthError] = useState('')
+  const printRootRef = useRef<HTMLElement | null>(null)
   const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem(SESSION_KEY) === 'true')
   const [formData, setFormData] = useState<FactureFormData>({
     invoiceNumber: createInvoiceNumber(),
@@ -119,9 +129,62 @@ const Facture = () => {
     setPassword('')
   }
 
-  const onPrint = () => {
-    window.print()
-  }
+  const onPrint = useCallback(() => {
+    const root = printRootRef.current
+
+    const printInNewWindow = () => {
+      if (!root) {
+        window.print()
+        return
+      }
+      const w = window.open('', '_blank')
+      if (!w) {
+        window.print()
+        return
+      }
+      const headHtml = [
+        `<base href="${document.baseURI}">`,
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        ...Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map(
+          (node) => (node as HTMLLinkElement).outerHTML,
+        ),
+        ...Array.from(document.querySelectorAll('style')).map((node) => node.outerHTML),
+        `<style>
+          html, body { margin: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          @media print {
+            html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+          }
+        </style>`,
+      ].join('')
+      w.document.open()
+      w.document.write(
+        `<!DOCTYPE html><html><head>${headHtml}</head><body>${root.outerHTML}</body></html>`,
+      )
+      w.document.close()
+      const trigger = () => {
+        w.focus()
+        w.print()
+      }
+      if (w.document.readyState === 'complete') {
+        setTimeout(trigger, 300)
+      } else {
+        w.addEventListener('load', () => setTimeout(trigger, 300), { once: true })
+      }
+    }
+
+    if (isLikelyIOS()) {
+      printInNewWindow()
+      return
+    }
+
+    root?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setTimeout(() => window.print(), 50)
+      })
+    })
+  }, [])
 
   if (!isAuthenticated) {
     return (
@@ -296,6 +359,7 @@ const Facture = () => {
         </form>
 
         <article
+          ref={printRootRef}
           className="invoice-doc print-zone"
           dir={language === 'ar' ? 'rtl' : 'ltr'}
           aria-label={t('facture.previewAria')}
