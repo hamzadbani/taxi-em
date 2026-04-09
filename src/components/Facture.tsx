@@ -1,7 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import FactureSignatureStamp, {
-  type FactureSignatureStampHandle,
-} from './FactureSignatureStamp'
+import FactureSignatureStamp from './FactureSignatureStamp'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import logoFacture from '../assets/logo-facture.jpeg'
@@ -76,7 +74,6 @@ const Facture = () => {
   const [password, setPassword] = useState('')
   const [authError, setAuthError] = useState('')
   const printRootRef = useRef<HTMLElement | null>(null)
-  const signatureStampRef = useRef<FactureSignatureStampHandle>(null)
   const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem(SESSION_KEY) === 'true')
   const [formData, setFormData] = useState<FactureFormData>({
     invoiceNumber: createInvoiceNumber(),
@@ -134,7 +131,6 @@ const Facture = () => {
   }
 
   const onPrint = useCallback(() => {
-    signatureStampRef.current?.syncPrintSnapshot()
     const root = printRootRef.current
 
     const printInNewWindow = () => {
@@ -475,16 +471,7 @@ const Facture = () => {
 
           <p className="invoice-question">{t('facture.questionLine')}</p>
 
-          <FactureSignatureStamp
-            ref={signatureStampRef}
-            signatureLabel={t('facture.signatureLabel')}
-            stampBrand={t('facture.stampBrand')}
-            stampTagline={t('facture.stampTagline')}
-            stampAddress={t('facture.stampAddress')}
-            stampPhone={t('facture.stampPhone')}
-            clearLabel={t('facture.clearSignature')}
-            hintLabel={t('facture.signInStampHint')}
-          />
+          <FactureSignatureStamp signatureLabel={t('facture.signatureLabel')} />
 
           <footer className="invoice-legal-footer">
             <div className="invoice-legal-sep" role="separator" />
