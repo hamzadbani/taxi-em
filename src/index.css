@@ -1,4 +1,5 @@
 /* Fonts loaded async via index.html to avoid render-blocking */
+@import "tailwindcss";
 
 /* CSS Reset & Root Variables */
 :root {

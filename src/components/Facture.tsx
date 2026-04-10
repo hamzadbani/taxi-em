@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import FactureSignatureStamp from './FactureSignatureStamp'
 import type { FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import logoFacture from '../assets/logo-facture.jpeg'
 import { useLanguage } from '../contexts/LanguageContext'
 import './Facture.css'
@@ -40,11 +40,16 @@ type FactureFormData = {
   vatRate: number
 }
 
-const createInvoiceNumber = () => {
+const readDocKindFromUrl = (): 'invoice' | 'quote' =>
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('type') === 'quote'
+    ? 'quote'
+    : 'invoice'
+
+const createDocumentNumber = (kind: 'invoice' | 'quote') => {
   const now = new Date()
   const datePart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
   const timePart = `${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`
-  return `FAC-${datePart}-${timePart}`
+  return kind === 'invoice' ? `FAC-${datePart}-${timePart}` : `DEV-${datePart}-${timePart}`
 }
 
 const getTodayDate = () => new Date().toISOString().slice(0, 10)
@@ -70,13 +75,18 @@ function isLikelyIOS(): boolean {
 
 const Facture = () => {
   const { t, language } = useLanguage()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const docKind: 'invoice' | 'quote' = searchParams.get('type') === 'quote' ? 'quote' : 'invoice'
+  const isQuote = docKind === 'quote'
+  const lastSyncedKind = useRef<'invoice' | 'quote'>(readDocKindFromUrl())
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [authError, setAuthError] = useState('')
   const printRootRef = useRef<HTMLElement | null>(null)
   const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem(SESSION_KEY) === 'true')
   const [formData, setFormData] = useState<FactureFormData>({
-    invoiceNumber: createInvoiceNumber(),
+    invoiceNumber: createDocumentNumber(readDocKindFromUrl()),
     issueDate: getTodayDate(),
     clientName: '',
     clientEmail: '',
@@ -90,6 +100,12 @@ const Facture = () => {
     unitPrice: 0,
     vatRate: 12,
   })
+
+  useEffect(() => {
+    if (lastSyncedKind.current === docKind) return
+    lastSyncedKind.current = docKind
+    setFormData((prev) => ({ ...prev, invoiceNumber: createDocumentNumber(docKind) }))
+  }, [docKind])
 
   const subtotalHt = useMemo(
     () => formData.quantity * formData.unitPrice,
@@ -220,21 +236,53 @@ const Facture = () => {
             {authError && <p className="facture-error">{authError}</p>}
 
             <button type="submit" className="facture-primary-btn">{t('facture.loginButton')}</button>
-            <Link to="/" className="facture-back-link">{t('facture.backToSite')}</Link>
+            <Link to="/" className="facture-secondary-btn facture-btn-link">
+              {t('facture.returnHome')}
+            </Link>
           </form>
         </section>
       </main>
     )
   }
 
+  const setDocKind = (kind: 'invoice' | 'quote') => {
+    if (kind === 'quote') setSearchParams({ type: 'quote' })
+    else setSearchParams({})
+  }
+
   return (
     <main className="facture-page facture-page-auth">
       <section className="facture-controls no-print">
-        <div>
-          <h1>{t('facture.generatorTitle')}</h1>
-          <p>{t('facture.generatorSubtitle')}</p>
+        <div className="facture-controls-intro">
+          <div
+            className="facture-doc-type-toggle"
+            role="group"
+            aria-label={t('facture.docTypeToggleAria')}
+          >
+            <button
+              type="button"
+              className={`facture-doc-type-btn${docKind === 'invoice' ? ' is-active' : ''}`}
+              onClick={() => setDocKind('invoice')}
+              aria-pressed={docKind === 'invoice'}
+            >
+              {t('facture.docTypeInvoice')}
+            </button>
+            <button
+              type="button"
+              className={`facture-doc-type-btn${docKind === 'quote' ? ' is-active' : ''}`}
+              onClick={() => setDocKind('quote')}
+              aria-pressed={docKind === 'quote'}
+            >
+              {t('facture.docTypeQuote')}
+            </button>
+          </div>
+          <h1>{isQuote ? t('facture.generatorTitleQuote') : t('facture.generatorTitle')}</h1>
+          <p>{isQuote ? t('facture.generatorSubtitleQuote') : t('facture.generatorSubtitle')}</p>
         </div>
         <div className="facture-actions">
+          <Link to="/" className="facture-secondary-btn facture-btn-link no-print">
+            {t('facture.returnHome')}
+          </Link>
           <button type="button" className="facture-secondary-btn" onClick={onLogout}>{t('facture.logout')}</button>
           <button type="button" className="facture-primary-btn" onClick={onPrint}>{t('facture.printPdf')}</button>
         </div>
@@ -242,7 +290,9 @@ const Facture = () => {
 
       <section className="facture-layout">
         <form className="facture-form no-print" onSubmit={(event) => event.preventDefault()}>
-          <label htmlFor="invoiceNumber">{t('facture.form.invoiceNumber')}</label>
+          <label htmlFor="invoiceNumber">
+            {isQuote ? t('facture.form.quoteNumber') : t('facture.form.invoiceNumber')}
+          </label>
           <input
             id="invoiceNumber"
             type="text"
@@ -363,7 +413,7 @@ const Facture = () => {
           ref={printRootRef}
           className="invoice-doc print-zone"
           dir={language === 'ar' ? 'rtl' : 'ltr'}
-          aria-label={t('facture.previewAria')}
+          aria-label={isQuote ? t('facture.previewAriaQuote') : t('facture.previewAria')}
         >
           <header className="invoice-doc-top">
             <div className="invoice-doc-brand">
@@ -378,12 +428,14 @@ const Facture = () => {
                 <div className="invoice-doc-address">{t('facture.company.address')}</div>
               </div>
             </div>
-            <div className="invoice-doc-title">{t('facture.docTitle')}</div>
+            <div className="invoice-doc-title">{isQuote ? t('facture.docTitleQuote') : t('facture.docTitle')}</div>
           </header>
 
           <section className="invoice-doc-columns">
             <div className="invoice-doc-col">
-              <div className="invoice-doc-col-label">{t('facture.fromLabel')}</div>
+              <div className="invoice-doc-col-label">
+                {isQuote ? t('facture.fromLabelQuote') : t('facture.fromLabel')}
+              </div>
               <div className="invoice-doc-col-body invoice-doc-upper">
                 <div>{t('facture.company.name')}</div>
                 <div>{t('facture.company.line2')}</div>
@@ -391,7 +443,9 @@ const Facture = () => {
               </div>
             </div>
             <div className="invoice-doc-col">
-              <div className="invoice-doc-col-label">{t('facture.toLabel')}</div>
+              <div className="invoice-doc-col-label">
+                {isQuote ? t('facture.toLabelQuote') : t('facture.toLabel')}
+              </div>
               <div className="invoice-doc-col-body invoice-doc-upper">
                 <div>{t('facture.clientSalutation')}</div>
                 <div>{formData.clientName || emptyDots}</div>
@@ -406,7 +460,9 @@ const Facture = () => {
             </div>
             <div className="invoice-doc-col invoice-doc-col-meta">
               <div>
-                <div className="invoice-doc-col-label">{t('facture.invoiceNoLabel')}</div>
+                <div className="invoice-doc-col-label">
+                  {isQuote ? t('facture.quoteNoLabel') : t('facture.invoiceNoLabel')}
+                </div>
                 <div className="invoice-doc-meta-value">{formData.invoiceNumber}</div>
               </div>
               <div>
@@ -469,9 +525,11 @@ const Facture = () => {
             </div>
           </div>
 
-          <p className="invoice-question">{t('facture.questionLine')}</p>
+          <p className="invoice-question">
+            {isQuote ? t('facture.questionLineQuote') : t('facture.questionLine')}
+          </p>
 
-          <FactureSignatureStamp signatureLabel={t('facture.signatureLabel')} />
+          {!isQuote ? <FactureSignatureStamp signatureLabel={t('facture.signatureLabel')} /> : null}
 
           <footer className="invoice-legal-footer">
             <div className="invoice-legal-sep" role="separator" />

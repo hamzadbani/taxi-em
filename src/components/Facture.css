@@ -83,6 +83,18 @@
   color: #0f172a;
 }
 
+a.facture-btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.facture-login-form .facture-btn-link {
+  margin-top: 4px;
+}
+
 .facture-back-link {
   margin-top: 8px;
   color: #1d4ed8;
@@ -107,6 +119,44 @@
   justify-content: space-between;
   align-items: center;
   gap: 14px;
+  flex-wrap: wrap;
+}
+
+.facture-controls-intro {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.facture-doc-type-toggle {
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  gap: 2px;
+}
+
+.facture-doc-type-btn {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.facture-doc-type-btn:hover {
+  color: #0f172a;
+}
+
+.facture-doc-type-btn.is-active {
+  background: #fff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
 }
 
 .facture-controls h1 {
