@@ -152,7 +152,7 @@ const About = () => {
                     <div className="about-image">
                         <img
                             src={driverImg}
-                            alt="Chauffeur professionnel EM Taxi Touristique - Transport premium au Maroc depuis 2009"
+                            alt={t('about.imageAlt')}
                             loading="lazy"
                             decoding="async"
                             width="600"

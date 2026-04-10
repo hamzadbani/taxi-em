@@ -1,14 +1,22 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import './Hero.css';
 
 import heroVideoUrl from '../assets/car.webm';
+
+const PHONE_TEL = 'tel:+212762728706';
+const WHATSAPP_NUMBER = '212762728706';
 
 const Hero = () => {
     const { t } = useLanguage();
     const [isLoaded, setIsLoaded] = useState(false);
     const [videoReady, setVideoReady] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
+
+    const whatsappHref = useMemo(() => {
+        const text = encodeURIComponent(t('hero.whatsappMessage'));
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    }, [t]);
 
     useEffect(() => {
         const t1 = setTimeout(() => setIsLoaded(true), 100);
@@ -22,7 +30,7 @@ const Hero = () => {
             ([e]) => {
                 if (e?.isIntersecting && !videoReady) setVideoReady(true);
             },
-            { rootMargin: '50px' }
+            { rootMargin: '50px' },
         );
         obs.observe(el);
         return () => obs.disconnect();
@@ -36,9 +44,15 @@ const Hero = () => {
         if (p?.catch) p.catch(() => {});
     }, [videoReady]);
 
+    const videoAria =
+        t('hero.subtitle') +
+        ' — ' +
+        t('hero.title') +
+        ' ' +
+        t('hero.titleLine2');
+
     return (
         <section className="hero" id="accueil" aria-label="Section principale - EM Taxi Touristique">
-            {/* Background Video - lazy-loaded to avoid blocking LCP and fix ERR_CONNECTION_FAILED (path without space) */}
             <video
                 ref={videoRef}
                 className="hero-video"
@@ -50,32 +64,57 @@ const Hero = () => {
                 poster="/logo.png"
                 width={1920}
                 height={1080}
-                aria-label="Vidéo de présentation EM Taxi Touristique - Transport premium au Maroc"
+                aria-label={videoAria}
             >
                 {videoReady && (
                     <>
                         <source src={heroVideoUrl} type="video/webm" />
-                        {/* Safari (iOS) fallback: add public/car.mp4 for full compatibility */}
                         <source src="/car.mp4" type="video/mp4" />
                     </>
                 )}
                 Votre navigateur ne supporte pas la vidéo.
             </video>
 
-            {/* Dark Overlay */}
             <div className="hero-overlay" aria-hidden="true"></div>
 
-            {/* Content */}
             <div className={`hero-content ${isLoaded ? 'hero-content-loaded' : ''}`}>
                 <header className="hero-text">
                     <p className="hero-subtitle">{t('hero.subtitle')}</p>
-                    <h1 className="hero-title">{t('hero.title')}<br className="hero-title-br" />{t('hero.titleLine2')}</h1>
+                    <h1 className="hero-title">
+                        {t('hero.title')}
+                        <br className="hero-title-br" />
+                        {t('hero.titleLine2')}
+                    </h1>
+                    <p className="hero-trust-line">{t('hero.trustLine')}</p>
+                    <p className="hero-internal-nav">
+                        <a href="#service-airport" className="hero-internal-link">
+                            {t('hero.airportAnchor')}
+                        </a>
+                        <span className="hero-internal-sep" aria-hidden="true">
+                            ·
+                        </span>
+                        <a href="#avis" className="hero-internal-link">
+                            {t('reviews.title')} {t('reviews.titleHighlight')}
+                        </a>
+                    </p>
                 </header>
 
                 <div className="hero-right">
                     <div className="hero-cta">
-                        <a href="#contact" className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi Touristique`}>
+                        <a href="#contact" className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi`}>
                             {t('hero.cta')}
+                        </a>
+                        <a
+                            href={whatsappHref}
+                            className="btn-whatsapp"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${t('hero.ctaWhatsapp')} — EM Taxi Rabat-Salé`}
+                        >
+                            {t('hero.ctaWhatsapp')}
+                        </a>
+                        <a href={PHONE_TEL} className="btn-call" aria-label={`${t('hero.ctaCall')} +212 7 62 72 87 06`}>
+                            {t('hero.ctaCall')}
                         </a>
                         <a href="#tarifs" className="hero-cta-secondary">
                             {t('hero.ctaPricing')}

@@ -12,6 +12,7 @@ const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     const quickLinks = [
+        { name: t('services.airport.title'), href: '#service-airport' },
         { name: t('navbar.home'), href: '#accueil' },
         { name: t('navbar.about'), href: '#apropos' },
         { name: t('navbar.reviews'), href: '#avis' },
@@ -67,11 +68,12 @@ const Footer = () => {
                 <div className="footer-main">
                     {/* Company Info */}
                     <div className="footer-column footer-about">
-                        <img src={logo} alt="EM Taxi Touristique - Logo - Transport Premium au Maroc" className="footer-logo" width="140" height="70" loading="lazy" />
+                        <img src={logo} alt={t('navbar.logoAlt')} className="footer-logo" width="140" height="70" loading="lazy" />
                         <h3 className="footer-company-name">EM Taxi Touristique</h3>
                         <p className="footer-description">
                             {t('footer.description')}
                         </p>
+                        <p className="footer-local-keywords">{t('footer.localKeywords')}</p>
                         <div className="footer-social">
                             {socialLinks.map((social) => {
                                 const IconComponent = social.icon;

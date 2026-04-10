@@ -46,14 +46,14 @@ const Reviews = () => {
           data-elfsight-app-lazy
         />
 
-        <section className="reviews-client-photos" aria-label="Photos clients">
-          <h3 className="reviews-client-photos-title">Photos clients</h3>
+        <section className="reviews-client-photos" aria-label={t('reviews.clientPhotosTitle')}>
+          <h3 className="reviews-client-photos-title">{t('reviews.clientPhotosTitle')}</h3>
           <div className="reviews-client-photos-grid">
             <figure className="reviews-client-photo-card">
-              <img src={clientPhoto1} alt="Client satisfait avec chauffeur" loading="lazy" />
+              <img src={clientPhoto1} alt={t('reviews.photoAlt1')} loading="lazy" />
             </figure>
             <figure className="reviews-client-photo-card">
-              <img src={clientPhoto2} alt="Client satisfait pendant le trajet" loading="lazy" />
+              <img src={clientPhoto2} alt={t('reviews.photoAlt2')} loading="lazy" />
             </figure>
           </div>
         </section>

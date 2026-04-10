@@ -11,6 +11,7 @@
     "generate": "Generer",
     "logoSubtitle": "Taxi touristique",
     "logoAria": "EM Taxi Touristique — Accueil",
+    "logoAlt": "EM Taxi Touristique — taxi Aéroport Rabat-Salé, chauffeur privé Rabat & Salé",
     "mainNav": "Navigation principale",
     "menuTitle": "Menu du site",
     "menuHeading": "Menu",
@@ -20,22 +21,32 @@
     "ctaSelectAria": "Actions rapides : generer, contact, appeler"
   },
   "hero": {
-    "subtitle": "SERVICE DE TRANSPORT DE LUXE AU MAROC — AÉROPORT RABAT-SALÉ",
-    "title": "Transport premium & taxi touristique",
-    "titleLine2": "Voitures de luxe avec chauffeur — Aéroport Rabat-Salé",
-    "cta": "Réservez Maintenant",
-    "ctaPricing": "Voir les tarifs",
+    "subtitle": "TAXI PREMIUM AÉROPORT RABAT-SALÉ — CHAUFFEUR PRIVÉ — 24/7",
+    "title": "Taxi premium Aéroport Rabat-Salé",
+    "titleLine2": "Transferts & chauffeur privé Rabat · Salé — 24h/24",
+    "cta": "Réserver maintenant",
+    "ctaPricing": "Tarifs aéroport",
+    "ctaWhatsapp": "WhatsApp",
+    "ctaCall": "Appeler",
+    "trustLine": "Avis Google · Flotte Mercedes & BMW · Suivi de vol",
+    "airportAnchor": "Transfert aéroport Rabat-Salé",
+    "whatsappMessage": "Bonjour EM Taxi, je souhaite un transfert Aéroport Rabat-Salé (date / heure / vol si besoin). Merci !",
     "learnMore": "En savoir plus",
     "learnMoreLinks": "Services · Tarifs · À propos · Contact"
   },
   "services": {
-    "label": "TRANSPORT TOURISTIQUE & PREMIUM",
+    "label": "AÉROPORT RABAT-SALÉ & TRANSPORT PREMIUM",
     "title": "Services de Transport",
-    "titleHighlight": "de Luxe",
-    "subtitle": "Chauffeur privé et transport touristique : transferts aéroport, affaires, événements. Flotte Mercedes & BMW, disponible 24h/24.",
+    "titleHighlight": "à Rabat & Salé",
+    "subtitle": "Spécialiste taxi aéroport Rabat-Salé et chauffeur privé à Rabat et Salé. Transferts RBA 24/7, transport premium, taxi touristique — Mercedes & BMW.",
+    "imageAltSuffix": "— EM Taxi Touristique, Rabat & Salé",
     "airport": {
-      "title": "Transferts Aéroport",
-      "description": "Service de prise en charge et dépose fiable vers tous les aéroports. Suivi de vol pour une parfaite ponctualité et un voyage sans stress."
+      "title": "Taxi & transfert Aéroport Rabat-Salé",
+      "description": "Notre priorité : prise en charge et dépose à l'aéroport Rabat-Salé (RBA), Rabat et Salé. Suivi de vol, ponctualité, véhicules premium — idéal pour voyageurs et entreprises locales.",
+      "imageAlt": "Taxi aéroport Rabat-Salé et transfert RBA — chauffeur privé EM Taxi",
+      "badge": "Service principal",
+      "cta": "Réserver transfert aéroport",
+      "ctaSecondary": "Voir les tarifs"
     },
     "business": {
       "title": "Professionnel & Entreprise",
@@ -55,7 +66,7 @@
     "label": "NOS TARIFS",
     "title": "Choisissez Votre",
     "titleHighlight": "Formule Premium",
-    "subtitle": "Tarifs transparents et compétitifs pour tous nos services de transport premium",
+    "subtitle": "Tarifs clairs pour taxi aéroport Rabat-Salé, trajets Rabat & Salé et formules premium (Standard, Affaires, Premium).",
     "standard": {
       "name": "Standard",
       "description": "Parfait pour les transferts aéroport et les trajets en ville",
@@ -99,6 +110,7 @@
     }
   },
   "about": {
+    "imageAlt": "Chauffeur privé EM Taxi — taxi Aéroport Rabat-Salé, Rabat & Salé",
     "label": "À PROPOS DE NOUS",
     "seo": {
       "brief": "EM Taxi propose des voitures de luxe avec chauffeur et du transport touristique à Casablanca, Marrakech et Rabat depuis 2009. Chauffeur privé, transferts aéroport, affaires et événements — Mercedes et BMW, 24h/24.",
@@ -170,7 +182,10 @@
     "qrAlt": "QR code pour laisser un avis sur Google — EM Taxi Maroc",
     "qrCaption": "Scannez pour laisser un avis sur Google",
     "disclaimer": "Avis Google — EM Taxi Maroc. Les avis sont gérés par Google.",
-    "ariaLabel": "Avis clients Google — EM Taxi"
+    "ariaLabel": "Avis clients Google — EM Taxi",
+    "photoAlt1": "Client EM Taxi — taxi Aéroport Rabat-Salé, chauffeur privé",
+    "photoAlt2": "Trajet confort Rabat & Salé — transport premium EM Taxi",
+    "clientPhotosTitle": "Photos clients"
   },
   "contact": {
     "label": "CONTACTEZ-NOUS",
@@ -226,7 +241,8 @@
     }
   },
   "footer": {
-    "description": "Votre partenaire de confiance pour un transport premium et professionnel au Maroc. Excellence, ponctualité et confort depuis 2009.",
+    "description": "Taxi premium Aéroport Rabat-Salé, chauffeur privé Rabat & Salé, transferts RBA 24/7. Transport premium et taxi touristique — depuis 2009.",
+    "localKeywords": "Zones : Rabat, Salé, Aéroport Rabat-Salé (RBA).",
     "share": "Partager cette page",
     "shareTwitter": "Partager sur Twitter",
     "shareFacebook": "Partager sur Facebook",

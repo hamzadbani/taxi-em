@@ -101,7 +101,7 @@ export function Navbar() {
             >
               <img
                 src={logo}
-                alt=""
+                alt={t('navbar.logoAlt')}
                 width={280}
                 height={90}
                 decoding="async"

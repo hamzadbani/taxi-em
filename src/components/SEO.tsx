@@ -1,14 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const SEO = () => {
+const SITE = 'https://em-taxi.com';
+const LOCAL_ID = `${SITE}/#localbusiness`;
+const TAXI_SERVICE_ID = `${SITE}/#taxi-service-airport`;
+
+export default function SEO() {
     const { language } = useLanguage();
 
     useEffect(() => {
-        // Update document language
         document.documentElement.lang = language === 'ar' ? 'ar' : language === 'en' ? 'en' : 'fr';
 
-        // Update meta tags based on language
         const updateMetaTag = (name: string, content: string, isProperty = false) => {
             const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
             let meta = document.querySelector(selector) as HTMLMetaElement;
@@ -25,40 +27,41 @@ const SEO = () => {
             meta.setAttribute('content', content);
         };
 
-        // SEO content (title 50-60 chars, description 120-160 chars; keywords in title/meta/headings)
         const seoContent = {
             fr: {
-                title: 'EM Taxi | Transport premium & taxi touristique | Maroc',
-                description: 'Chauffeur privé et transport de luxe au Maroc. Transferts aéroport Rabat, Casablanca, Marrakech. Transport touristique. Réservez 24/7.',
-                keywords: 'transport de luxe maroc, services de transport de luxe au maroc, voitures de luxe avec chauffeur, chauffeur privé maroc, transport touristique maroc, transfert aéroport casablanca, taxi aéroport maroc, navette aéroport, Mercedes chauffeur maroc, réservation chauffeur privé, VIP transport maroc, Casablanca Marrakech Rabat',
+                title: 'Taxi Aéroport Rabat-Salé | Transfert & chauffeur privé 24/7 | EM Taxi',
+                description:
+                    'Taxi premium et transfert aéroport Rabat-Salé 24/7. Chauffeur privé Rabat, Salé, navette aéroport. Taxi touristique & transport premium. Réservez par téléphone ou WhatsApp.',
+                keywords:
+                    'taxi aéroport Rabat-Salé, transfert aéroport Rabat, chauffeur privé Rabat, taxi touristique Rabat-Salé, transport premium Rabat-Salé, navette aéroport Salé, taxi Rabat',
             },
             en: {
-                title: 'EM Taxi | Premium transport & tourist taxi | Morocco',
-                description: 'Private chauffeur and luxury transport in Morocco. Airport transfers Rabat, Casablanca, Marrakech. Tourist and business trips. Book 24/7.',
-                keywords: 'luxury transport morocco, luxury chauffeur service morocco, private chauffeur morocco, tourist transport morocco, airport transfer casablanca, taxi airport morocco, Mercedes chauffeur morocco, VIP transport morocco, Casablanca Marrakech Rabat',
+                title: 'Rabat-Salé Airport Taxi | Private Driver & Transfer 24/7 | EM Taxi',
+                description:
+                    'Premium airport taxi Rabat-Salé 24/7. Private chauffeur Rabat & Salé, airport shuttle, tourist taxi. Book by phone or WhatsApp.',
+                keywords:
+                    'Rabat-Salé airport taxi, Rabat airport transfer, private chauffeur Rabat, tourist taxi Rabat-Salé, premium transport Rabat Salé, airport shuttle Salé',
             },
             ar: {
-                title: 'EM Taxi | نقل مميز وتاكسي سياحي | المغرب',
-                description: 'سائق خاص وسيارات فاخرة في المغرب. نقل مميز، نقل مطار الرباط-سلا والدار البيضاء ومراكش. نقل سياحي واحترافي. حجز 24/7.',
-                keywords: 'نقل فاخر المغرب, خدمات نقل فاخر المغرب, سيارات فاخرة مع سائق, سائق خاص المغرب, نقل سياحي المغرب, نقل مطار الدار البيضاء, تاكسي مطار المغرب, مرسيدس سائق المغرب, الدار البيضاء مراكش الرباط',
+                title: 'تاكسي مطار الرباط-سلا | نقل و سائق خاص 24/7 | EM Taxi',
+                description:
+                    'تاكسي مميز ومطار الرباط-سلا على مدار الساعة. سائق خاص بالرباط وسلا، نقل سياحي ونقل مميز. احجز بالهاتف أو واتساب.',
+                keywords:
+                    'تاكسي مطار الرباط سلا, نقل المطار الرباط, سائق خاص الرباط, تاكسي سياحي الرباط سلا, نقل مميز الرباط سلا',
             },
         };
 
         const content = seoContent[language as keyof typeof seoContent] || seoContent.fr;
 
-        // Update title
         document.title = content.title;
-
-        // Update meta tags
         updateMetaTag('title', content.title);
         updateMetaTag('description', content.description);
         updateMetaTag('keywords', content.keywords);
         updateMetaTag('og:title', content.title, true);
         updateMetaTag('og:description', content.description, true);
-        updateMetaTag('twitter:title', content.title, true);
-        updateMetaTag('twitter:description', content.description, true);
+        updateMetaTag('twitter:title', content.title, false);
+        updateMetaTag('twitter:description', content.description, false);
 
-        // Update Open Graph locale
         const localeMap: Record<string, string> = {
             fr: 'fr_FR',
             en: 'en_US',
@@ -67,109 +70,114 @@ const SEO = () => {
         updateMetaTag('og:locale', localeMap[language] || 'fr_FR', true);
     }, [language]);
 
-    // Structured Data (JSON-LD) for LocalBusiness
-    const structuredData = {
-        '@context': 'https://schema.org',
-        '@type': 'LocalBusiness',
-        '@id': 'https://em-taxi.com/#organization',
-        name: 'EM Taxi Touristique',
-        alternateName: 'EM Taxi',
-        description: language === 'en'
-            ? 'Luxury transport service in Morocco since 2009. Private chauffeur, Mercedes & BMW. Airport transfers, tourist transport. Casablanca, Marrakech, Rabat. 24/7.'
-            : language === 'ar'
-                ? 'خدمة نقل فاخر في المغرب منذ 2009. سائق خاص، مرسيدس وبي إم دبليو. نقل المطار، النقل السياحي. الدار البيضاء، مراكش، الرباط. 24/7.'
-                : 'Services de transport de luxe au Maroc depuis 2009. Chauffeur privé, Mercedes & BMW. Transferts aéroport, transport touristique. Casablanca, Marrakech, Rabat. 24/7.',
-        url: 'https://em-taxi.com',
-        telephone: '+212762728706',
-        email: 'em.taxi.maroc@gmail.com',
-        address: {
-            '@type': 'PostalAddress',
-            addressCountry: 'MA',
-            addressLocality: 'Rabat',
-            streetAddress: 'Rabat-Salé Airport',
-        },
-        geo: {
-            '@type': 'GeoCoordinates',
-            addressCountry: 'MA',
-        },
-        openingHoursSpecification: {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: [
-                'Monday',
-                'Tuesday',
-                'Wednesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-                'Sunday',
+    const descriptions = useMemo(
+        () => ({
+            fr: 'Taxi premium et transfert aéroport Rabat-Salé, chauffeur privé Rabat & Salé, taxi touristique. Mercedes & BMW, disponible 24h/24.',
+            en: 'Premium airport taxi Rabat-Salé, private chauffeur in Rabat & Salé, tourist taxi. Mercedes & BMW fleet, 24/7.',
+            ar: 'تاكسي مميز ومطار الرباط-سلا، سائق خاص بالرباط وسلا، نقل سياحي. مرسيدس وبي إم دبليو، 24/7.',
+        }),
+        [],
+    );
+
+    const businessDescription =
+        language === 'en' ? descriptions.en : language === 'ar' ? descriptions.ar : descriptions.fr;
+
+    const structuredData = useMemo(
+        () => ({
+            '@context': 'https://schema.org',
+            '@graph': [
+                {
+                    '@type': 'LocalBusiness',
+                    '@id': LOCAL_ID,
+                    additionalType: 'https://schema.org/TaxiService',
+                    name: 'EM Taxi Touristique',
+                    alternateName: 'EM Taxi',
+                    description: businessDescription,
+                    url: SITE,
+                    telephone: '+212762728706',
+                    email: 'em.taxi.maroc@gmail.com',
+                    image: `${SITE}/logo.png`,
+                    priceRange: '$$$',
+                    address: {
+                        '@type': 'PostalAddress',
+                        streetAddress: 'Av. Mohammed V, Rue Moreno',
+                        addressLocality: 'Rabat',
+                        postalCode: '11025',
+                        addressRegion: 'Rabat-Salé-Kénitra',
+                        addressCountry: 'MA',
+                    },
+                    geo: {
+                        '@type': 'GeoCoordinates',
+                        latitude: 34.0515,
+                        longitude: -6.7515,
+                    },
+                    openingHoursSpecification: {
+                        '@type': 'OpeningHoursSpecification',
+                        dayOfWeek: [
+                            'Monday',
+                            'Tuesday',
+                            'Wednesday',
+                            'Thursday',
+                            'Friday',
+                            'Saturday',
+                            'Sunday',
+                        ],
+                        opens: '00:00',
+                        closes: '23:59',
+                    },
+                    areaServed: [
+                        { '@type': 'City', name: 'Rabat', addressCountry: 'MA' },
+                        { '@type': 'City', name: 'Salé', addressCountry: 'MA' },
+                        {
+                            '@type': 'Airport',
+                            name: 'Aéroport Rabat-Salé',
+                            addressCountry: 'MA',
+                            iataCode: 'RBA',
+                        },
+                    ],
+                    serviceType: [
+                        'Airport transfer',
+                        'Private chauffeur',
+                        'Tourist taxi',
+                        'Premium transport',
+                    ],
+                },
+                {
+                    '@type': 'TaxiService',
+                    '@id': TAXI_SERVICE_ID,
+                    name:
+                        language === 'en'
+                            ? 'Rabat-Salé airport transfer & private taxi'
+                            : language === 'ar'
+                              ? 'نقل مطار الرباط-سلا وتاكسي خاص'
+                              : 'Transfert aéroport Rabat-Salé & taxi privé',
+                    description: businessDescription,
+                    provider: { '@id': LOCAL_ID },
+                    areaServed: [
+                        { '@type': 'City', name: 'Rabat', addressCountry: 'MA' },
+                        { '@type': 'City', name: 'Salé', addressCountry: 'MA' },
+                        {
+                            '@type': 'Airport',
+                            name: 'Aéroport Rabat-Salé',
+                            addressCountry: 'MA',
+                            iataCode: 'RBA',
+                        },
+                    ],
+                    availableChannel: {
+                        '@type': 'ServiceChannel',
+                        serviceUrl: `${SITE}/#contact`,
+                        servicePhone: '+212762728706',
+                    },
+                },
             ],
-            opens: '00:00',
-            closes: '23:59',
-        },
-        priceRange: '$$$',
-        image: 'https://em-taxi.com/logo.png',
-        sameAs: [],
-        aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            reviewCount: '1000',
-        },
-        areaServed: [
-            { '@type': 'City', name: 'Casablanca', addressCountry: 'MA' },
-            { '@type': 'City', name: 'Marrakech', addressCountry: 'MA' },
-            { '@type': 'City', name: 'Rabat', addressCountry: 'MA' },
-            { '@type': 'City', name: 'Fès', addressCountry: 'MA' },
-            { '@type': 'Country', name: 'Morocco' },
-        ],
-        serviceType: [
-            'Luxury Transport',
-            'Private Chauffeur Service',
-            'Transport Touristique',
-            'Airport Transfer',
-            'VIP Transport',
-            'Business Transportation',
-            'Event Transportation',
-        ],
-        hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: 'Transportation Services',
-            itemListElement: [
-                {
-                    '@type': 'Offer',
-                    itemOffered: {
-                        '@type': 'Service',
-                        name: 'Standard - Luxury Sedan',
-                        description: 'Mercedes E-Class, BMW 5 Series',
-                    },
-                },
-                {
-                    '@type': 'Offer',
-                    itemOffered: {
-                        '@type': 'Service',
-                        name: 'Business - Executive Sedan',
-                        description: 'Mercedes S-Class, BMW 7 Series',
-                    },
-                },
-                {
-                    '@type': 'Offer',
-                    itemOffered: {
-                        '@type': 'Service',
-                        name: 'Premium - Luxury Van/SUV',
-                        description: 'Mercedes V-Class, Range Rover',
-                    },
-                },
-            ],
-        },
-    };
+        }),
+        [businessDescription, language],
+    );
 
     return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-            />
-        </>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
     );
-};
-
-export default SEO;
+}
