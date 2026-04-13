@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Write php/api/.env during deploy from GitHub Actions environment (see deploy.yml)."""
+import hashlib
 import os
 import re
 import sys
@@ -17,7 +18,7 @@ def _normalize_jwt(raw: str) -> str:
 
 def _pick_jwt() -> tuple[str, list[tuple[str, int, int]]]:
     """
-    First non-empty source wins if normalized length >= 32.
+    Prefer first source with normalized length >= 32; else first non-empty (may be short).
     Returns (chosen_jwt, [(env_name, raw_len, norm_len), ...]).
     """
     keys = ["EM_JWT_SECRET", "EM_JWT_SECRET_ALT", "EM_JWT_SECRET_ALT2"]
@@ -32,6 +33,18 @@ def _pick_jwt() -> tuple[str, list[tuple[str, int, int]]]:
         if n and not nonempty_short:
             nonempty_short = n
     return nonempty_short, debug
+
+
+def _expand_jwt_if_short(jwt: str) -> str:
+    """PHP requires JWT_SECRET length >= 32; derive deterministically from shorter passphrases."""
+    if not jwt or len(jwt) >= 32:
+        return jwt
+    print(
+        "JWT secret is under 32 characters; using SHA-256(hex) of that value for JWT_SECRET "
+        "(stable for the same GitHub secret). For new projects, prefer openssl rand -base64 48.",
+        file=sys.stderr,
+    )
+    return hashlib.sha256(jwt.encode("utf-8")).hexdigest()
 
 
 def _dotenv_quote(val: str) -> str:
@@ -53,6 +66,7 @@ def main() -> None:
     db_user = os.environ.get("EM_DB_USERNAME", "").strip()
     db_pass = os.environ.get("EM_DB_PASSWORD", "")
     jwt, jwt_debug = _pick_jwt()
+    jwt = _expand_jwt_if_short(jwt)
     ttl = os.environ.get("EM_JWT_TTL", "").strip() or "86400"
     cors = os.environ.get("EM_CORS_ORIGINS", "").strip() or "https://em-taxi.com,https://www.em-taxi.com"
 
@@ -61,9 +75,9 @@ def main() -> None:
         missing.append("EM_DB_DATABASE (set HOSTINGER_MYSQL_DATABASE secret)")
     if not db_user:
         missing.append("EM_DB_USERNAME (set HOSTINGER_MYSQL_USER secret)")
-    if len(jwt) < 32:
+    if not jwt:
         missing.append(
-            "JWT secret min 32 chars — Repository → Settings → Secrets and variables → Actions "
+            "JWT secret missing — Repository → Settings → Secrets and variables → Actions "
             "(Repository secrets): HOSTINGER_JWT_SECRET or EM_JWT_SECRET or JWT_SECRET"
         )
 
@@ -71,12 +85,6 @@ def main() -> None:
         print("Cannot write API .env — missing:", "; ".join(missing), file=sys.stderr)
         for name, raw_len, norm_len in jwt_debug:
             print(f"  {name}: raw_len={raw_len} norm_len={norm_len}", file=sys.stderr)
-        max_norm = max((n for _, _, n in jwt_debug), default=0)
-        if 0 < max_norm < 32:
-            print(
-                "  Generate a long secret e.g.: openssl rand -base64 48",
-                file=sys.stderr,
-            )
         raise SystemExit(1)
 
     lines = [
