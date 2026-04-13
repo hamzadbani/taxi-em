@@ -7,6 +7,11 @@ on:
     branches: ["main"]
     types: [closed]
   workflow_dispatch:
+    inputs:
+      include_seed:
+        description: "After migrations, run demo seed (only fills empty tables)"
+        type: boolean
+        default: false
 
 jobs:
   deploy:
@@ -73,3 +78,66 @@ jobs:
           dangerous-clean-slate: true
           timeout: 120000
           log-level: verbose
+
+  # MySQL migrations over SSH (same SQL as workflow "Database migrations (SSH)").
+  # Runs after each successful deploy. Repository → Settings → Variables: SKIP_DB_MIGRATE_ON_DEPLOY=true to disable.
+  migrate-database:
+    needs: deploy
+    if: ${{ vars.SKIP_DB_MIGRATE_ON_DEPLOY != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pack SQL files
+        run: |
+          mkdir -p pack
+          cp php/database/migration_002_drivers.sql pack/
+          cp php/database/migration_003_driver_photo.sql pack/
+          cp php/database/migration_004_dispatch_settings.sql pack/
+          cp php/database/seed_fake_if_empty.sql pack/
+          tar czf migrate-sql.tgz -C pack .
+
+      - name: Upload archive
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOSTINGER_SSH_HOST }}
+          username: ${{ secrets.HOSTINGER_SSH_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT || 22 }}
+          source: migrate-sql.tgz
+          target: /tmp/
+
+      - name: Extract and run mysql
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DB_USER: ${{ secrets.HOSTINGER_MYSQL_USER }}
+          DB_PASS: ${{ secrets.HOSTINGER_MYSQL_PASSWORD }}
+          DB_NAME: ${{ secrets.HOSTINGER_MYSQL_DATABASE }}
+          DB_HOST: ${{ secrets.HOSTINGER_MYSQL_HOST }}
+          # Push: short-circuit → 0. Manual "Run workflow" + seed checkbox → 1.
+          INCLUDE_SEED: ${{ github.event_name == 'workflow_dispatch' && (github.event.inputs.include_seed == true || github.event.inputs.include_seed == 'true') && '1' || '0' }}
+        with:
+          host: ${{ secrets.HOSTINGER_SSH_HOST }}
+          username: ${{ secrets.HOSTINGER_SSH_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT || 22 }}
+          envs: DB_USER,DB_PASS,DB_NAME,DB_HOST,INCLUDE_SEED
+          script: |
+            set -euo pipefail
+            H="${DB_HOST:-127.0.0.1}"
+            WORK=/tmp/em-taxi-migrate-$$
+            mkdir -p "$WORK"
+            tar xzf /tmp/migrate-sql.tgz -C "$WORK"
+            export MYSQL_PWD="$DB_PASS"
+            for f in migration_002_drivers.sql migration_003_driver_photo.sql migration_004_dispatch_settings.sql; do
+              echo ">>> $f"
+              mysql -h "$H" -u "$DB_USER" "$DB_NAME" < "$WORK/$f"
+            done
+            if [ "${INCLUDE_SEED:-0}" = "1" ]; then
+              echo ">>> seed_fake_if_empty.sql"
+              mysql -h "$H" -u "$DB_USER" "$DB_NAME" < "$WORK/seed_fake_if_empty.sql"
+            fi
+            unset MYSQL_PWD
+            rm -rf "$WORK" /tmp/migrate-sql.tgz
+            echo "Done."
