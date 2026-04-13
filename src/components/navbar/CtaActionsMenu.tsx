@@ -1,5 +1,4 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
-import { Link } from 'react-router-dom'
 import { ChevronDown, Phone } from 'lucide-react'
 import { cn } from './cn'
 
@@ -27,14 +26,6 @@ export function CtaActionsMenu({ t, variant, className, onAfterPick }: CtaAction
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
           {t('navbar.ctaSelectLabel')}
         </p>
-        <Link
-          to="/facture"
-          onClick={pick}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3.5 text-center text-base font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
-        >
-          <span className="h-2 w-2 shrink-0 rounded-full bg-white/90" aria-hidden />
-          {t('navbar.generate')}
-        </Link>
         <a
           href="#contact"
           onClick={pick}
@@ -77,18 +68,6 @@ export function CtaActionsMenu({ t, variant, className, onAfterPick }: CtaAction
         modal={false}
         className="z-[10070] mt-1.5 min-w-[220px] origin-top rounded-xl border border-black/10 bg-white py-1 shadow-xl shadow-black/15 outline-none transition duration-200 ease-out [--anchor-gap:6px] data-[closed]:scale-95 data-[closed]:opacity-0"
       >
-        <MenuItem>
-          {({ focus, close }) => (
-            <Link
-              to="/facture"
-              className={cn(itemRowLight, focus && 'bg-black/5')}
-              onClick={() => after(close)}
-            >
-              <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-blue-500 to-blue-400" aria-hidden />
-              {t('navbar.generate')}
-            </Link>
-          )}
-        </MenuItem>
         <MenuItem>
           {({ focus, close }) => (
             <a

@@ -1,8 +1,10 @@
-RewriteEngine On
-RewriteBase /
-
-# Redirect to API if accessing root
-RewriteRule ^$ api/test-email.php [L]
-
-# API routes
-RewriteRule ^api/(.*)$ api/$1 [L]
+# Route /api/* → api/index.php (Apache + mod_rewrite)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Preserve Authorization for PHP (often dropped on internal rewrite / CGI)
+  RewriteCond %{HTTP:Authorization} .+
+  RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+</IfModule>

@@ -1,0 +1,432 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * REST API entry — mount at /api (see ../.htaccess).
+ *
+ * Routes:
+ *   POST   /api/login
+ *   GET    /api/reservations
+ *   POST   /api/reservations
+ *   PUT    /api/reservations/{id}
+ *   DELETE /api/reservations/{id}
+ *   GET    /api/me
+ *   PUT    /api/me
+ *   GET    /api/settings
+ *   PUT    /api/settings
+ *   GET    /api/drivers
+ *   POST   /api/drivers
+ *   PUT    /api/drivers/{id}
+ *   DELETE /api/drivers/{id}
+ *   GET    /api/drivers/{id}/photo
+ *   POST   /api/drivers/{id}/photo  (multipart field "photo")
+ *   DELETE /api/drivers/{id}/photo
+ */
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use EmTaxi\Api\Db;
+use EmTaxi\Api\DriverDto;
+use EmTaxi\Api\DriverRepository;
+use EmTaxi\Api\Http;
+use EmTaxi\Api\JwtHelper;
+use EmTaxi\Api\ReservationDto;
+use EmTaxi\Api\ReservationRepository;
+use EmTaxi\Api\Schema;
+use EmTaxi\Api\SettingsRepository;
+use EmTaxi\Api\UserRepository;
+use EmTaxi\Api\Validators;
+
+spl_autoload_register(static function (string $class): void {
+    $prefix = 'EmTaxi\\Api\\';
+    if (!str_starts_with($class, $prefix)) {
+        return;
+    }
+    $rel = substr($class, strlen($prefix));
+    $path = __DIR__ . '/lib/' . str_replace('\\', '/', $rel) . '.php';
+    if (is_file($path)) {
+        require $path;
+    }
+});
+
+Http::cors();
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+
+// Normalize: strip /api prefix (works for /api/login and /api/index.php/login on some hosts)
+if (str_starts_with($uri, '/api')) {
+    $path = substr($uri, 4) ?: '/';
+} else {
+    $path = $uri;
+}
+$path = '/' . trim($path, '/');
+
+if ($path === '/' || $path === '/index.php') {
+    Http::json(['name' => 'em-taxi-dispatch-api', 'ok' => true]);
+}
+
+// --- POST /login ---
+if ($path === '/login' && $method === 'POST') {
+    $body = Http::jsonBody();
+    $email = Validators::nonEmpty((string) ($body['email'] ?? ''), 'email', 190);
+    $password = (string) ($body['password'] ?? '');
+    if ($password === '') {
+        Http::jsonError('Password is required', 422, 'validation');
+    }
+
+    $pdo = Db::pdo();
+    $stmt = $pdo->prepare('SELECT id, email, password, role FROM users WHERE email = ? LIMIT 1');
+    $stmt->execute([mb_strtolower($email)]);
+    $user = $stmt->fetch();
+    if ($user === false || !password_verify($password, (string) $user['password'])) {
+        Http::jsonError('Invalid credentials', 401, 'invalid_credentials');
+    }
+
+    $token = JwtHelper::issue((int) $user['id'], (string) $user['email'], (string) $user['role']);
+    Http::json([
+        'token' => $token,
+        'token_type' => 'Bearer',
+        'expires_in' => JwtHelper::ttlSeconds(),
+        'user' => [
+            'id' => (int) $user['id'],
+            'email' => $user['email'],
+            'role' => $user['role'],
+        ],
+    ]);
+}
+
+// --- Authenticated routes ---
+$claims = JwtHelper::verifyBearer(Http::authorizationHeader());
+$pdo = Db::pdo();
+Schema::ensureDriversTable($pdo);
+Schema::ensureDriverPhotoColumn($pdo);
+Schema::ensureDispatchSettingsTable($pdo);
+$userRepo = new UserRepository($pdo);
+$driverRepo = new DriverRepository($pdo);
+$resRepo = new ReservationRepository($pdo);
+$settingsRepo = new SettingsRepository($pdo);
+
+// --- GET /me ---
+if ($path === '/me' && $method === 'GET') {
+    $user = $userRepo->findById((int) $claims['sub']);
+    if ($user === null) {
+        Http::jsonError('User not found', 404, 'not_found');
+    }
+    Http::json([
+        'data' => [
+            'id' => $user['id'],
+            'email' => $user['email'],
+            'role' => $user['role'],
+        ],
+    ]);
+}
+
+// --- PUT /me ---
+if ($path === '/me' && $method === 'PUT') {
+    $b = Http::jsonBody();
+    $current = (string) ($b['currentPassword'] ?? '');
+    if ($current === '') {
+        Http::jsonError('currentPassword is required', 422, 'validation');
+    }
+    $user = $userRepo->findById((int) $claims['sub']);
+    if ($user === null || !password_verify($current, $user['password'])) {
+        Http::jsonError('Invalid current password', 401, 'invalid_password');
+    }
+
+    $rawEmail = array_key_exists('email', $b) ? trim((string) $b['email']) : '';
+    $rawPass = array_key_exists('newPassword', $b) ? (string) $b['newPassword'] : '';
+    $hasEmail = $rawEmail !== '';
+    $hasNewPw = trim($rawPass) !== '';
+    if (!$hasEmail && !$hasNewPw) {
+        Http::jsonError('Provide email and/or newPassword to update', 422, 'validation');
+    }
+
+    $setEmail = null;
+    if ($hasEmail) {
+        $setEmail = Validators::emailAddr($rawEmail);
+        if ($setEmail === $user['email']) {
+            $setEmail = null;
+        } elseif ($userRepo->emailTakenByOther($setEmail, $user['id'])) {
+            Http::jsonError('Email already in use', 422, 'validation');
+        }
+    }
+
+    $setPassHash = null;
+    if ($hasNewPw) {
+        if (strlen($rawPass) < 8) {
+            Http::jsonError('newPassword must be at least 8 characters', 422, 'validation');
+        }
+        $setPassHash = password_hash($rawPass, PASSWORD_DEFAULT);
+    }
+
+    if ($setEmail !== null || $setPassHash !== null) {
+        $userRepo->updateCredentials($user['id'], $setEmail, $setPassHash);
+    }
+
+    $updated = $userRepo->findById($user['id']);
+    if ($updated === null) {
+        Http::jsonError('User not found', 404, 'not_found');
+    }
+    $token = JwtHelper::issue($updated['id'], $updated['email'], $updated['role']);
+    Http::json([
+        'data' => [
+            'id' => $updated['id'],
+            'email' => $updated['email'],
+            'role' => $updated['role'],
+        ],
+        'token' => $token,
+    ]);
+}
+
+// --- GET /settings ---
+if ($path === '/settings' && $method === 'GET') {
+    $row = $settingsRepo->getDispatchRow();
+    Http::json([
+        'data' => [
+            'reservationReminderMinutes' => $row['reservation_reminder_minutes'],
+        ],
+    ]);
+}
+
+// --- PUT /settings ---
+if ($path === '/settings' && $method === 'PUT') {
+    $b = Http::jsonBody();
+    if (!array_key_exists('reservationReminderMinutes', $b)) {
+        Http::jsonError('reservationReminderMinutes is required', 422, 'validation');
+    }
+    $min = Validators::reminderMinutes($b['reservationReminderMinutes']);
+    $settingsRepo->setReservationReminderMinutes($min);
+    $row = $settingsRepo->getDispatchRow();
+    Http::json([
+        'data' => [
+            'reservationReminderMinutes' => $row['reservation_reminder_minutes'],
+        ],
+    ]);
+}
+
+// --- GET /drivers ---
+if ($path === '/drivers' && $method === 'GET') {
+    try {
+        $rows = array_map(static fn (array $r) => DriverDto::toWire($r), $driverRepo->all());
+        Http::json(['data' => $rows]);
+    } catch (\Throwable $e) {
+        Http::jsonError('Could not load drivers', 500, 'drivers_fetch');
+    }
+}
+
+// --- GET /drivers/{id}/photo ---
+if (preg_match('#^/drivers/(\d+)/photo$#', $path, $m) && $method === 'GET') {
+    $id = (int) $m[1];
+    $row = $driverRepo->find($id);
+    if ($row === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    $resolved = DriverPhotoStore::resolveExisting($id, isset($row['photo_filename']) ? (string) $row['photo_filename'] : null);
+    if ($resolved === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    [$abs, $mime] = $resolved;
+    Http::sendFile($abs, $mime);
+}
+
+// --- POST /drivers/{id}/photo ---
+if (preg_match('#^/drivers/(\d+)/photo$#', $path, $m) && $method === 'POST') {
+    $id = (int) $m[1];
+    if ($driverRepo->find($id) === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    if (!isset($_FILES['photo']) || !is_array($_FILES['photo'])) {
+        Http::jsonError('Missing multipart field "photo"', 422, 'validation');
+    }
+    /** @var array{tmp_name: mixed, error: int, size: int} $file */
+    $file = $_FILES['photo'];
+    if (is_array($file['tmp_name'])) {
+        Http::jsonError('Upload a single image file', 422, 'validation');
+    }
+    DriverPhotoStore::saveUpload($id, $file, $driverRepo);
+    $updated = $driverRepo->find($id);
+    if ($updated === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    Http::json(DriverDto::toWire($updated));
+}
+
+// --- DELETE /drivers/{id}/photo ---
+if (preg_match('#^/drivers/(\d+)/photo$#', $path, $m) && $method === 'DELETE') {
+    $id = (int) $m[1];
+    if ($driverRepo->find($id) === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    DriverPhotoStore::deleteAllForDriver($id);
+    $driverRepo->setPhotoFilename($id, null);
+    $updated = $driverRepo->find($id);
+    if ($updated === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    Http::json(DriverDto::toWire($updated));
+}
+
+// --- POST /drivers ---
+if ($path === '/drivers' && $method === 'POST') {
+    $b = Http::jsonBody();
+    $row = [
+        'name' => Validators::nonEmpty((string) ($b['name'] ?? ''), 'name', 190),
+        'phone' => Validators::nonEmpty((string) ($b['phone'] ?? ''), 'phone', 64),
+        'vehicle' => Validators::shortOptional((string) ($b['vehicle'] ?? ''), 'vehicle', 190),
+        'rating' => Validators::ratingValue($b['rating'] ?? 0),
+        'notes' => Validators::notesOptional((string) ($b['notes'] ?? '')),
+    ];
+    $created = $driverRepo->create($row);
+    Http::json(DriverDto::toWire($created), 201);
+}
+
+// --- PUT /drivers/{id} ---
+if (preg_match('#^/drivers/(\d+)$#', $path, $m) && $method === 'PUT') {
+    $id = (int) $m[1];
+    if ($driverRepo->find($id) === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    $b = Http::jsonBody();
+    $fields = [];
+    if (array_key_exists('name', $b)) {
+        $fields['name'] = Validators::nonEmpty((string) $b['name'], 'name', 190);
+    }
+    if (array_key_exists('phone', $b)) {
+        $fields['phone'] = Validators::nonEmpty((string) $b['phone'], 'phone', 64);
+    }
+    if (array_key_exists('vehicle', $b)) {
+        $fields['vehicle'] = Validators::shortOptional((string) $b['vehicle'], 'vehicle', 190);
+    }
+    if (array_key_exists('rating', $b)) {
+        $fields['rating'] = Validators::ratingValue($b['rating']);
+    }
+    if (array_key_exists('notes', $b)) {
+        $fields['notes'] = Validators::notesOptional((string) $b['notes']);
+    }
+    $updated = $driverRepo->update($id, $fields);
+    if ($updated === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    Http::json(DriverDto::toWire($updated));
+}
+
+// --- DELETE /drivers/{id} ---
+if (preg_match('#^/drivers/(\d+)$#', $path, $m) && $method === 'DELETE') {
+    $id = (int) $m[1];
+    if (!$driverRepo->delete($id)) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    http_response_code(204);
+    exit;
+}
+
+// --- GET /reservations ---
+if ($path === '/reservations' && $method === 'GET') {
+    $rows = array_map(static fn (array $r) => ReservationDto::toWire($r), $resRepo->all());
+    Http::json(['data' => $rows]);
+}
+
+// --- POST /reservations ---
+if ($path === '/reservations' && $method === 'POST') {
+    $b = Http::jsonBody();
+    $row = [
+        'client_name' => Validators::nonEmpty((string) ($b['clientName'] ?? ''), 'clientName', 190),
+        'phone' => Validators::nonEmpty((string) ($b['phone'] ?? ''), 'phone', 64),
+        'pickup_location' => Validators::nonEmpty((string) ($b['pickupLocation'] ?? ''), 'pickupLocation', 500),
+        'dropoff_location' => Validators::nonEmpty((string) ($b['dropoffLocation'] ?? ''), 'dropoffLocation', 500),
+        'date' => Validators::datetime((string) ($b['date'] ?? ''), 'date'),
+        'end_at' => Validators::datetime((string) ($b['end'] ?? ''), 'end'),
+        'status' => Validators::status((string) ($b['status'] ?? 'planned')),
+        'price' => Validators::money($b['price'] ?? 0),
+        'passengers' => Validators::passengers($b['passengers'] ?? 1),
+        'driver_name' => Validators::nonEmpty((string) ($b['driverName'] ?? 'Non assigné'), 'driverName', 190),
+    ];
+    $startTs = strtotime($row['date']);
+    $endTs = strtotime($row['end_at']);
+    if ($startTs === false || $endTs === false || $endTs <= $startTs) {
+        Http::jsonError('end must be after start', 422, 'validation');
+    }
+    $created = $resRepo->create($row);
+    Http::json(ReservationDto::toWire($created), 201);
+}
+
+// --- PUT /reservations/{id} ---
+if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'PUT') {
+    $id = (int) $m[1];
+    $existing = $resRepo->find($id);
+    if ($existing === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    $b = Http::jsonBody();
+    $fields = [];
+
+    $map = [
+        'clientName' => 'client_name',
+        'phone' => 'phone',
+        'pickupLocation' => 'pickup_location',
+        'dropoffLocation' => 'dropoff_location',
+        'date' => 'date',
+        'end' => 'end_at',
+        'status' => 'status',
+        'price' => 'price',
+        'passengers' => 'passengers',
+        'driverName' => 'driver_name',
+    ];
+
+    foreach ($map as $jsonKey => $dbKey) {
+        if (!array_key_exists($jsonKey, $b)) {
+            continue;
+        }
+        $val = $b[$jsonKey];
+        $fields[$dbKey] = match ($dbKey) {
+            'client_name' => Validators::nonEmpty((string) $val, 'clientName', 190),
+            'phone' => Validators::nonEmpty((string) $val, 'phone', 64),
+            'pickup_location' => Validators::nonEmpty((string) $val, 'pickupLocation', 500),
+            'dropoff_location' => Validators::nonEmpty((string) $val, 'dropoffLocation', 500),
+            'date' => Validators::datetime((string) $val, 'date'),
+            'end_at' => Validators::datetime((string) $val, 'end'),
+            'status' => Validators::status((string) $val),
+            'price' => Validators::money($val),
+            'passengers' => Validators::passengers($val),
+            'driver_name' => Validators::nonEmpty((string) $val, 'driverName', 190),
+        };
+    }
+
+    if (isset($fields['date'], $fields['end_at'])) {
+        if (strtotime($fields['end_at']) <= strtotime($fields['date'])) {
+            Http::jsonError('end must be after start', 422, 'validation');
+        }
+    } elseif (isset($fields['date']) || isset($fields['end_at'])) {
+        $curStart = strtotime((string) $existing['date']);
+        $curEnd = strtotime((string) $existing['end']);
+        $newStart = isset($fields['date']) ? strtotime($fields['date']) : $curStart;
+        $newEnd = isset($fields['end_at']) ? strtotime($fields['end_at']) : $curEnd;
+        if ($newStart === false || $newEnd === false || $newEnd <= $newStart) {
+            Http::jsonError('end must be after start', 422, 'validation');
+        }
+    }
+
+    $updated = $resRepo->update($id, $fields);
+    if ($updated === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    Http::json(ReservationDto::toWire($updated));
+}
+
+// --- DELETE /reservations/{id} ---
+if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'DELETE') {
+    $id = (int) $m[1];
+    if (!$resRepo->delete($id)) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    http_response_code(204);
+    exit;
+}
+
+Http::jsonError('Not found', 404, 'not_found');

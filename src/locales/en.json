@@ -18,7 +18,18 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "ctaSelectLabel": "Actions",
-    "ctaSelectAria": "Quick actions: generate document, contact, call"
+    "ctaSelectAria": "Quick actions: contact, call",
+    "login": "Log in"
+  },
+  "dispatchLogin": {
+    "title": "Dispatch dashboard",
+    "subtitle": "Sign in to open the dashboard.",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "submit": "Sign in",
+    "backHome": "Back to website",
+    "error": "Invalid email or password.",
+    "missingConfig": "Missing configuration: set VITE_DISPATCH_LOGIN_EMAIL and VITE_DISPATCH_LOGIN_PASSWORD (or the facture variables) in .env."
   },
   "hero": {
     "subtitle": "PREMIUM RABAT-SALÉ AIRPORT TAXI — PRIVATE CHAUFFEUR — 24/7",
@@ -301,6 +312,7 @@
     "docTypeQuote": "Quote",
     "logout": "Logout",
     "printPdf": "Print / PDF",
+    "pdfNotStoredNotice": "Invoices and quotes are not stored in the database or on the server. The PDF is produced only in your browser (Print → Save as PDF).",
     "previewAria": "Invoice preview",
     "previewAriaQuote": "Quote preview",
     "invoiceLabel": "Invoice",

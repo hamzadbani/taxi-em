@@ -7,7 +7,10 @@ import App from './App.tsx'
 import './index.css'
 
 const NotFound = lazy(() => import('./components/NotFound'))
-const Facture = lazy(() => import('./components/Facture'))
+const DispatchLogin = lazy(() => import('./components/DispatchLogin'))
+const FactureToDashboardRedirect = lazy(
+  () => import('./components/FactureToDashboardRedirect'),
+)
 
 const rootEl = document.getElementById('root')
 if (rootEl) {
@@ -19,7 +22,22 @@ if (rootEl) {
             <BrowserRouter>
             <Routes>
               <Route path="/" element={<App />} />
-              <Route path="/facture" element={<Suspense fallback={null}><Facture /></Suspense>} />
+              <Route
+                path="/login"
+                element={
+                  <Suspense fallback={null}>
+                    <DispatchLogin />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/facture"
+                element={
+                  <Suspense fallback={null}>
+                    <FactureToDashboardRedirect />
+                  </Suspense>
+                }
+              />
               <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
             </Routes>
             </BrowserRouter>

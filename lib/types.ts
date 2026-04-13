@@ -1,0 +1,36 @@
+/** Global UI language for the dispatch dashboard (same storage key as marketing site). */
+export type DashboardLanguage = "fr" | "en" | "ar";
+
+export type ReservationStatus = "planned" | "confirmed" | "cancelled";
+
+export type Reservation = {
+  id: string;
+  clientName: string;
+  phone: string;
+  pickupLocation: string;
+  dropoffLocation: string;
+  /** ISO start */
+  date: string;
+  /** ISO end */
+  end: string;
+  status: ReservationStatus;
+  price: number;
+  passengers: number;
+  driverName: string;
+};
+
+export type StatusFilter = ReservationStatus | "all";
+
+export type Driver = {
+  id: string;
+  name: string;
+  phone: string;
+  vehicle: string;
+  rating: number;
+  notes: string;
+  /** Server has a stored image; load via authenticated GET `/api/drivers/{id}/photo`. */
+  hasPhoto: boolean;
+};
+
+/** Fields sent to create/update driver (no photo flag — use upload/delete photo APIs). */
+export type DriverUpsertPayload = Omit<Driver, "id" | "hasPhoto">;

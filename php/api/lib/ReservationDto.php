@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+
+namespace EmTaxi\Api;
+
+final class ReservationDto
+{
+    /** @param array<string, mixed> $r */
+    public static function toWire(array $r): array
+    {
+        $out = $r;
+        $out['id'] = (int) $r['id'];
+        foreach (['date', 'end'] as $k) {
+            if (isset($r[$k]) && is_string($r[$k]) && $r[$k] !== '') {
+                try {
+                    $d = new \DateTimeImmutable($r[$k]);
+                    $out[$k] = $d->format(\DateTimeInterface::ATOM);
+                } catch (\Throwable) {
+                    $out[$k] = $r[$k];
+                }
+            }
+        }
+        $out['price'] = isset($r['price']) ? (float) $r['price'] : 0.0;
+        $out['passengers'] = isset($r['passengers']) ? (int) $r['passengers'] : 1;
+        return $out;
+    }
+}

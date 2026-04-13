@@ -1,4 +1,26 @@
 services:
+  mysql:
+    image: mysql:8.0
+    container_name: taxi-em-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: taxi_dispatch
+      MYSQL_USER: taxi
+      MYSQL_PASSWORD: taxi_secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - taxi_mysql_data:/var/lib/mysql
+      - ./php/database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - taxi-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_secret"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   php:
     build:
       context: ./php
@@ -8,8 +30,20 @@ services:
       - "9090:80"
     volumes:
       - ./php:/var/www/html
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: taxi_dispatch
+      DB_USERNAME: taxi
+      DB_PASSWORD: taxi_secret
+      JWT_SECRET: "please-change-this-32-char-secret-key!!"
+      JWT_TTL: "86400"
+      CORS_ORIGINS: "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:3000,http://localhost:3000,http://127.0.0.1:3001,http://localhost:3001,*"
     depends_on:
-      - mailhog
+      mysql:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
     networks:
       - taxi-network
 
@@ -17,10 +51,30 @@ services:
     image: mailhog/mailhog:latest
     container_name: taxi-em-mailhog
     ports:
-      - "1026:1025"  # SMTP port (mappé sur 1026 pour éviter les conflits)
-      - "8026:8025"  # Web UI port (mappé sur 8026 pour éviter les conflits)
+      - "1026:1025"
+      - "8026:8025"
     networks:
       - taxi-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: taxi-em-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: taxi
+      PMA_PASSWORD: taxi_secret
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "8081:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - taxi-network
+
+volumes:
+  taxi_mysql_data:
 
 networks:
   taxi-network:

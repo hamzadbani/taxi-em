@@ -18,7 +18,18 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "ctaSelectLabel": "Actions",
-    "ctaSelectAria": "Actions rapides : generer, contact, appeler"
+    "ctaSelectAria": "Actions rapides : contact, appeler",
+    "login": "Connexion"
+  },
+  "dispatchLogin": {
+    "title": "Espace dispatch",
+    "subtitle": "Connectez-vous pour accéder au tableau de bord.",
+    "emailLabel": "E-mail",
+    "passwordLabel": "Mot de passe",
+    "submit": "Se connecter",
+    "backHome": "Retour au site",
+    "error": "Identifiants incorrects.",
+    "missingConfig": "Configuration manquante : définissez VITE_DISPATCH_LOGIN_EMAIL et VITE_DISPATCH_LOGIN_PASSWORD (ou les variables facture) dans .env."
   },
   "hero": {
     "subtitle": "TAXI PREMIUM AÉROPORT RABAT-SALÉ — CHAUFFEUR PRIVÉ — 24/7",
@@ -301,6 +312,7 @@
     "docTypeQuote": "Devis",
     "logout": "Deconnexion",
     "printPdf": "Imprimer / PDF",
+    "pdfNotStoredNotice": "Les factures et devis ne sont pas enregistrés en base de données ni sur le serveur. Le PDF est produit uniquement dans votre navigateur (Imprimer → Enregistrer au format PDF).",
     "previewAria": "Apercu de facture",
     "previewAriaQuote": "Apercu de devis",
     "invoiceLabel": "Facture",

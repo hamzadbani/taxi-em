@@ -18,7 +18,18 @@
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
     "ctaSelectLabel": "إجراءات",
-    "ctaSelectAria": "إجراءات سريعة: إنشاء مستند، تواصل، مكالمة"
+    "ctaSelectAria": "إجراءات سريعة: تواصل، مكالمة",
+    "login": "تسجيل الدخول"
+  },
+  "dispatchLogin": {
+    "title": "لوحة التحكم",
+    "subtitle": "سجّل الدخول للوصول إلى لوحة التحكم.",
+    "emailLabel": "البريد الإلكتروني",
+    "passwordLabel": "كلمة المرور",
+    "submit": "دخول",
+    "backHome": "العودة إلى الموقع",
+    "error": "بيانات الدخول غير صحيحة.",
+    "missingConfig": "إعدادات ناقصة: عيّن VITE_DISPATCH_LOGIN_EMAIL و VITE_DISPATCH_LOGIN_PASSWORD (أو متغيرات الفاتورة) في ملف .env."
   },
   "hero": {
     "subtitle": "تاكسي مميز مطار الرباط-سلا — سائق خاص — 24/7",
@@ -194,8 +205,11 @@
     "subtitle": "املأ النموذج أدناه وسيتصل بك فريقنا في أقرب وقت ممكن",
     "form": {
       "name": "الاسم الكامل *",
+      "namePlaceholder": "محمد العلمي",
       "email": "البريد الإلكتروني",
+      "emailPlaceholder": "mohammed@example.com",
       "phone": "رقم الهاتف",
+      "phonePlaceholder": "+212 6XX XX XX XX",
       "flightNumber": "رقم الرحلة",
       "flightNumberPlaceholder": "مثال: AF1234",
       "dateDepart": "تاريخ المغادرة",
@@ -207,6 +221,9 @@
         "taxi": "خدمة التاكسي",
         "tourist": "النقل السياحي"
       },
+      "message": "رسالتك *",
+      "messagePlaceholder": "كيف يمكننا مساعدتك؟",
+      "characters": "أحرف",
       "send": "إرسال الرسالة",
       "sending": "جاري الإرسال...",
       "success": "تم إرسال الرسالة بنجاح!",
@@ -295,6 +312,7 @@
     "docTypeQuote": "عرض سعر",
     "logout": "تسجيل الخروج",
     "printPdf": "طباعة / PDF",
+    "pdfNotStoredNotice": "لا تُخزَّن الفواتير وعروض الأسعار في قاعدة البيانات ولا على الخادم. يُنشأ ملف PDF فقط في متصفحك (طباعة → حفظ كـ PDF).",
     "previewAria": "معاينة الفاتورة",
     "previewAriaQuote": "معاينة عرض السعر",
     "invoiceLabel": "فاتورة",

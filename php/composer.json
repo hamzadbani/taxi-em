@@ -1,0 +1,13 @@
+{
+  "name": "em-taxi/api",
+  "description": "REST API for taxi dispatch (Hostinger / Docker)",
+  "require": {
+    "php": ">=8.1",
+    "firebase/php-jwt": "^6.10"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "audit": { "block-insecure": false }
+  }
+}

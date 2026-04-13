@@ -1,0 +1,62 @@
+<?php
+declare(strict_types=1);
+
+namespace EmTaxi\Api;
+
+use PDO;
+
+/**
+ * Ensures optional tables exist (idempotent). Fixes older DB volumes created before
+ * `drivers` was added to init.sql — avoids HTML error pages that break JSON clients.
+ */
+final class Schema
+{
+    public static function ensureDriversTable(PDO $pdo): void
+    {
+        $pdo->exec(
+            'CREATE TABLE IF NOT EXISTS `drivers` (
+              `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+              `name` VARCHAR(190) NOT NULL,
+              `phone` VARCHAR(64) NOT NULL,
+              `vehicle` VARCHAR(190) NOT NULL DEFAULT \'\',
+              `rating` DECIMAL(3,2) NOT NULL DEFAULT 0.00,
+              `notes` VARCHAR(500) NOT NULL DEFAULT \'\',
+              `photo_filename` VARCHAR(64) NULL DEFAULT NULL,
+              `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+              `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+              PRIMARY KEY (`id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+        );
+    }
+
+    public static function ensureDriverPhotoColumn(PDO $pdo): void
+    {
+        $db = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?'
+        );
+        $stmt->execute([$db, 'drivers', 'photo_filename']);
+        if ((int) $stmt->fetchColumn() === 0) {
+            $pdo->exec(
+                'ALTER TABLE `drivers` ADD COLUMN `photo_filename` VARCHAR(64) NULL DEFAULT NULL AFTER `notes`'
+            );
+        }
+    }
+
+    public static function ensureDispatchSettingsTable(PDO $pdo): void
+    {
+        $pdo->exec(
+            'CREATE TABLE IF NOT EXISTS `dispatch_settings` (
+              `id` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+              `reservation_reminder_minutes` INT UNSIGNED NOT NULL DEFAULT 60,
+              `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+              PRIMARY KEY (`id`),
+              CONSTRAINT `dispatch_settings_singleton` CHECK (`id` = 1)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+        );
+        $pdo->exec(
+            'INSERT IGNORE INTO `dispatch_settings` (`id`, `reservation_reminder_minutes`) VALUES (1, 60)'
+        );
+    }
+}

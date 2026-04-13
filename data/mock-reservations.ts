@@ -1,0 +1,138 @@
+/**
+ * @deprecated Demo data only. The dashboard loads reservations from the PHP API.
+ */
+import type { Reservation } from "@/lib/types";
+
+const DURATION_MS = 90 * 60 * 1000;
+
+function slot(startIso: string): Pick<Reservation, "date" | "end"> {
+  const start = new Date(startIso);
+  return {
+    date: start.toISOString(),
+    end: new Date(start.getTime() + DURATION_MS).toISOString(),
+  };
+}
+
+/** Week of 2026-04-06 (Mon) – 2026-04-12 for realistic demo */
+export const initialReservations: Reservation[] = [
+  {
+    id: "res-1",
+    clientName: "Amira Benali",
+    phone: "+212 6 12 34 56 78",
+    pickupLocation: "Aéroport Mohammed V, Terminal 2",
+    dropoffLocation: "Casablanca Twin Center",
+    ...slot("2026-04-07T08:30:00"),
+    status: "confirmed",
+    price: 350,
+    passengers: 2,
+    driverName: "Youssef El Idrissi",
+  },
+  {
+    id: "res-2",
+    clientName: "James Porter",
+    phone: "+44 7700 900123",
+    pickupLocation: "Hyatt Regency, Casablanca",
+    dropoffLocation: "Aéroport Mohammed V",
+    ...slot("2026-04-07T14:00:00"),
+    status: "planned",
+    price: 320,
+    passengers: 1,
+    driverName: "Non assigné",
+  },
+  {
+    id: "res-3",
+    clientName: "Sara Alami",
+    phone: "+212 6 98 76 54 32",
+    pickupLocation: "Aéroport Mohammed V, Terminal 1",
+    dropoffLocation: "Bouznika (domicile)",
+    ...slot("2026-04-08T06:15:00"),
+    status: "confirmed",
+    price: 420,
+    passengers: 4,
+    driverName: "Omar Tazi",
+  },
+  {
+    id: "res-4",
+    clientName: "Hassan Mourad",
+    phone: "+212 6 11 22 33 44",
+    pickupLocation: "Ain Sebaa – siège social",
+    dropoffLocation: "Aéroport Mohammed V",
+    ...slot("2026-04-08T11:45:00"),
+    status: "cancelled",
+    price: 280,
+    passengers: 1,
+    driverName: "Youssef El Idrissi",
+  },
+  {
+    id: "res-5",
+    clientName: "Claire Dubois",
+    phone: "+33 6 55 44 33 22",
+    pickupLocation: "Four Seasons, Casablanca",
+    dropoffLocation: "Aéroport Mohammed V",
+    ...slot("2026-04-09T05:00:00"),
+    status: "planned",
+    price: 340,
+    passengers: 2,
+    driverName: "Non assigné",
+  },
+  {
+    id: "res-6",
+    clientName: "Mehdi Cherkaoui",
+    phone: "+212 6 77 88 99 00",
+    pickupLocation: "Aéroport Mohammed V",
+    dropoffLocation: "Rabat Agdal (train station)",
+    ...slot("2026-04-09T16:30:00"),
+    status: "confirmed",
+    price: 890,
+    passengers: 3,
+    driverName: "Karim Bennis",
+  },
+  {
+    id: "res-7",
+    clientName: "Fatima Zahra",
+    phone: "+212 6 44 55 66 77",
+    pickupLocation: "Aéroport Mohammed V",
+    dropoffLocation: "Mohammedia – Corniche",
+    ...slot("2026-04-10T09:00:00"),
+    status: "planned",
+    price: 260,
+    passengers: 2,
+    driverName: "Omar Tazi",
+  },
+  {
+    id: "res-8",
+    clientName: "Luca Romano",
+    phone: "+39 320 1112233",
+    pickupLocation: "Marriott, Casablanca",
+    dropoffLocation: "Aéroport Mohammed V",
+    ...slot("2026-04-10T18:20:00"),
+    status: "confirmed",
+    price: 310,
+    passengers: 1,
+    driverName: "Youssef El Idrissi",
+  },
+  {
+    id: "res-9",
+    clientName: "Nadia Fettah",
+    phone: "+212 6 30 40 50 60",
+    pickupLocation: "Aéroport Mohammed V",
+    dropoffLocation: "Bouskoura Golf City",
+    ...slot("2026-04-11T07:40:00"),
+    status: "confirmed",
+    price: 290,
+    passengers: 3,
+    driverName: "Karim Bennis",
+  },
+  {
+    id: "res-10",
+    clientName: "Peter van Dijk",
+    phone: "+31 6 12345678",
+    pickupLocation: "Aéroport Mohammed V",
+    dropoffLocation: "Port de Casablanca",
+    ...slot("2026-04-11T13:10:00"),
+    status: "planned",
+    price: 300,
+    passengers: 2,
+    driverName: "Non assigné",
+  },
+];

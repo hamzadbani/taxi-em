@@ -278,6 +278,7 @@ const Facture = () => {
           </div>
           <h1>{isQuote ? t('facture.generatorTitleQuote') : t('facture.generatorTitle')}</h1>
           <p>{isQuote ? t('facture.generatorSubtitleQuote') : t('facture.generatorSubtitle')}</p>
+          <p className="facture-privacy-note" role="note">{t('facture.pdfNotStoredNotice')}</p>
         </div>
         <div className="facture-actions">
           <Link to="/" className="facture-secondary-btn facture-btn-link no-print">

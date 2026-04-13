@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDown, Globe, Menu as MenuIcon, X } from 'lucide-react'
 import logo from '../../assets/logo-cropped.png'
@@ -129,6 +130,12 @@ export function Navbar() {
 
           {/* Right — desktop */}
           <div className="hidden min-w-0 flex-1 items-center justify-end gap-2 md:flex md:gap-3">
+            <Link
+              to="/login"
+              className="inline-flex shrink-0 items-center rounded-full border border-black/15 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              {t('navbar.login')}
+            </Link>
             <CtaActionsMenu t={t} variant="desktop" />
 
             <Menu as="div" className="relative z-[10070]">

@@ -1,7 +1,20 @@
-# EM Taxi — Apache (copy to site root / dist root). Adjust if your host provides cache at CDN level.
+# EM Taxi — Apache (site root / dist root). Adjust if your host provides cache at CDN level.
 
 # Disable directory listing
 Options -Indexes
+
+# --- API env (Hostinger): fill on server only — do not commit real secrets. ---
+# Uncomment on production after uploading the PHP API under ./api/
+# <IfModule mod_env.c>
+#   SetEnv DB_HOST localhost
+#   SetEnv DB_PORT 3306
+#   SetEnv DB_DATABASE your_db_name
+#   SetEnv DB_USERNAME your_db_user
+#   SetEnv DB_PASSWORD "your_mysql_password"
+#   SetEnv JWT_SECRET "your_random_secret_at_least_32_characters_long"
+#   SetEnv JWT_TTL 86400
+#   SetEnv CORS_ORIGINS "https://em-taxi.com,https://www.em-taxi.com"
+# </IfModule>
 
 <IfModule mod_headers.c>
   # Security / privacy (optional)
@@ -27,8 +40,17 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # SPA fallback: serve index.html for client-side routes (if you add routing later)
   RewriteBase /
+
+  # JWT: preserve Authorization through internal rewrites (Apache often drops it)
+  RewriteCond %{HTTP:Authorization} .+
+  RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # REST API → PHP front controller (must run BEFORE SPA fallback)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^api(?:/.*)?$ api/index.php [L,QSA]
+
+  # SPA: existing files/dirs pass through
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

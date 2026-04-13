@@ -1,4 +1,5 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { CtaActionsMenu } from './CtaActionsMenu'
 import { NavLink } from './NavLink'
@@ -112,6 +113,13 @@ export function MobileMenu({
               animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               transition={{ duration: 0.3, delay: 0.12 }}
             >
+              <Link
+                to="/login"
+                onClick={() => onClose()}
+                className="mb-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3.5 text-center text-base font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+              >
+                {t('navbar.login')}
+              </Link>
               <CtaActionsMenu t={t} variant="mobile" onAfterPick={onClose} />
             </motion.div>
 

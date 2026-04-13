@@ -1,0 +1,88 @@
+import { apiFetch } from "@/lib/api-client";
+import type { Reservation, ReservationStatus } from "@/lib/types";
+
+type ReservationDto = {
+  id: number;
+  clientName: string;
+  phone: string;
+  pickupLocation: string;
+  dropoffLocation: string;
+  date: string;
+  end: string;
+  status: ReservationStatus;
+  price: number;
+  passengers: number;
+  driverName: string;
+};
+
+export function mapDtoToReservation(r: ReservationDto): Reservation {
+  return {
+    id: String(r.id),
+    clientName: r.clientName,
+    phone: r.phone,
+    pickupLocation: r.pickupLocation,
+    dropoffLocation: r.dropoffLocation,
+    date: r.date,
+    end: r.end,
+    status: r.status,
+    price: Number(r.price),
+    passengers: Number(r.passengers),
+    driverName: r.driverName,
+  };
+}
+
+export async function fetchReservations(): Promise<Reservation[]> {
+  const res = await apiFetch<{ data: ReservationDto[] }>("/api/reservations", {
+    method: "GET",
+  });
+  return res.data.map(mapDtoToReservation);
+}
+
+export async function createReservationApi(
+  body: Omit<Reservation, "id">
+): Promise<Reservation> {
+  const created = await apiFetch<ReservationDto>("/api/reservations", {
+    method: "POST",
+    json: {
+      clientName: body.clientName,
+      phone: body.phone,
+      pickupLocation: body.pickupLocation,
+      dropoffLocation: body.dropoffLocation,
+      date: body.date,
+      end: body.end,
+      status: body.status,
+      price: body.price,
+      passengers: body.passengers,
+      driverName: body.driverName,
+    },
+  });
+  return mapDtoToReservation(created);
+}
+
+export async function updateReservationApi(
+  id: string,
+  patch: Partial<Reservation>
+): Promise<Reservation> {
+  const json: Record<string, unknown> = {};
+  if (patch.clientName !== undefined) json.clientName = patch.clientName;
+  if (patch.phone !== undefined) json.phone = patch.phone;
+  if (patch.pickupLocation !== undefined) json.pickupLocation = patch.pickupLocation;
+  if (patch.dropoffLocation !== undefined)
+    json.dropoffLocation = patch.dropoffLocation;
+  if (patch.date !== undefined) json.date = patch.date;
+  if (patch.end !== undefined) json.end = patch.end;
+  if (patch.status !== undefined) json.status = patch.status;
+  if (patch.price !== undefined) json.price = patch.price;
+  if (patch.passengers !== undefined) json.passengers = patch.passengers;
+  if (patch.driverName !== undefined) json.driverName = patch.driverName;
+
+  const updated = await apiFetch<ReservationDto>(`/api/reservations/${id}`, {
+    method: "PUT",
+    json,
+  });
+  return mapDtoToReservation(updated);
+}
+
+export async function deleteReservationApi(id: string): Promise<void> {
+  await apiFetch<null>(`/api/reservations/${id}`, { method: "DELETE" });
+}
