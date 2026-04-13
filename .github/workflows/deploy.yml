@@ -73,6 +73,7 @@ jobs:
           EM_DB_PASSWORD: ${{ secrets.HOSTINGER_MYSQL_PASSWORD }}
           EM_JWT_SECRET: ${{ secrets.HOSTINGER_JWT_SECRET }}
           EM_JWT_SECRET_ALT: ${{ secrets.EM_JWT_SECRET }}
+          EM_JWT_SECRET_ALT2: ${{ secrets.JWT_SECRET }}
           EM_JWT_TTL: ${{ vars.HOSTINGER_JWT_TTL }}
           EM_CORS_ORIGINS: ${{ vars.HOSTINGER_CORS_ORIGINS }}
         run: python3 "$GITHUB_WORKSPACE/.github/scripts/write-api-env.py"

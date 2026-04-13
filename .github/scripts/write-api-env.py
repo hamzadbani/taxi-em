@@ -6,6 +6,34 @@ import sys
 from pathlib import Path
 
 
+def _normalize_jwt(raw: str) -> str:
+    """Strip paste noise; join accidental line breaks in GitHub secret UI."""
+    s = raw.strip().strip('"').strip("'").lstrip("\ufeff")
+    s = s.replace("\r\n", "\n").replace("\r", "\n")
+    if "\n" in s:
+        s = "".join(line.strip() for line in s.split("\n") if line.strip())
+    return s.strip()
+
+
+def _pick_jwt() -> tuple[str, list[tuple[str, int, int]]]:
+    """
+    First non-empty source wins if normalized length >= 32.
+    Returns (chosen_jwt, [(env_name, raw_len, norm_len), ...]).
+    """
+    keys = ["EM_JWT_SECRET", "EM_JWT_SECRET_ALT", "EM_JWT_SECRET_ALT2"]
+    debug: list[tuple[str, int, int]] = []
+    nonempty_short = ""
+    for k in keys:
+        raw = os.environ.get(k) or ""
+        n = _normalize_jwt(raw)
+        debug.append((k, len(raw), len(n)))
+        if len(n) >= 32:
+            return n, debug
+        if n and not nonempty_short:
+            nonempty_short = n
+    return nonempty_short, debug
+
+
 def _dotenv_quote(val: str) -> str:
     if val == "":
         return '""'
@@ -24,10 +52,7 @@ def main() -> None:
     db_name = os.environ.get("EM_DB_DATABASE", "").strip()
     db_user = os.environ.get("EM_DB_USERNAME", "").strip()
     db_pass = os.environ.get("EM_DB_PASSWORD", "")
-    jwt = (
-        os.environ.get("EM_JWT_SECRET", "").strip()
-        or os.environ.get("EM_JWT_SECRET_ALT", "").strip()
-    )
+    jwt, jwt_debug = _pick_jwt()
     ttl = os.environ.get("EM_JWT_TTL", "").strip() or "86400"
     cors = os.environ.get("EM_CORS_ORIGINS", "").strip() or "https://em-taxi.com,https://www.em-taxi.com"
 
@@ -38,11 +63,20 @@ def main() -> None:
         missing.append("EM_DB_USERNAME (set HOSTINGER_MYSQL_USER secret)")
     if len(jwt) < 32:
         missing.append(
-            "JWT secret min 32 chars — set Actions secret HOSTINGER_JWT_SECRET or EM_JWT_SECRET"
+            "JWT secret min 32 chars — Repository → Settings → Secrets and variables → Actions "
+            "(Repository secrets): HOSTINGER_JWT_SECRET or EM_JWT_SECRET or JWT_SECRET"
         )
 
     if missing:
         print("Cannot write API .env — missing:", "; ".join(missing), file=sys.stderr)
+        for name, raw_len, norm_len in jwt_debug:
+            print(f"  {name}: raw_len={raw_len} norm_len={norm_len}", file=sys.stderr)
+        max_norm = max((n for _, _, n in jwt_debug), default=0)
+        if 0 < max_norm < 32:
+            print(
+                "  Generate a long secret e.g.: openssl rand -base64 48",
+                file=sys.stderr,
+            )
         raise SystemExit(1)
 
     lines = [
