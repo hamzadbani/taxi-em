@@ -1,0 +1,4 @@
+# Prevent direct download of environment files if Apache serves this directory.
+<Files ".env">
+  Require all denied
+</Files>

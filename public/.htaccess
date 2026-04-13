@@ -3,18 +3,9 @@
 # Disable directory listing
 Options -Indexes
 
-# --- API env (Hostinger): fill on server only — do not commit real secrets. ---
-# Uncomment on production after uploading the PHP API under ./api/
-# <IfModule mod_env.c>
-#   SetEnv DB_HOST localhost
-#   SetEnv DB_PORT 3306
-#   SetEnv DB_DATABASE your_db_name
-#   SetEnv DB_USERNAME your_db_user
-#   SetEnv DB_PASSWORD "your_mysql_password"
-#   SetEnv JWT_SECRET "your_random_secret_at_least_32_characters_long"
-#   SetEnv JWT_TTL 86400
-#   SetEnv CORS_ORIGINS "https://em-taxi.com,https://www.em-taxi.com"
-# </IfModule>
+# --- API env (Hostinger) ---
+# Prefer: GitHub Actions deploy writes php/api/.env from secrets (see .env.example). Reloads every push.
+# Alternative: SetEnv in <IfModule mod_env.c> (easy to overwrite if this file is redeployed from git).
 
 <IfModule mod_headers.c>
   # Security / privacy (optional)

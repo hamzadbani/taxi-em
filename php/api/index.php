@@ -23,6 +23,7 @@ declare(strict_types=1);
  *   DELETE /api/drivers/{id}/photo
  */
 
+require __DIR__ . '/bootstrap-env.php';
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 use EmTaxi\Api\Db;

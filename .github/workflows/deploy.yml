@@ -62,6 +62,19 @@ jobs:
           tools: composer
       - name: Install API dependencies
         run: composer install --no-dev --no-interaction --optimize-autoloader --working-dir=php
+      # Re-created every deploy so FTP clean-slate + MySQL/JWT secrets survive each push.
+      - name: Write API .env for Hostinger
+        if: ${{ vars.SKIP_WRITE_API_ENV != 'true' }}
+        env:
+          EM_DB_HOST: ${{ secrets.HOSTINGER_MYSQL_HOST }}
+          EM_DB_PORT: ${{ secrets.HOSTINGER_MYSQL_PORT }}
+          EM_DB_DATABASE: ${{ secrets.HOSTINGER_MYSQL_DATABASE }}
+          EM_DB_USERNAME: ${{ secrets.HOSTINGER_MYSQL_USER }}
+          EM_DB_PASSWORD: ${{ secrets.HOSTINGER_MYSQL_PASSWORD }}
+          EM_JWT_SECRET: ${{ secrets.HOSTINGER_JWT_SECRET }}
+          EM_JWT_TTL: ${{ vars.HOSTINGER_JWT_TTL }}
+          EM_CORS_ORIGINS: ${{ vars.HOSTINGER_CORS_ORIGINS }}
+        run: python3 "$GITHUB_WORKSPACE/.github/scripts/write-api-env.py"
       - name: Deploy PHP API (public_html/api)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
