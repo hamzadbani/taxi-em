@@ -24,7 +24,10 @@ def main() -> None:
     db_name = os.environ.get("EM_DB_DATABASE", "").strip()
     db_user = os.environ.get("EM_DB_USERNAME", "").strip()
     db_pass = os.environ.get("EM_DB_PASSWORD", "")
-    jwt = os.environ.get("EM_JWT_SECRET", "").strip()
+    jwt = (
+        os.environ.get("EM_JWT_SECRET", "").strip()
+        or os.environ.get("EM_JWT_SECRET_ALT", "").strip()
+    )
     ttl = os.environ.get("EM_JWT_TTL", "").strip() or "86400"
     cors = os.environ.get("EM_CORS_ORIGINS", "").strip() or "https://em-taxi.com,https://www.em-taxi.com"
 
@@ -34,7 +37,9 @@ def main() -> None:
     if not db_user:
         missing.append("EM_DB_USERNAME (set HOSTINGER_MYSQL_USER secret)")
     if len(jwt) < 32:
-        missing.append("EM_JWT_SECRET min 32 chars (set HOSTINGER_JWT_SECRET secret)")
+        missing.append(
+            "JWT secret min 32 chars — set Actions secret HOSTINGER_JWT_SECRET or EM_JWT_SECRET"
+        )
 
     if missing:
         print("Cannot write API .env — missing:", "; ".join(missing), file=sys.stderr)
