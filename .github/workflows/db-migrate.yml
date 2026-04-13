@@ -1,0 +1,79 @@
+# Apply SQL migrations (and optionally demo seed) on Hostinger MySQL over SSH.
+# Safe for an existing database: no DROP; migration_003 is idempotent.
+#
+# GitHub → Settings → Secrets → Actions:
+#   HOSTINGER_SSH_HOST, HOSTINGER_SSH_USER, HOSTINGER_SSH_KEY
+#   HOSTINGER_MYSQL_USER, HOSTINGER_MYSQL_PASSWORD, HOSTINGER_MYSQL_DATABASE
+# Optional: HOSTINGER_SSH_PORT (default 22), HOSTINGER_MYSQL_HOST (default 127.0.0.1)
+#
+# Hostinger: enable SSH; MySQL is usually only reachable as localhost from the server.
+
+name: Database migrations (SSH)
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_seed:
+        description: "Demo drivers + 1 reservation only if tables are still empty"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pack SQL files
+        run: |
+          mkdir -p pack
+          cp php/database/migration_002_drivers.sql pack/
+          cp php/database/migration_003_driver_photo.sql pack/
+          cp php/database/migration_004_dispatch_settings.sql pack/
+          cp php/database/seed_fake_if_empty.sql pack/
+          tar czf migrate-sql.tgz -C pack .
+
+      - name: Upload archive
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOSTINGER_SSH_HOST }}
+          username: ${{ secrets.HOSTINGER_SSH_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT || 22 }}
+          source: migrate-sql.tgz
+          target: /tmp/
+
+      - name: Extract and run mysql
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DB_USER: ${{ secrets.HOSTINGER_MYSQL_USER }}
+          DB_PASS: ${{ secrets.HOSTINGER_MYSQL_PASSWORD }}
+          DB_NAME: ${{ secrets.HOSTINGER_MYSQL_DATABASE }}
+          DB_HOST: ${{ secrets.HOSTINGER_MYSQL_HOST }}
+          INCLUDE_SEED: ${{ inputs.include_seed && '1' || '0' }}
+        with:
+          host: ${{ secrets.HOSTINGER_SSH_HOST }}
+          username: ${{ secrets.HOSTINGER_SSH_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT || 22 }}
+          envs: DB_USER,DB_PASS,DB_NAME,DB_HOST,INCLUDE_SEED
+          script: |
+            set -euo pipefail
+            H="${DB_HOST:-127.0.0.1}"
+            WORK=/tmp/em-taxi-migrate-$$
+            mkdir -p "$WORK"
+            tar xzf /tmp/migrate-sql.tgz -C "$WORK"
+            export MYSQL_PWD="$DB_PASS"
+            for f in migration_002_drivers.sql migration_003_driver_photo.sql migration_004_dispatch_settings.sql; do
+              echo ">>> $f"
+              mysql -h "$H" -u "$DB_USER" "$DB_NAME" < "$WORK/$f"
+            done
+            if [ "${INCLUDE_SEED:-0}" = "1" ]; then
+              echo ">>> seed_fake_if_empty.sql"
+              mysql -h "$H" -u "$DB_USER" "$DB_NAME" < "$WORK/seed_fake_if_empty.sql"
+            fi
+            unset MYSQL_PWD
+            rm -rf "$WORK" /tmp/migrate-sql.tgz
+            echo "Done."
