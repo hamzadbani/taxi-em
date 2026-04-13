@@ -32,3 +32,6 @@ out
 # Docker
 docker-compose.override.yml
 php/vendor/
+
+# CI SSH key material (written during workflow, never commit)
+.github-ssh/
