@@ -115,17 +115,22 @@ jobs:
         shell: bash
         env:
           SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          KEY_FILE: ${{ github.workspace }}/.github-ssh/key
+          SSH_KEY_PASSPHRASE: ${{ secrets.HOSTINGER_SSH_KEY_PASSPHRASE }}
         run: |
-          mkdir -p .github-ssh
+          set -euo pipefail
+          mkdir -p "$(dirname "$KEY_FILE")"
           AUTH=password
-          KEY_FILE="${GITHUB_WORKSPACE}/.github-ssh/key"
           if [ -n "${SSH_KEY:-}" ]; then
-            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$KEY_FILE"
-            # appleboy/* runs in Docker as another UID; 600 → permission denied on key_path
-            chmod 755 .github-ssh
+            python3 "$GITHUB_WORKSPACE/.github/scripts/normalize-ssh-key.py"
+            chmod 755 "$(dirname "$KEY_FILE")"
             chmod 644 "$KEY_FILE"
-            if [ -s "$KEY_FILE" ] && [ "$(wc -c < "$KEY_FILE")" -ge 80 ]; then
-              AUTH=keyfile
+            if [ -s "$KEY_FILE" ]; then
+              if timeout 8 ssh-keygen -y -f "$KEY_FILE" -P "" </dev/null >/dev/null 2>&1; then
+                AUTH=keyfile
+              elif [ -n "${SSH_KEY_PASSPHRASE:-}" ] && timeout 8 ssh-keygen -y -f "$KEY_FILE" -P "$SSH_KEY_PASSPHRASE" </dev/null >/dev/null 2>&1; then
+                AUTH=keyfile
+              fi
             fi
           fi
           echo "auth=${AUTH}" >> "$GITHUB_OUTPUT"
@@ -137,6 +142,7 @@ jobs:
           host: ${{ secrets.HOSTINGER_SSH_HOST }}
           username: ${{ secrets.HOSTINGER_SSH_USER }}
           key_path: ${{ github.workspace }}/.github-ssh/key
+          passphrase: ${{ secrets.HOSTINGER_SSH_KEY_PASSPHRASE }}
           port: ${{ secrets.HOSTINGER_SSH_PORT || 22 }}
           source: migrate-sql.tgz
           target: /tmp/
@@ -165,6 +171,7 @@ jobs:
           host: ${{ secrets.HOSTINGER_SSH_HOST }}
           username: ${{ secrets.HOSTINGER_SSH_USER }}
           key_path: ${{ github.workspace }}/.github-ssh/key
+          passphrase: ${{ secrets.HOSTINGER_SSH_KEY_PASSPHRASE }}
           port: ${{ secrets.HOSTINGER_SSH_PORT || 22 }}
           envs: DB_USER,DB_PASS,DB_NAME,DB_HOST,INCLUDE_SEED
           script: |
