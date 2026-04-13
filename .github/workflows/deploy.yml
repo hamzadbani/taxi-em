@@ -148,6 +148,23 @@ jobs:
           fi
           echo "auth=${AUTH}" >> "$GITHUB_OUTPUT"
 
+      - name: Validate SSH authentication
+        env:
+          AUTH_OUT: ${{ steps.sshprep.outputs.auth }}
+          SSH_PW: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ "$AUTH_OUT" = "keyfile" ]; then
+            echo "Using SSH private key (validated with ssh-keygen)."
+            exit 0
+          fi
+          if [ -n "${SSH_PW:-}" ]; then
+            echo "Using SSH password authentication."
+            exit 0
+          fi
+          echo "::error::SSH: No usable credentials. Either fix HOSTINGER_SSH_KEY (full private key, multiline; if encrypted set HOSTINGER_SSH_KEY_PASSPHRASE), or set HOSTINGER_SSH_PASSWORD for Hostinger password SSH."
+          exit 1
+
       - name: Upload archive (SSH key)
         if: steps.sshprep.outputs.auth == 'keyfile'
         uses: appleboy/scp-action@v0.1.7

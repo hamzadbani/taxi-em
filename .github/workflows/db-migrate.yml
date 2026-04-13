@@ -8,7 +8,7 @@
 #   HOSTINGER_MYSQL_USER, HOSTINGER_MYSQL_PASSWORD, HOSTINGER_MYSQL_DATABASE
 # Optional: HOSTINGER_SSH_PORT (Hostinger often 65002), HOSTINGER_MYSQL_HOST (default 127.0.0.1)
 #
-# Hostinger: enable SSH; MySQL is usually only reachable as localhost from the server.
+# Hostinger: enable SSH (port often 65002). Shared hosting often uses password SSH — set HOSTINGER_SSH_PASSWORD if you do not use a key.
 
 name: Database migrations (SSH)
 
@@ -61,6 +61,23 @@ jobs:
             fi
           fi
           echo "auth=${AUTH}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate SSH authentication
+        env:
+          AUTH_OUT: ${{ steps.sshprep.outputs.auth }}
+          SSH_PW: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ "$AUTH_OUT" = "keyfile" ]; then
+            echo "Using SSH private key (validated with ssh-keygen)."
+            exit 0
+          fi
+          if [ -n "${SSH_PW:-}" ]; then
+            echo "Using SSH password authentication."
+            exit 0
+          fi
+          echo "::error::SSH: No usable credentials. Either fix HOSTINGER_SSH_KEY (full private key, multiline; if encrypted set HOSTINGER_SSH_KEY_PASSPHRASE), or set HOSTINGER_SSH_PASSWORD for Hostinger password SSH."
+          exit 1
 
       - name: Upload archive (SSH key)
         if: steps.sshprep.outputs.auth == 'keyfile'
