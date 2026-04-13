@@ -91,7 +91,11 @@ export function ProfilePage() {
   };
 
   const onRequestBrowserNotifications = async () => {
-    if (typeof window === "undefined" || !("Notification" in window)) {
+    if (typeof window === "undefined") {
+      return;
+    }
+    // Avoid `"Notification" in window` — TypeScript narrows `window` to `never` in that branch.
+    if (typeof Notification === "undefined") {
       window.alert(t("profile.reminderNotifyUnsupported"));
       return;
     }
