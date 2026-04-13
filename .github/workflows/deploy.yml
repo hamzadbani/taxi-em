@@ -20,6 +20,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare FTP remote dirs
+        id: ftp
+        shell: bash
+        run: |
+          R="${{ secrets.HOSTINGER_SERVER_DIR }}"
+          if [ -z "$R" ]; then echo "HOSTINGER_SERVER_DIR is empty" >&2; exit 1; fi
+          R="${R%/}/"
+          echo "root=${R}" >> "$GITHUB_OUTPUT"
+          echo "api=${R}api/" >> "$GITHUB_OUTPUT"
+          echo "vendor=${R}vendor/" >> "$GITHUB_OUTPUT"
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -39,7 +49,7 @@ jobs:
           password: ${{ secrets.HOSTINGER_PASSWORD }}
           port: ${{ secrets.HOSTINGER_PORT || '21' }}
           protocol: ${{ secrets.HOSTINGER_FTP_PROTOCOL || 'ftp' }}
-          server-dir: ${{ secrets.HOSTINGER_SERVER_DIR }}
+          server-dir: ${{ steps.ftp.outputs.root }}
           local-dir: ./dist/
           dangerous-clean-slate: true
           timeout: 120000
@@ -60,7 +70,7 @@ jobs:
           password: ${{ secrets.HOSTINGER_PASSWORD }}
           port: ${{ secrets.HOSTINGER_PORT || '21' }}
           protocol: ${{ secrets.HOSTINGER_FTP_PROTOCOL || 'ftp' }}
-          server-dir: ${{ secrets.HOSTINGER_SERVER_DIR }}/api
+          server-dir: ${{ steps.ftp.outputs.api }}
           local-dir: ./php/api/
           dangerous-clean-slate: true
           timeout: 120000
@@ -73,7 +83,7 @@ jobs:
           password: ${{ secrets.HOSTINGER_PASSWORD }}
           port: ${{ secrets.HOSTINGER_PORT || '21' }}
           protocol: ${{ secrets.HOSTINGER_FTP_PROTOCOL || 'ftp' }}
-          server-dir: ${{ secrets.HOSTINGER_SERVER_DIR }}/vendor
+          server-dir: ${{ steps.ftp.outputs.vendor }}
           local-dir: ./php/vendor/
           dangerous-clean-slate: true
           timeout: 120000
