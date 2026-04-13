@@ -1,7 +1,7 @@
 /**
  * Base URL for the PHP API (no trailing slash).
- * Next.js: set `NEXT_PUBLIC_API_BASE_URL` (e.g. https://yourdomain.com) in production.
- * Leave empty to use same-origin `/api` (Next rewrites → PHP, see `next.config.ts`).
+ * Production static export: set `NEXT_PUBLIC_API_BASE_URL` at build (e.g. https://em-taxi.com).
+ * Local Next dev: set in `.env.local` (e.g. http://127.0.0.1:9090) or rely on same-origin if you proxy /api.
  */
 export function getApiBaseUrl(): string {
   const v =
@@ -11,7 +11,7 @@ export function getApiBaseUrl(): string {
   return v.replace(/\/$/, "");
 }
 
-/** Absolute URL for API paths (e.g. `/api/drivers`) — required for fetch + blob images under Next `basePath`. */
+/** Absolute URL for API paths (e.g. `/api/drivers`) — always hits site-root `/api` (PHP), not `/dashboard/api`. */
 export function getApiRequestUrl(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   const base = getApiBaseUrl();
@@ -19,7 +19,7 @@ export function getApiRequestUrl(path: string): string {
     return `${base}${p}`;
   }
   if (typeof window !== "undefined") {
-    return `${window.location.origin}/dashboard${p}`;
+    return `${window.location.origin}${p}`;
   }
-  return `/dashboard${p}`;
+  return p;
 }

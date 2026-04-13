@@ -35,3 +35,6 @@ php/vendor/
 
 # CI SSH key material (written during workflow, never commit)
 .github-ssh/
+
+__pycache__/
+*.pyc

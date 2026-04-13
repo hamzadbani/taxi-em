@@ -33,6 +33,9 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /
 
+  # Next static export lives in /dashboard/ — prefer trailing slash for DirectoryIndex
+  RewriteRule ^dashboard$ /dashboard/ [R=301,L]
+
   # JWT: preserve Authorization through internal rewrites (Apache often drops it)
   RewriteCond %{HTTP:Authorization} .+
   RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

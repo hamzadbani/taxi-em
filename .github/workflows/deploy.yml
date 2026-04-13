@@ -28,6 +28,7 @@ jobs:
           if [ -z "$R" ]; then echo "HOSTINGER_SERVER_DIR is empty" >&2; exit 1; fi
           R="${R%/}/"
           echo "root=${R}" >> "$GITHUB_OUTPUT"
+          echo "dashboard=${R}dashboard/" >> "$GITHUB_OUTPUT"
           echo "api=${R}api/" >> "$GITHUB_OUTPUT"
           echo "vendor=${R}vendor/" >> "$GITHUB_OUTPUT"
       - name: Set up Node
@@ -39,6 +40,20 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: Build dispatch dashboard (Next static export)
+        if: ${{ vars.SKIP_DEPLOY_DASHBOARD != 'true' }}
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
+        run: |
+          set -euo pipefail
+          API="${NEXT_PUBLIC_API_BASE_URL:-}"
+          if [ -z "$API" ]; then
+            API="https://em-taxi.com"
+          fi
+          export NEXT_PUBLIC_API_BASE_URL="$API"
+          export NEXT_PUBLIC_LOGIN_URL="${API}/login"
+          npm run build:dispatch
+          cp .github/dashboard-static/.htaccess out/.htaccess
       # --- Vite site (dist). Clean slate removes files not in dist — PHP is re-uploaded below.
       # FTP-Deploy-Action speaks FTP/FTPS only — not SFTP (port 22). If hPanel lists "SFTP" only, use another action + SSH key.
       - name: Deploy site (Vite dist)
@@ -51,6 +66,20 @@ jobs:
           protocol: ${{ secrets.HOSTINGER_FTP_PROTOCOL || 'ftp' }}
           server-dir: ${{ steps.ftp.outputs.root }}
           local-dir: ./dist/
+          dangerous-clean-slate: true
+          timeout: 120000
+          log-level: verbose
+      - name: Deploy dashboard (Next out → /dashboard/)
+        if: ${{ vars.SKIP_DEPLOY_DASHBOARD != 'true' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USERNAME }}
+          password: ${{ secrets.HOSTINGER_PASSWORD }}
+          port: ${{ secrets.HOSTINGER_PORT || '21' }}
+          protocol: ${{ secrets.HOSTINGER_FTP_PROTOCOL || 'ftp' }}
+          server-dir: ${{ steps.ftp.outputs.dashboard }}
+          local-dir: ./out/
           dangerous-clean-slate: true
           timeout: 120000
           log-level: verbose
