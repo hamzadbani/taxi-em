@@ -221,6 +221,7 @@ export function ReservationCalendar() {
             events={events}
             datesSet={handleDatesSet}
             eventClick={(info: EventClickArg) => {
+              info.jsEvent.preventDefault();
               setSelectedId(info.event.id);
             }}
             eventDrop={(info: EventDropArg) => {

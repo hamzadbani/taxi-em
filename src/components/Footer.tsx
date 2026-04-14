@@ -5,6 +5,7 @@ import ShareButtons from './ShareButtons';
 import logo from '../assets/logo.png';
 import paypalLogo from '../assets/paypal.png';
 import payoneerLogo from '../assets/payonner.png';
+import { onInPageHashClick } from '../lib/scroll-in-root';
 import './Footer.css';
 
 const Footer = () => {
@@ -99,7 +100,7 @@ const Footer = () => {
                         <ul className="footer-links">
                             {quickLinks.map((link) => (
                                 <li key={link.name}>
-                                    <a href={link.href}>{link.name}</a>
+                                    <a href={link.href} onClick={onInPageHashClick}>{link.name}</a>
                                 </li>
                             ))}
                         </ul>
@@ -111,7 +112,7 @@ const Footer = () => {
                         <ul className="footer-links">
                             {serviceLinks.map((service) => (
                                 <li key={service.name}>
-                                    <a href={service.href}>{service.name}</a>
+                                    <a href={service.href} onClick={onInPageHashClick}>{service.name}</a>
                                 </li>
                             ))}
                         </ul>
@@ -195,11 +196,11 @@ const Footer = () => {
                             © {currentYear} EM Taxi Touristique. {t('footer.copyright')}
                         </p>
                         <div className="footer-legal">
-                            <a href="#privacy">{t('footer.privacy')}</a>
+                            <a href="#privacy" onClick={onInPageHashClick}>{t('footer.privacy')}</a>
                             <span className="footer-separator">•</span>
-                            <a href="#terms">{t('footer.terms')}</a>
+                            <a href="#terms" onClick={onInPageHashClick}>{t('footer.terms')}</a>
                             <span className="footer-separator">•</span>
-                            <a href="#mentions">{t('footer.legal')}</a>
+                            <a href="#mentions" onClick={onInPageHashClick}>{t('footer.legal')}</a>
                         </div>
                     </div>
                     <div className="footer-developers">

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { onInPageHashClick } from '../lib/scroll-in-root';
 import './Hero.css';
 
 import heroVideoUrl from '../assets/car.webm';
@@ -87,13 +88,13 @@ const Hero = () => {
                     </h1>
                     <p className="hero-trust-line">{t('hero.trustLine')}</p>
                     <p className="hero-internal-nav">
-                        <a href="#service-airport" className="hero-internal-link">
+                        <a href="#service-airport" onClick={onInPageHashClick} className="hero-internal-link">
                             {t('hero.airportAnchor')}
                         </a>
                         <span className="hero-internal-sep" aria-hidden="true">
                             ·
                         </span>
-                        <a href="#avis" className="hero-internal-link">
+                        <a href="#avis" onClick={onInPageHashClick} className="hero-internal-link">
                             {t('reviews.title')} {t('reviews.titleHighlight')}
                         </a>
                     </p>
@@ -101,7 +102,7 @@ const Hero = () => {
 
                 <div className="hero-right">
                     <div className="hero-cta">
-                        <a href="#contact" className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi`}>
+                        <a href="#contact" onClick={onInPageHashClick} className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi`}>
                             {t('hero.cta')}
                         </a>
                         <a
@@ -116,7 +117,7 @@ const Hero = () => {
                         <a href={PHONE_TEL} className="btn-call" aria-label={`${t('hero.ctaCall')} +212 7 62 72 87 06`}>
                             {t('hero.ctaCall')}
                         </a>
-                        <a href="#tarifs" className="hero-cta-secondary">
+                        <a href="#tarifs" onClick={onInPageHashClick} className="hero-cta-secondary">
                             {t('hero.ctaPricing')}
                         </a>
                     </div>

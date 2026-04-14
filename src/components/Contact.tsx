@@ -24,12 +24,19 @@ const Contact = () => {
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
     useEffect(() => {
-        // Check if there's a pre-selected service type from URL hash
-        const hash = window.location.hash;
-        if (hash.includes('service=')) {
-            const serviceType = hash.split('service=')[1];
-            setFormData(prev => ({ ...prev, serviceType: decodeURIComponent(serviceType) }));
-        }
+        const applyHash = () => {
+            const hash = window.location.hash;
+            if (hash.includes('service=')) {
+                const raw = hash.split('service=')[1]?.split('&')[0] ?? '';
+                const serviceType = decodeURIComponent(raw);
+                if (serviceType) {
+                    setFormData((prev) => ({ ...prev, serviceType }));
+                }
+            }
+        };
+        applyHash();
+        window.addEventListener('hashchange', applyHash);
+        return () => window.removeEventListener('hashchange', applyHash);
     }, []);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {

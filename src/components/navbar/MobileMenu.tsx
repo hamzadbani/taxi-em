@@ -99,7 +99,9 @@ export function MobileMenu({
                     href={item.href}
                     active={activeId === item.id}
                     variant="mobile"
-                    onClick={() => onClose()}
+                    onClick={() => {
+                      onClose()
+                    }}
                   >
                     {item.name}
                   </NavLink>

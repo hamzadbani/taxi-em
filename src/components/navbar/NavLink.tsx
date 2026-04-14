@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
 import { cn } from './cn'
+import { onInPageHashClick } from '../../lib/scroll-in-root'
 
 type NavLinkProps = {
   href: string
   active: boolean
   children: ReactNode
-  onClick?: () => void
+  onClick?: MouseEventHandler<HTMLAnchorElement>
   variant?: 'desktop' | 'mobile'
 }
 
@@ -15,10 +16,15 @@ export function NavLink({ href, active, children, onClick, variant = 'desktop' }
       ? 'relative py-2 text-sm font-medium tracking-wide text-black/80 transition-colors duration-300 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#ffffffc9]'
       : 'block rounded-xl px-4 py-3 text-lg font-medium text-white transition-colors duration-300 hover:bg-white/5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400'
 
+  const handleClick: MouseEventHandler<HTMLAnchorElement> = (e) => {
+    onInPageHashClick(e)
+    onClick?.(e)
+  }
+
   return (
     <a
       href={href}
-      onClick={onClick}
+      onClick={handleClick}
       className={cn(
         base,
         variant === 'desktop' && 'group',

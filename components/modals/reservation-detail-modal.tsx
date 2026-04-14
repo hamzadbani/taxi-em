@@ -93,11 +93,11 @@ export function ReservationDetailModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
-      <button
-        type="button"
-        aria-label={t("shell.close")}
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+      <div
+        role="presentation"
+        className="absolute inset-0 z-0 bg-slate-900/40 backdrop-blur-[1px]"
         onClick={onClose}
+        aria-hidden
       />
       <div
         role="dialog"
@@ -236,7 +236,7 @@ export function ReservationDetailModal({
               className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm hover:bg-slate-50"
               onClick={() => {
                 stashReservationFacturePrefill(reservation);
-                router.push("/facture");
+                router.push("/facture/");
                 onClose();
               }}
             >
@@ -248,7 +248,7 @@ export function ReservationDetailModal({
               className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm hover:bg-slate-50"
               onClick={() => {
                 stashReservationFacturePrefill(reservation);
-                router.push("/facture?type=quote");
+                router.push("/facture/?type=quote");
                 onClose();
               }}
             >

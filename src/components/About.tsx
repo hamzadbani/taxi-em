@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Car, Users, Award, Shield, ChevronDown, ChevronUp } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { onInPageHashClick } from '../lib/scroll-in-root';
 import driverImg from '../assets/driver.jpg';
 import './About.css';
 
@@ -67,9 +68,9 @@ const About = () => {
                     <p className="about-seo-brief">{t('about.seo.brief')}</p>
                     <p className="about-seo-links">
                         {t('about.seo.discoverLinksBefore')}
-                        <a href="#services">{t('navbar.services')}</a>
+                        <a href="#services" onClick={onInPageHashClick}>{t('navbar.services')}</a>
                         {t('about.seo.discoverLinksMiddle')}
-                        <a href="#tarifs">{t('navbar.pricing')}</a>
+                        <a href="#tarifs" onClick={onInPageHashClick}>{t('navbar.pricing')}</a>
                         {t('about.seo.discoverLinksAfter')}
                     </p>
                     {!seoExpanded ? (
@@ -118,7 +119,7 @@ const About = () => {
                         <div className="about-description">
                             <p>
                                 {t('about.excellence.description')}{' '}
-                                <a href="#contact">{t('about.excellence.reserveLink')}</a>
+                                <a href="#contact" onClick={onInPageHashClick}>{t('about.excellence.reserveLink')}</a>
                             </p>
                         </div>
 

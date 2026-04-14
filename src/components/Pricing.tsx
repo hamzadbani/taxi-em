@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { onInPageHashClick, scrollToHashHref } from '../lib/scroll-in-root';
 import './Pricing.css';
 
 const Pricing = () => {
@@ -58,6 +59,12 @@ const Pricing = () => {
         },
     ];
 
+    const serviceTypeForPlanSlug: Record<string, string> = {
+        standard: 'Service Taxi',
+        business: 'Transport Aeroport',
+        premium: 'Transport Touristique',
+    };
+
     return (
         <section className="pricing" id="tarifs" aria-label="Nos tarifs et formules premium">
             <div className="pricing-container">
@@ -108,31 +115,19 @@ const Pricing = () => {
 
                             {/* CTA Button */}
                             <a
-                                href={`#contact?service=${encodeURIComponent(plan.name)}`}
+                                href={`#contact?service=${encodeURIComponent(serviceTypeForPlanSlug[plan.slug] ?? '')}`}
                                 className={`pricing-button ${plan.highlighted ? 'pricing-button-highlighted' : ''}`}
                                 onClick={(e) => {
                                     e.preventDefault();
-                                    const contactSection = document.getElementById('contact');
-                                    if (contactSection) {
-                                        contactSection.scrollIntoView({ behavior: 'smooth' });
-                                        // Update URL hash
-                                        // Map pricing plans to new service types
-                                        const serviceMapping: { [key: string]: string } = {
-                                            'Standard': 'Service Taxi',
-                                            'Business': 'Transport Aeroport',
-                                            'Premium': 'Transport Touristique'
-                                        };
-                                        const serviceType = serviceMapping[plan.name] || '';
-
-                                        window.history.pushState(null, '', `#contact?service=${encodeURIComponent(serviceType)}`);
-                                        // Trigger service type selection
-                                        setTimeout(() => {
-                                            const serviceSelect = document.getElementById('serviceType') as HTMLSelectElement;
-                                            if (serviceSelect) {
-                                                serviceSelect.value = serviceType;
-                                            }
-                                        }, 500);
-                                    }
+                                    const serviceType = serviceTypeForPlanSlug[plan.slug] ?? '';
+                                    const hash = `#contact?service=${encodeURIComponent(serviceType)}`;
+                                    scrollToHashHref(hash);
+                                    window.setTimeout(() => {
+                                        const serviceSelect = document.getElementById(
+                                            'serviceType',
+                                        ) as HTMLSelectElement | null;
+                                        if (serviceSelect) serviceSelect.value = serviceType;
+                                    }, 400);
                                 }}
                             >
                                 {plan.buttonText}
@@ -151,13 +146,7 @@ const Pricing = () => {
                         <a
                             href="#contact"
                             className="pricing-custom-button"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                const contactSection = document.getElementById('contact');
-                                if (contactSection) {
-                                    contactSection.scrollIntoView({ behavior: 'smooth' });
-                                }
-                            }}
+                            onClick={onInPageHashClick}
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

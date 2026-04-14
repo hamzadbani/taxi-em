@@ -25,13 +25,25 @@ export function PwaInstallPrompt() {
   }, [dismissedKey])
 
   useEffect(() => {
+    // Vite dev (:5173): skip capturing the event so Chromium does not log
+    // "preventDefault() … must call prompt()" while you work on the contact form.
+    if (import.meta.env.DEV) {
+      return
+    }
     const onBip = (e: Event) => {
+      try {
+        if (sessionStorage.getItem(dismissedKey) === '1') {
+          return
+        }
+      } catch {
+        /* ignore */
+      }
       e.preventDefault()
       setDeferred(e as BeforeInstallPromptEvent)
     }
     window.addEventListener('beforeinstallprompt', onBip)
     return () => window.removeEventListener('beforeinstallprompt', onBip)
-  }, [])
+  }, [dismissedKey])
 
   const onInstall = useCallback(async () => {
     if (!deferred) return

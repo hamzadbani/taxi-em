@@ -8,6 +8,7 @@ import { CtaActionsMenu } from './CtaActionsMenu'
 import { MobileMenu, type NavItem } from './MobileMenu'
 import { NavLink } from './NavLink'
 import { cn } from './cn'
+import { onInPageHashClick } from '../../lib/scroll-in-root'
 
 const languages: { code: 'fr' | 'en' | 'ar'; name: string; flag: string }[] = [
   { code: 'fr', name: 'Français', flag: '🇫🇷' },
@@ -97,6 +98,7 @@ export function Navbar() {
           <div className="flex min-w-0 flex-1 justify-start md:min-w-[200px]">
             <a
               href="#accueil"
+              onClick={onInPageHashClick}
               className="flex min-w-0 max-w-[min(280px,46vw)] items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 md:focus-visible:ring-blue-400/80 md:max-w-[280px]"
               aria-label={t('navbar.logoAria')}
             >

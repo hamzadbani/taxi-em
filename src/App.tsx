@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from 'react'
+import { useEffect, lazy, Suspense, useRef } from 'react'
 import { PwaInstallPrompt } from './components/PwaInstallPrompt'
 import { StickyBookCTA } from './components/StickyBookCTA'
 import { Navbar } from './components/navbar'
@@ -7,6 +7,7 @@ import Services from './components/Services'
 import SEO from './components/SEO'
 import LazyWhenVisible from './components/LazyWhenVisible'
 import { SectionErrorBoundary } from './components/SectionErrorBoundary'
+import { scrollToHashHref } from './lib/scroll-in-root'
 import './App.css'
 
 // Lazy load non-LCP UI to shrink main bundle
@@ -22,6 +23,15 @@ const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
 
 function App() {
+  const initialContactHashDone = useRef(false)
+
+  useEffect(() => {
+    const h = window.location.hash
+    if (!h.startsWith('#contact') || initialContactHashDone.current) return
+    initialContactHashDone.current = true
+    queueMicrotask(() => scrollToHashHref(h))
+  }, [])
+
   useEffect(() => {
     const t = requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -82,7 +92,15 @@ function App() {
           <Services />
         </SectionErrorBoundary>
         <LazyWhenVisible component={Pricing} minHeight={600} />
-        <LazyWhenVisible component={Contact} minHeight={700} />
+        <SectionErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="contact-suspense-placeholder" style={{ minHeight: 700 }} aria-hidden />
+            }
+          >
+            <Contact />
+          </Suspense>
+        </SectionErrorBoundary>
         <LazyWhenVisible component={Footer} minHeight={400} />
         <StickyBookCTA />
         <PwaInstallPrompt />

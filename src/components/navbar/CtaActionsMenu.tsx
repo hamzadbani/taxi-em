@@ -1,6 +1,7 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDown, Phone } from 'lucide-react'
 import { cn } from './cn'
+import { onInPageHashClick } from '../../lib/scroll-in-root'
 
 type CtaActionsMenuProps = {
   t: (key: string) => string
@@ -28,7 +29,10 @@ export function CtaActionsMenu({ t, variant, className, onAfterPick }: CtaAction
         </p>
         <a
           href="#contact"
-          onClick={pick}
+          onClick={(e) => {
+            onInPageHashClick(e)
+            pick()
+          }}
           className="flex w-full items-center justify-center rounded-xl border-2 border-white/35 bg-transparent px-4 py-3.5 text-center text-base font-semibold text-white transition hover:border-white/55 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
         >
           {t('navbar.contact')}
@@ -73,7 +77,10 @@ export function CtaActionsMenu({ t, variant, className, onAfterPick }: CtaAction
             <a
               href="#contact"
               className={cn(itemRowLight, focus && 'bg-black/5')}
-              onClick={() => after(close)}
+              onClick={(e) => {
+                onInPageHashClick(e)
+                after(close)
+              }}
             >
               <span className="h-2 w-2 shrink-0 rounded-full border border-black/30" aria-hidden />
               {t('navbar.contact')}

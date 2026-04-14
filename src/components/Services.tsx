@@ -1,5 +1,6 @@
 import { Plane, Briefcase, PartyPopper, Clock } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { onInPageHashClick } from '../lib/scroll-in-root';
 import aeroportImg from '../assets/driver-Aéroport.jpg';
 import professionnelImg from '../assets/driver-Professionnel-Entreprise.jpg';
 import evenementsImg from '../assets/driver-Événements-Occasions Spéciales.jpg';
@@ -66,11 +67,11 @@ const Services = () => {
                     </h2>
                     <p className="services-subtitle">{t('services.subtitle')}</p>
                     <p className="services-airport-pitch">
-                        <a href="#service-airport" className="services-airport-pitch-link">
+                        <a href="#service-airport" onClick={onInPageHashClick} className="services-airport-pitch-link">
                             {t('services.airport.title')}
                         </a>
                         {' — '}
-                        <a href="#contact" className="services-airport-pitch-link">
+                        <a href="#contact" onClick={onInPageHashClick} className="services-airport-pitch-link">
                             {t('services.airport.cta')}
                         </a>
                     </p>
@@ -110,10 +111,10 @@ const Services = () => {
                                     <p className="service-description">{service.description}</p>
                                     {isAirport && (
                                         <div className="service-airport-actions">
-                                            <a href="#contact" className="service-airport-cta">
+                                            <a href="#contact" onClick={onInPageHashClick} className="service-airport-cta">
                                                 {t('services.airport.cta')}
                                             </a>
-                                            <a href="#tarifs" className="service-airport-cta-secondary">
+                                            <a href="#tarifs" onClick={onInPageHashClick} className="service-airport-cta-secondary">
                                                 {t('services.airport.ctaSecondary')}
                                             </a>
                                         </div>

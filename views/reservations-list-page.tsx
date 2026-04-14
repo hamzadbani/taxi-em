@@ -167,7 +167,7 @@ function Row({
             aria-label={t("modalDetail.generateInvoice")}
             onClick={() => {
               stashReservationFacturePrefill(r);
-              router.push("/facture");
+              router.push("/facture/");
             }}
             className="inline-flex items-center gap-1 rounded-lg border border-violet-200 bg-violet-50/80 px-2 py-1 text-xs font-medium text-violet-900 hover:bg-violet-100"
           >
@@ -180,7 +180,7 @@ function Row({
             aria-label={t("modalDetail.generateQuote")}
             onClick={() => {
               stashReservationFacturePrefill(r);
-              router.push("/facture?type=quote");
+              router.push("/facture/?type=quote");
             }}
             className="inline-flex items-center gap-1 rounded-lg border border-violet-200 bg-violet-50/80 px-2 py-1 text-xs font-medium text-violet-900 hover:bg-violet-100"
           >
