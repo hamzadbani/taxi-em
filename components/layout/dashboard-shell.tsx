@@ -11,9 +11,19 @@ type DashboardShellProps = {
   children: ReactNode;
   title: string;
   subtitle?: string;
+  /**
+   * When true, `@media print` hides sidebar, top bar, mobile overlay and stacked modals
+   * so only the page content (e.g. invoice) is printed — see `globals.css`.
+   */
+  printInvoiceOnly?: boolean;
 };
 
-export function DashboardShell({ children, title, subtitle }: DashboardShellProps) {
+export function DashboardShell({
+  children,
+  title,
+  subtitle,
+  printInvoiceOnly = false,
+}: DashboardShellProps) {
   const { t } = useDashboardT();
   const [newOpen, setNewOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -33,7 +43,12 @@ export function DashboardShell({ children, title, subtitle }: DashboardShellProp
   }, [mobileNavOpen]);
 
   return (
-    <div className="relative flex min-h-screen bg-slate-50">
+    <div
+      className={cn(
+        "relative flex min-h-screen bg-slate-50",
+        printInvoiceOnly && "dashboard-shell--invoice-print"
+      )}
+    >
       <button
         type="button"
         aria-label={t("shell.close")}

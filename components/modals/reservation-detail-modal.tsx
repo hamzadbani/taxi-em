@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import {
   Phone,
   Users,
+  Baby,
+  Luggage,
   Route,
   Clock,
   Banknote,
@@ -172,6 +174,28 @@ export function ReservationDetailModal({
               <div>
                 <p className="text-xs text-slate-500">{t("modalDetail.passengers")}</p>
                 <p className="font-medium text-slate-900">{reservation.passengers}</p>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Baby className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+              <div>
+                <p className="text-xs text-slate-500">{t("modalDetail.childrenCount")}</p>
+                <p className="font-medium text-slate-900">
+                  {reservation.childrenCount > 0
+                    ? reservation.childrenCount
+                    : t("modalDetail.notProvided")}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Luggage className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+              <div>
+                <p className="text-xs text-slate-500">{t("modalDetail.baggage")}</p>
+                <p className="font-medium text-slate-900 break-words">
+                  {reservation.baggage.trim() !== ""
+                    ? reservation.baggage
+                    : t("modalDetail.notProvided")}
+                </p>
               </div>
             </div>
             <div className="flex gap-2 sm:col-span-2">

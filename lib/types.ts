@@ -16,6 +16,10 @@ export type Reservation = {
   status: ReservationStatus;
   price: number;
   passengers: number;
+  /** Children only (0 if none / not specified). */
+  childrenCount: number;
+  /** Free text, e.g. number of bags or “2 valises”. */
+  baggage: string;
   driverName: string;
 };
 

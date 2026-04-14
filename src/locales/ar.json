@@ -31,6 +31,14 @@
     "error": "بيانات الدخول غير صحيحة.",
     "missingConfig": "إعدادات ناقصة: عيّن VITE_DISPATCH_LOGIN_EMAIL و VITE_DISPATCH_LOGIN_PASSWORD (أو متغيرات الفاتورة) في ملف .env."
   },
+  "pwa": {
+    "stickyBook": "احجز الآن",
+    "installRegion": "تثبيت التطبيق",
+    "installTitle": "ثبّت EM Taxi",
+    "installDesc": "اختصار على الشاشة الرئيسية. على آيفون: مشاركة → إضافة إلى الشاشة الرئيسية.",
+    "installButton": "تثبيت",
+    "dismiss": "لاحقاً"
+  },
   "hero": {
     "subtitle": "تاكسي مميز مطار الرباط-سلا — سائق خاص — 24/7",
     "title": "تاكسي مميز مطار الرباط-سلا",
@@ -221,14 +229,17 @@
         "taxi": "خدمة التاكسي",
         "tourist": "النقل السياحي"
       },
-      "message": "رسالتك *",
+      "childrenCount": "عدد الأطفال (اختياري)",
+      "baggage": "الأمتعة (اختياري)",
+      "baggagePlaceholder": "مثال: حقيبتان، كرسي أطفال",
+      "message": "رسالتك",
       "messagePlaceholder": "كيف يمكننا مساعدتك؟",
       "characters": "أحرف",
       "send": "إرسال الرسالة",
       "sending": "جاري الإرسال...",
       "success": "تم إرسال الرسالة بنجاح!",
       "error": "خطأ في الإرسال. يرجى المحاولة مرة أخرى.",
-      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ المغادرة*: {dateDepart}\n*تاريخ الوصول*: {dateArriver}\n*البريد الإلكتروني*: {email}\n*الرسالة*: {message}"
+      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ المغادرة*: {dateDepart}\n*تاريخ الوصول*: {dateArriver}\n*البريد الإلكتروني*: {email}\n*الأطفال*: {childrenCount}\n*الأمتعة*: {baggage}\n*الرسالة*: {message}"
     },
     "info": {
       "phone": {
@@ -303,16 +314,11 @@
     "loginButton": "تسجيل الدخول",
     "backToSite": "العودة إلى الموقع",
     "returnHome": "العودة إلى الرئيسية",
-    "generatorTitle": "مولد الفاتورة",
-    "generatorTitleQuote": "مولد عرض السعر",
-    "generatorSubtitle": "املأ المعلومات ثم اطبع أو صدّر PDF.",
-    "generatorSubtitleQuote": "املأ تفاصيل عرض السعر ثم اطبع أو صدّر PDF.",
     "docTypeToggleAria": "نوع المستند",
     "docTypeInvoice": "فاتورة",
     "docTypeQuote": "عرض سعر",
     "logout": "تسجيل الخروج",
     "printPdf": "طباعة / PDF",
-    "pdfNotStoredNotice": "لا تُخزَّن الفواتير وعروض الأسعار في قاعدة البيانات ولا على الخادم. يُنشأ ملف PDF فقط في متصفحك (طباعة → حفظ كـ PDF).",
     "previewAria": "معاينة الفاتورة",
     "previewAriaQuote": "معاينة عرض السعر",
     "invoiceLabel": "فاتورة",
@@ -362,6 +368,11 @@
       "vat": "ضريبة القيمة المضافة {{rate}}٪",
       "totalTtc": "الإجمالي شامل الضريبة"
     },
+    "preview": {
+      "passengers": "{{count}} راكب(ين)",
+      "children": "{{count}} طفل(أطفال)",
+      "baggagePrefix": "الأمتعة: "
+    },
     "form": {
       "invoiceNumber": "رقم الفاتورة",
       "quoteNumber": "رقم عرض السعر",
@@ -377,8 +388,14 @@
       "clientPhone": "هاتف العميل",
       "clientPhonePlaceholder": "+212 6 00 00 00 00",
       "tripDate": "تاريخ الرحلة",
-      "route": "المسار",
-      "routePlaceholder": "Marrakech -> Agadir",
+      "pickup": "نقطة الانطلاق",
+      "pickupPlaceholder": "المطار، الفندق، العنوان…",
+      "dropoff": "الوجهة",
+      "dropoffPlaceholder": "عنوان الوصول",
+      "passengers": "الركاب (بالغون)",
+      "childrenCount": "الأطفال (اختياري)",
+      "baggage": "الأمتعة (اختياري)",
+      "baggagePlaceholder": "مثال: حقيبتان، كرسي أطفال",
       "details": "تفاصيل الخدمة",
       "quantity": "الكمية",
       "unitPrice": "سعر الوحدة (MAD)"
@@ -386,7 +403,6 @@
     "table": {
       "id": "م",
       "description": "الوصف",
-      "route": "المسار",
       "quantity": "الكمية",
       "price": "السعر (درهم)",
       "total": "الإجمالي (درهم)"

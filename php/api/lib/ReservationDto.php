@@ -22,6 +22,8 @@ final class ReservationDto
         }
         $out['price'] = isset($r['price']) ? (float) $r['price'] : 0.0;
         $out['passengers'] = isset($r['passengers']) ? (int) $r['passengers'] : 1;
+        $out['childrenCount'] = isset($r['childrenCount']) ? (int) $r['childrenCount'] : 0;
+        $out['baggage'] = isset($r['baggage']) ? (string) $r['baggage'] : '';
         return $out;
     }
 }

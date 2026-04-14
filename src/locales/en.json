@@ -31,6 +31,14 @@
     "error": "Invalid email or password.",
     "missingConfig": "Missing configuration: set VITE_DISPATCH_LOGIN_EMAIL and VITE_DISPATCH_LOGIN_PASSWORD (or the facture variables) in .env."
   },
+  "pwa": {
+    "stickyBook": "Book now",
+    "installRegion": "Install app",
+    "installTitle": "Install EM Taxi",
+    "installDesc": "Shortcut on your home screen. On iPhone: Share → Add to Home Screen.",
+    "installButton": "Install",
+    "dismiss": "Not now"
+  },
   "hero": {
     "subtitle": "PREMIUM RABAT-SALÉ AIRPORT TAXI — PRIVATE CHAUFFEUR — 24/7",
     "title": "Premium Rabat-Salé Airport Taxi",
@@ -221,14 +229,17 @@
         "taxi": "Taxi Service",
         "tourist": "Tourist Transport"
       },
-      "message": "Your Message *",
+      "childrenCount": "Number of children (optional)",
+      "baggage": "Baggage (optional)",
+      "baggagePlaceholder": "e.g. 2 suitcases, car seat",
+      "message": "Your message",
       "messagePlaceholder": "How can we help you?",
       "characters": "characters",
       "send": "Send Message",
       "sending": "Sending...",
       "success": "Message sent successfully!",
       "error": "Error sending message. Please try again.",
-      "whatsappMessage": "Hello EM Taxi,\nI am requesting a service:\n*Name*: {name}\n*Phone*: {phone}\n*Service*: {service}\n*Flight Number*: {flightNumber}\n*Departure date*: {dateDepart}\n*Arrival date*: {dateArriver}\n*Email*: {email}\n*Message*: {message}"
+      "whatsappMessage": "Hello EM Taxi,\nI am requesting a service:\n*Name*: {name}\n*Phone*: {phone}\n*Service*: {service}\n*Flight Number*: {flightNumber}\n*Departure date*: {dateDepart}\n*Arrival date*: {dateArriver}\n*Email*: {email}\n*Children*: {childrenCount}\n*Baggage*: {baggage}\n*Message*: {message}"
     },
     "info": {
       "phone": {
@@ -303,16 +314,11 @@
     "loginButton": "Sign in",
     "backToSite": "Back to website",
     "returnHome": "Back to home",
-    "generatorTitle": "Invoice Generator",
-    "generatorTitleQuote": "Quote generator",
-    "generatorSubtitle": "Fill in details, then print or export as PDF.",
-    "generatorSubtitleQuote": "Fill in the quote details, then print or export as PDF.",
     "docTypeToggleAria": "Document type",
     "docTypeInvoice": "Invoice",
     "docTypeQuote": "Quote",
     "logout": "Logout",
     "printPdf": "Print / PDF",
-    "pdfNotStoredNotice": "Invoices and quotes are not stored in the database or on the server. The PDF is produced only in your browser (Print → Save as PDF).",
     "previewAria": "Invoice preview",
     "previewAriaQuote": "Quote preview",
     "invoiceLabel": "Invoice",
@@ -362,6 +368,11 @@
       "vat": "VAT {{rate}}%",
       "totalTtc": "Total incl. VAT"
     },
+    "preview": {
+      "passengers": "{{count}} passenger(s)",
+      "children": "{{count}} child(ren)",
+      "baggagePrefix": "Baggage: "
+    },
     "form": {
       "invoiceNumber": "Invoice number",
       "quoteNumber": "Quote number",
@@ -377,8 +388,14 @@
       "clientPhone": "Client phone",
       "clientPhonePlaceholder": "+212 6 00 00 00 00",
       "tripDate": "Trip date",
-      "route": "Route",
-      "routePlaceholder": "Marrakech -> Agadir",
+      "pickup": "Pickup",
+      "pickupPlaceholder": "Airport, hotel, address…",
+      "dropoff": "Drop-off",
+      "dropoffPlaceholder": "Destination address",
+      "passengers": "Passengers (adults)",
+      "childrenCount": "Children (optional)",
+      "baggage": "Baggage (optional)",
+      "baggagePlaceholder": "e.g. 2 suitcases, car seat",
       "details": "Service details",
       "quantity": "Quantity",
       "unitPrice": "Unit price (MAD)"
@@ -386,7 +403,6 @@
     "table": {
       "id": "ID",
       "description": "Description",
-      "route": "Route",
       "quantity": "Qty",
       "price": "Price (MAD)",
       "total": "Total (MAD)"

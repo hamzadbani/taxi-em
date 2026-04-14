@@ -1,4 +1,6 @@
 import { useEffect, lazy, Suspense } from 'react'
+import { PwaInstallPrompt } from './components/PwaInstallPrompt'
+import { StickyBookCTA } from './components/StickyBookCTA'
 import { Navbar } from './components/navbar'
 import Hero from './components/Hero'
 import Services from './components/Services'
@@ -82,6 +84,8 @@ function App() {
         <LazyWhenVisible component={Pricing} minHeight={600} />
         <LazyWhenVisible component={Contact} minHeight={700} />
         <LazyWhenVisible component={Footer} minHeight={400} />
+        <StickyBookCTA />
+        <PwaInstallPrompt />
       </div>
     </>
   )

@@ -20,6 +20,7 @@ import {
   createReservationApi,
   deleteReservationApi,
   fetchReservations,
+  sortReservationsByDateAsc,
   updateReservationApi,
 } from "@/lib/reservations-api";
 import type { Driver, Reservation, StatusFilter } from "@/lib/types";
@@ -147,7 +148,9 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       try {
         const updated = await updateReservationApi(id, patch);
         setReservations((prev) =>
-          prev.map((r) => (r.id === id ? updated : r))
+          sortReservationsByDateAsc(
+            prev.map((r) => (r.id === id ? updated : r))
+          )
         );
       } catch (e) {
         const msg =
@@ -161,7 +164,9 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   const addReservation = useCallback(async (r: Omit<Reservation, "id">) => {
     try {
       const created = await createReservationApi(r);
-      setReservations((prev) => [created, ...prev]);
+      setReservations((prev) =>
+        sortReservationsByDateAsc([...prev, created])
+      );
     } catch (e) {
       const msg = e instanceof ApiError ? e.message : "Échec de la création.";
       window.alert(msg);

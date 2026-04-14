@@ -25,6 +25,26 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+/* Reservation calendar: hide left time-axis labels; times stay on events (displayEventTime) */
+.reservation-calendar-shell .fc .fc-timegrid-axis {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+}
+
+.reservation-calendar-shell .fc .fc-timegrid-slot-label {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+  overflow: hidden;
+}
+
+.reservation-calendar-shell .fc .fc-timegrid-slot-label-frame {
+  display: none;
+}
+
 /* FullCalendar event status colors */
 .fc-res-confirmed {
   --fc-event-bg-color: rgb(22 163 74);
@@ -59,5 +79,63 @@ body {
 @media (prefers-color-scheme: dark) {
   .fc .fc-toolbar-title {
     color: rgb(241 245 249);
+  }
+}
+
+/* Reservation calendar: compact layout on phones (matches useNarrowReservationCalendar 639px) */
+@media (max-width: 639px) {
+  .reservation-calendar-shell .fc .fc-toolbar.fc-header-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .reservation-calendar-shell .fc .fc-toolbar-chunk {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+
+  .reservation-calendar-shell .fc .fc-toolbar-title {
+    font-size: 0.82rem;
+    line-height: 1.25;
+    text-align: center;
+    order: -1;
+  }
+
+  .reservation-calendar-shell .fc .fc-col-header-cell {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.1rem;
+  }
+
+}
+
+/* Facture / devis: print or Save as PDF must output only the document, not dashboard chrome */
+@media print {
+  .dashboard-shell--invoice-print {
+    background: #fff !important;
+    min-height: 0 !important;
+  }
+
+  .dashboard-shell--invoice-print > button[type="button"] {
+    display: none !important;
+  }
+
+  .dashboard-shell--invoice-print > aside {
+    display: none !important;
+  }
+
+  .dashboard-shell--invoice-print > div.flex > header {
+    display: none !important;
+  }
+
+  .dashboard-shell--invoice-print > div.flex > main {
+    padding: 0 !important;
+  }
+
+  .dashboard-shell--invoice-print > div.fixed.inset-0 {
+    display: none !important;
   }
 }

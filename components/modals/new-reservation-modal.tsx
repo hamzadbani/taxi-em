@@ -27,6 +27,8 @@ const MOCK_FORM: Omit<Reservation, "id"> = {
   status: "planned",
   price: 360,
   passengers: 2,
+  childrenCount: 0,
+  baggage: "",
   driverName: UNASSIGNED,
 };
 
@@ -47,6 +49,10 @@ export function NewReservationModal({
   const [endLocal, setEndLocal] = useState(() => toLocalInput(MOCK_FORM.end));
   const [price, setPrice] = useState(String(MOCK_FORM.price));
   const [passengers, setPassengers] = useState(String(MOCK_FORM.passengers));
+  const [childrenCount, setChildrenCount] = useState(
+    MOCK_FORM.childrenCount ? String(MOCK_FORM.childrenCount) : ""
+  );
+  const [baggage, setBaggage] = useState(MOCK_FORM.baggage);
   const [driverName, setDriverName] = useState(MOCK_FORM.driverName);
   const [status, setStatus] = useState<ReservationStatus>(MOCK_FORM.status);
 
@@ -70,6 +76,12 @@ export function NewReservationModal({
       setEndLocal(toLocalInput(editReservation.end));
       setPrice(String(editReservation.price));
       setPassengers(String(editReservation.passengers));
+      setChildrenCount(
+        editReservation.childrenCount > 0
+          ? String(editReservation.childrenCount)
+          : ""
+      );
+      setBaggage(editReservation.baggage);
       setDriverName(editReservation.driverName);
       setStatus(editReservation.status);
       return;
@@ -82,6 +94,10 @@ export function NewReservationModal({
     setEndLocal(toLocalInput(MOCK_FORM.end));
     setPrice(String(MOCK_FORM.price));
     setPassengers(String(MOCK_FORM.passengers));
+    setChildrenCount(
+      MOCK_FORM.childrenCount > 0 ? String(MOCK_FORM.childrenCount) : ""
+    );
+    setBaggage(MOCK_FORM.baggage);
     setDriverName(MOCK_FORM.driverName);
     setStatus(MOCK_FORM.status);
   }, [open, editReservation]);
@@ -93,6 +109,11 @@ export function NewReservationModal({
     setSaving(true);
     const date = fromLocalInput(startLocal);
     const end = fromLocalInput(endLocal);
+    const childrenParsed = Math.max(
+      0,
+      Math.min(20, Number(childrenCount.trim()) || 0)
+    );
+    const baggageTrim = baggage.trim();
     try {
       if (editReservation) {
         await updateReservation(editReservation.id, {
@@ -105,6 +126,8 @@ export function NewReservationModal({
           status,
           price: Number(price) || 0,
           passengers: Math.max(1, Number(passengers) || 1),
+          childrenCount: childrenParsed,
+          baggage: baggageTrim,
           driverName,
         });
       } else {
@@ -118,6 +141,8 @@ export function NewReservationModal({
           status,
           price: Number(price) || 0,
           passengers: Math.max(1, Number(passengers) || 1),
+          childrenCount: childrenParsed,
+          baggage: baggageTrim,
           driverName,
         });
       }
@@ -219,6 +244,29 @@ export function NewReservationModal({
                 className={inputClass}
                 value={passengers}
                 onChange={(e) => setPassengers(e.target.value)}
+              />
+            </Field>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label={t("modalNew.childrenCount")}>
+              <input
+                type="number"
+                min={0}
+                max={20}
+                className={inputClass}
+                value={childrenCount}
+                onChange={(e) => setChildrenCount(e.target.value)}
+                placeholder="0"
+              />
+            </Field>
+            <Field label={t("modalNew.baggage")}>
+              <input
+                type="text"
+                maxLength={255}
+                className={inputClass}
+                value={baggage}
+                onChange={(e) => setBaggage(e.target.value)}
+                placeholder={t("modalNew.baggagePlaceholder")}
               />
             </Field>
           </div>

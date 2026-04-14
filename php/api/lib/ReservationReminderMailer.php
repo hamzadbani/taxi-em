@@ -82,6 +82,14 @@ final class ReservationReminderMailer
         $body .= "Trajet : {$pickup} → {$drop}\n";
         $body .= "Chauffeur : {$driver}\n";
         $body .= "Tél. client : {$phone}\n";
+        $children = (int) ($reservation['childrenCount'] ?? 0);
+        if ($children > 0) {
+            $body .= 'Enfants : ' . $children . "\n";
+        }
+        $bag = trim((string) ($reservation['baggage'] ?? ''));
+        if ($bag !== '') {
+            $body .= 'Bagages : ' . $bag . "\n";
+        }
         $body .= "Statut : " . (string) ($reservation['status'] ?? '') . "\n\n";
         $body .= "—\n";
         $body .= "E-mail envoyé automatiquement (rappel configuré à {$reminderMinutes} min avant le départ).\n";

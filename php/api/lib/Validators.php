@@ -59,6 +59,22 @@ final class Validators
         return $n;
     }
 
+    /** Optional: number of children (0–20). */
+    public static function childrenCount(mixed $v): int
+    {
+        if ($v === null || $v === '') {
+            return 0;
+        }
+        if (!is_numeric($v)) {
+            Http::jsonError('childrenCount must be a number', 422, 'validation');
+        }
+        $n = (int) $v;
+        if ($n < 0 || $n > 20) {
+            Http::jsonError('childrenCount must be between 0 and 20', 422, 'validation');
+        }
+        return $n;
+    }
+
     public static function emailAddr(string $v): string
     {
         $t = trim($v);

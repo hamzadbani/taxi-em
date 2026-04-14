@@ -15,8 +15,9 @@ final class ReservationRepository
         $stmt = $this->db->query(
             'SELECT id, client_name AS clientName, phone, pickup_location AS pickupLocation,
                     dropoff_location AS dropoffLocation, `date`, end_at AS `end`, status,
-                    price, passengers, driver_name AS driverName
-             FROM reservations ORDER BY `date` DESC'
+                    price, passengers, children_count AS childrenCount, baggage,
+                    driver_name AS driverName
+             FROM reservations ORDER BY `date` ASC, id ASC'
         );
         return $stmt->fetchAll();
     }
@@ -27,7 +28,8 @@ final class ReservationRepository
         $stmt = $this->db->prepare(
             'SELECT id, client_name AS clientName, phone, pickup_location AS pickupLocation,
                     dropoff_location AS dropoffLocation, `date`, end_at AS `end`, status,
-                    price, passengers, driver_name AS driverName
+                    price, passengers, children_count AS childrenCount, baggage,
+                    driver_name AS driverName
              FROM reservations WHERE id = ? LIMIT 1'
         );
         $stmt->execute([$id]);
@@ -40,8 +42,8 @@ final class ReservationRepository
     {
         $stmt = $this->db->prepare(
             'INSERT INTO reservations
-            (client_name, phone, pickup_location, dropoff_location, `date`, end_at, status, price, passengers, driver_name)
-            VALUES (?,?,?,?,?,?,?,?,?,?)'
+            (client_name, phone, pickup_location, dropoff_location, `date`, end_at, status, price, passengers, children_count, baggage, driver_name)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
         );
         $stmt->execute([
             $data['client_name'],
@@ -53,6 +55,8 @@ final class ReservationRepository
             $data['status'],
             $data['price'],
             $data['passengers'],
+            $data['children_count'],
+            $data['baggage'],
             $data['driver_name'],
         ]);
         $id = (int) $this->db->lastInsertId();
@@ -79,6 +83,8 @@ final class ReservationRepository
             'status' => 'status',
             'price' => 'price',
             'passengers' => 'passengers',
+            'children_count' => 'children_count',
+            'baggage' => 'baggage',
             'driver_name' => 'driver_name',
         ];
         $sets = [];

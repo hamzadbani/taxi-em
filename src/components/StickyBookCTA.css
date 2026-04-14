@@ -1,0 +1,49 @@
+.sticky-book-cta {
+  position: fixed;
+  z-index: 35;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b35, #ea580c);
+  box-shadow:
+    0 4px 14px rgba(234, 88, 12, 0.45),
+    0 1px 2px rgba(15, 23, 42, 0.12);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.sticky-book-cta:hover {
+  filter: brightness(1.04);
+}
+
+.sticky-book-cta:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 1024px) {
+  .sticky-book-cta {
+    right: 24px;
+    left: auto;
+    min-width: 200px;
+  }
+}
+
+@media print {
+  .sticky-book-cta {
+    display: none !important;
+  }
+}

@@ -111,6 +111,7 @@ $pdo = Db::pdo();
 Schema::ensureDriversTable($pdo);
 Schema::ensureDriverPhotoColumn($pdo);
 Schema::ensureDispatchSettingsTable($pdo);
+Schema::ensureReservationExtraColumns($pdo);
 $userRepo = new UserRepository($pdo);
 $driverRepo = new DriverRepository($pdo);
 $resRepo = new ReservationRepository($pdo);
@@ -384,6 +385,8 @@ if ($path === '/reservations' && $method === 'POST') {
         'status' => Validators::status((string) ($b['status'] ?? 'planned')),
         'price' => Validators::money($b['price'] ?? 0),
         'passengers' => Validators::passengers($b['passengers'] ?? 1),
+        'children_count' => Validators::childrenCount($b['childrenCount'] ?? 0),
+        'baggage' => Validators::shortOptional((string) ($b['baggage'] ?? ''), 'baggage', 255),
         'driver_name' => Validators::nonEmpty((string) ($b['driverName'] ?? 'Non assigné'), 'driverName', 190),
     ];
     $startTs = strtotime($row['date']);
@@ -415,6 +418,8 @@ if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'PUT') {
         'status' => 'status',
         'price' => 'price',
         'passengers' => 'passengers',
+        'childrenCount' => 'children_count',
+        'baggage' => 'baggage',
         'driverName' => 'driver_name',
     ];
 
@@ -433,6 +438,8 @@ if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'PUT') {
             'status' => Validators::status((string) $val),
             'price' => Validators::money($val),
             'passengers' => Validators::passengers($val),
+            'children_count' => Validators::childrenCount($val),
+            'baggage' => Validators::shortOptional((string) $val, 'baggage', 255),
             'driver_name' => Validators::nonEmpty((string) $val, 'driverName', 190),
         };
     }

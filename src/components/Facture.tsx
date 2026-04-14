@@ -4,6 +4,10 @@ import type { FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import logoFacture from '../assets/logo-facture.jpeg'
 import { useLanguage } from '../contexts/LanguageContext'
+import {
+  buildFacturePaxSummary,
+  formatFactureTripLine,
+} from '../../lib/facture-form-helpers'
 import './Facture.css'
 
 const SESSION_KEY = 'facture-authenticated'
@@ -33,7 +37,11 @@ type FactureFormData = {
   clientLine2: string
   tripDate: string
   tripTime: string
-  route: string
+  pickupLocation: string
+  dropoffLocation: string
+  passengers: number
+  childrenCount: number
+  baggage: string
   details: string
   quantity: number
   unitPrice: number
@@ -94,7 +102,11 @@ const Facture = () => {
     clientLine2: '',
     tripDate: getTodayDate(),
     tripTime: initialTripTime(),
-    route: '',
+    pickupLocation: '',
+    dropoffLocation: '',
+    passengers: 1,
+    childrenCount: 0,
+    baggage: '',
     details: t('facture.defaultDetails'),
     quantity: 1,
     unitPrice: 0,
@@ -120,6 +132,25 @@ const Facture = () => {
   const numberLocale = language === 'ar' ? 'ar-MA' : language === 'en' ? 'en-US' : 'fr-MA'
   const emptyDots = t('facture.emptyDots')
   const vatLabel = t('facture.totals.vat').replace(/\{\{rate\}\}/g, String(formData.vatRate))
+
+  const tripLine = useMemo(
+    () => formatFactureTripLine(formData.pickupLocation, formData.dropoffLocation),
+    [formData.pickupLocation, formData.dropoffLocation],
+  )
+  const paxLine = useMemo(
+    () =>
+      buildFacturePaxSummary(
+        formData.passengers,
+        formData.childrenCount,
+        formData.baggage,
+        {
+          passengers: t('facture.preview.passengers'),
+          children: t('facture.preview.children'),
+          baggagePrefix: t('facture.preview.baggagePrefix'),
+        },
+      ),
+    [formData.passengers, formData.childrenCount, formData.baggage, language, t],
+  )
 
   const onLogin = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -276,9 +307,6 @@ const Facture = () => {
               {t('facture.docTypeQuote')}
             </button>
           </div>
-          <h1>{isQuote ? t('facture.generatorTitleQuote') : t('facture.generatorTitle')}</h1>
-          <p>{isQuote ? t('facture.generatorSubtitleQuote') : t('facture.generatorSubtitle')}</p>
-          <p className="facture-privacy-note" role="note">{t('facture.pdfNotStoredNotice')}</p>
         </div>
         <div className="facture-actions">
           <Link to="/" className="facture-secondary-btn facture-btn-link no-print">
@@ -345,6 +373,28 @@ const Facture = () => {
             placeholder={t('facture.form.clientPhonePlaceholder')}
           />
 
+          <label htmlFor="pickupLocation">{t('facture.form.pickup')}</label>
+          <input
+            id="pickupLocation"
+            type="text"
+            value={formData.pickupLocation}
+            onChange={(event) =>
+              setFormData((prev) => ({ ...prev, pickupLocation: event.target.value }))
+            }
+            placeholder={t('facture.form.pickupPlaceholder')}
+          />
+
+          <label htmlFor="dropoffLocation">{t('facture.form.dropoff')}</label>
+          <input
+            id="dropoffLocation"
+            type="text"
+            value={formData.dropoffLocation}
+            onChange={(event) =>
+              setFormData((prev) => ({ ...prev, dropoffLocation: event.target.value }))
+            }
+            placeholder={t('facture.form.dropoffPlaceholder')}
+          />
+
           <label htmlFor="tripDate">{t('facture.form.tripDate')}</label>
           <input
             id="tripDate"
@@ -361,13 +411,52 @@ const Facture = () => {
             onChange={(event) => setFormData((prev) => ({ ...prev, tripTime: event.target.value }))}
           />
 
-          <label htmlFor="route">{t('facture.form.route')}</label>
+          <div className="facture-form-grid2">
+            <div className="facture-form-field">
+              <label htmlFor="passengers">{t('facture.form.passengers')}</label>
+              <input
+                id="passengers"
+                type="number"
+                min={1}
+                step={1}
+                value={formData.passengers}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    passengers: Math.max(1, Number(event.target.value) || 1),
+                  }))
+                }
+              />
+            </div>
+            <div className="facture-form-field">
+              <label htmlFor="childrenCount">{t('facture.form.childrenCount')}</label>
+              <input
+                id="childrenCount"
+                type="number"
+                min={0}
+                max={20}
+                step={1}
+                value={formData.childrenCount}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    childrenCount: Math.max(0, Math.min(20, Number(event.target.value) || 0)),
+                  }))
+                }
+              />
+            </div>
+          </div>
+
+          <label htmlFor="baggage">{t('facture.form.baggage')}</label>
           <input
-            id="route"
+            id="baggage"
             type="text"
-            value={formData.route}
-            onChange={(event) => setFormData((prev) => ({ ...prev, route: event.target.value }))}
-            placeholder={t('facture.form.routePlaceholder')}
+            maxLength={255}
+            value={formData.baggage}
+            onChange={(event) =>
+              setFormData((prev) => ({ ...prev, baggage: event.target.value.slice(0, 255) }))
+            }
+            placeholder={t('facture.form.baggagePlaceholder')}
           />
 
           <label htmlFor="details">{t('facture.form.details')}</label>
@@ -501,9 +590,8 @@ const Facture = () => {
                     <td className="invoice-td-id">1</td>
                     <td className="invoice-td-desc">
                       <span className="invoice-desc-main">{formData.details || '—'}</span>
-                      {formData.route ? (
-                        <span className="invoice-desc-sub">{formData.route}</span>
-                      ) : null}
+                      {tripLine ? <span className="invoice-desc-sub">{tripLine}</span> : null}
+                      {paxLine ? <span className="invoice-desc-sub">{paxLine}</span> : null}
                     </td>
                     <td className="invoice-td-qty">{formData.quantity}</td>
                     <td className="invoice-td-num">{formData.unitPrice.toLocaleString(numberLocale)}</td>
@@ -530,11 +618,17 @@ const Facture = () => {
             {isQuote ? t('facture.questionLineQuote') : t('facture.questionLine')}
           </p>
 
-          {!isQuote ? <FactureSignatureStamp signatureLabel={t('facture.signatureLabel')} /> : null}
-
-          <footer className="invoice-legal-footer">
-            <div className="invoice-legal-sep" role="separator" />
-            <div className="invoice-legal-body">
+          <div className="invoice-doc-bottom">
+            <div className="invoice-doc-bottom-sep" role="separator" />
+            <div
+              className={
+                isQuote
+                  ? 'invoice-footer-signature-row invoice-footer-signature-row--quote'
+                  : 'invoice-footer-signature-row'
+              }
+            >
+              <footer className="invoice-legal-footer">
+                <div className="invoice-legal-body">
               <p className="invoice-legal-intro">{t('facture.legalFooter.intro')}</p>
               <p className="invoice-legal-row">
                 <span className="invoice-legal-label">{t('facture.legalFooter.addressLabel')}</span>
@@ -569,8 +663,15 @@ const Facture = () => {
                   <a href={LEGAL_EMAIL_HREF}>{t('facture.legalFooter.email')}</a>
                 </span>
               </p>
+                </div>
+              </footer>
+              {!isQuote ? (
+                <div className="invoice-signature-wrap">
+                  <FactureSignatureStamp signatureLabel={t('facture.signatureLabel')} />
+                </div>
+              ) : null}
             </div>
-          </footer>
+          </div>
         </article>
       </section>
     </main>

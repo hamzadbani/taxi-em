@@ -12,8 +12,20 @@ type ReservationDto = {
   status: ReservationStatus;
   price: number;
   passengers: number;
+  childrenCount?: number;
+  baggage?: string;
   driverName: string;
 };
+
+/** Earliest pickup first; stable tie-break on id. */
+export function sortReservationsByDateAsc(list: Reservation[]): Reservation[] {
+  return [...list].sort((a, b) => {
+    const ta = new Date(a.date).getTime();
+    const tb = new Date(b.date).getTime();
+    if (ta !== tb) return ta - tb;
+    return Number(a.id) - Number(b.id);
+  });
+}
 
 export function mapDtoToReservation(r: ReservationDto): Reservation {
   return {
@@ -27,6 +39,8 @@ export function mapDtoToReservation(r: ReservationDto): Reservation {
     status: r.status,
     price: Number(r.price),
     passengers: Number(r.passengers),
+    childrenCount: Number(r.childrenCount ?? 0),
+    baggage: typeof r.baggage === "string" ? r.baggage : "",
     driverName: r.driverName,
   };
 }
@@ -52,7 +66,9 @@ export async function fetchReservations(): Promise<Reservation[]> {
   const res = await apiFetch<unknown>("/api/reservations", {
     method: "GET",
   });
-  return normalizeReservationListPayload(res).map(mapDtoToReservation);
+  return sortReservationsByDateAsc(
+    normalizeReservationListPayload(res).map(mapDtoToReservation)
+  );
 }
 
 export async function createReservationApi(
@@ -70,6 +86,8 @@ export async function createReservationApi(
       status: body.status,
       price: body.price,
       passengers: body.passengers,
+      childrenCount: body.childrenCount,
+      baggage: body.baggage,
       driverName: body.driverName,
     },
   });
@@ -91,6 +109,8 @@ export async function updateReservationApi(
   if (patch.status !== undefined) json.status = patch.status;
   if (patch.price !== undefined) json.price = patch.price;
   if (patch.passengers !== undefined) json.passengers = patch.passengers;
+  if (patch.childrenCount !== undefined) json.childrenCount = patch.childrenCount;
+  if (patch.baggage !== undefined) json.baggage = patch.baggage;
   if (patch.driverName !== undefined) json.driverName = patch.driverName;
 
   const updated = await apiFetch<ReservationDto>(`/api/reservations/${id}`, {

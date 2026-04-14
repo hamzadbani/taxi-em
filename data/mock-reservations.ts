@@ -25,6 +25,8 @@ export const initialReservations: Reservation[] = [
     status: "confirmed",
     price: 350,
     passengers: 2,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Youssef El Idrissi",
   },
   {
@@ -37,6 +39,8 @@ export const initialReservations: Reservation[] = [
     status: "planned",
     price: 320,
     passengers: 1,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Non assigné",
   },
   {
@@ -49,6 +53,8 @@ export const initialReservations: Reservation[] = [
     status: "confirmed",
     price: 420,
     passengers: 4,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Omar Tazi",
   },
   {
@@ -61,6 +67,8 @@ export const initialReservations: Reservation[] = [
     status: "cancelled",
     price: 280,
     passengers: 1,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Youssef El Idrissi",
   },
   {
@@ -73,6 +81,8 @@ export const initialReservations: Reservation[] = [
     status: "planned",
     price: 340,
     passengers: 2,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Non assigné",
   },
   {
@@ -85,6 +95,8 @@ export const initialReservations: Reservation[] = [
     status: "confirmed",
     price: 890,
     passengers: 3,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Karim Bennis",
   },
   {
@@ -97,6 +109,8 @@ export const initialReservations: Reservation[] = [
     status: "planned",
     price: 260,
     passengers: 2,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Omar Tazi",
   },
   {
@@ -109,6 +123,8 @@ export const initialReservations: Reservation[] = [
     status: "confirmed",
     price: 310,
     passengers: 1,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Youssef El Idrissi",
   },
   {
@@ -121,6 +137,8 @@ export const initialReservations: Reservation[] = [
     status: "confirmed",
     price: 290,
     passengers: 3,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Karim Bennis",
   },
   {
@@ -133,6 +151,8 @@ export const initialReservations: Reservation[] = [
     status: "planned",
     price: 300,
     passengers: 2,
+    childrenCount: 0,
+    baggage: "",
     driverName: "Non assigné",
   },
 ];

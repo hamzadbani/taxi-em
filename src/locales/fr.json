@@ -31,6 +31,14 @@
     "error": "Identifiants incorrects.",
     "missingConfig": "Configuration manquante : définissez VITE_DISPATCH_LOGIN_EMAIL et VITE_DISPATCH_LOGIN_PASSWORD (ou les variables facture) dans .env."
   },
+  "pwa": {
+    "stickyBook": "Réserver",
+    "installRegion": "Installer l’application",
+    "installTitle": "Installer EM Taxi",
+    "installDesc": "Raccourci sur l’écran d’accueil. Sur iPhone : Partager → Sur l’écran d’accueil.",
+    "installButton": "Installer",
+    "dismiss": "Plus tard"
+  },
   "hero": {
     "subtitle": "TAXI PREMIUM AÉROPORT RABAT-SALÉ — CHAUFFEUR PRIVÉ — 24/7",
     "title": "Taxi premium Aéroport Rabat-Salé",
@@ -221,14 +229,17 @@
         "taxi": "Service Taxi",
         "tourist": "Transport Touristique"
       },
-      "message": "Votre Message *",
+      "childrenCount": "Nombre d’enfants (optionnel)",
+      "baggage": "Bagages (optionnel)",
+      "baggagePlaceholder": "ex. 2 valises, siège auto",
+      "message": "Votre message",
       "messagePlaceholder": "Comment pouvons-nous vous aider ?",
       "characters": "caractères",
       "send": "Envoyer le Message",
       "sending": "Envoi en cours...",
       "success": "Message envoyé avec succès !",
       "error": "Erreur lors de l'envoi. Veuillez réessayer.",
-      "whatsappMessage": "Bonjour EM Taxi,\nJe demande un service :\n*Nom*: {name}\n*Téléphone*: {phone}\n*Service*: {service}\n*Numéro de vol*: {flightNumber}\n*Date départ*: {dateDepart}\n*Date arrivée*: {dateArriver}\n*Email*: {email}\n*Message*: {message}"
+      "whatsappMessage": "Bonjour EM Taxi,\nJe demande un service :\n*Nom*: {name}\n*Téléphone*: {phone}\n*Service*: {service}\n*Numéro de vol*: {flightNumber}\n*Date départ*: {dateDepart}\n*Date arrivée*: {dateArriver}\n*Email*: {email}\n*Enfants*: {childrenCount}\n*Bagages*: {baggage}\n*Message*: {message}"
     },
     "info": {
       "phone": {
@@ -303,16 +314,11 @@
     "loginButton": "Se connecter",
     "backToSite": "Retour au site",
     "returnHome": "Retour à l'accueil",
-    "generatorTitle": "Generateur de Facture",
-    "generatorTitleQuote": "Generateur de devis",
-    "generatorSubtitle": "Renseignez les informations puis imprimez ou exportez en PDF.",
-    "generatorSubtitleQuote": "Renseignez les informations du devis, puis imprimez ou exportez en PDF.",
     "docTypeToggleAria": "Type de document",
     "docTypeInvoice": "Facture",
     "docTypeQuote": "Devis",
     "logout": "Deconnexion",
     "printPdf": "Imprimer / PDF",
-    "pdfNotStoredNotice": "Les factures et devis ne sont pas enregistrés en base de données ni sur le serveur. Le PDF est produit uniquement dans votre navigateur (Imprimer → Enregistrer au format PDF).",
     "previewAria": "Apercu de facture",
     "previewAriaQuote": "Apercu de devis",
     "invoiceLabel": "Facture",
@@ -362,6 +368,11 @@
       "vat": "TVA {{rate}}%",
       "totalTtc": "Total TTC"
     },
+    "preview": {
+      "passengers": "{{count}} passager(s)",
+      "children": "{{count}} enfant(s)",
+      "baggagePrefix": "Bagages : "
+    },
     "form": {
       "invoiceNumber": "Numero facture",
       "quoteNumber": "Numero de devis",
@@ -377,8 +388,14 @@
       "clientPhone": "Telephone client",
       "clientPhonePlaceholder": "+212 6 00 00 00 00",
       "tripDate": "Date course",
-      "route": "Trajet",
-      "routePlaceholder": "Marrakech -> Agadir",
+      "pickup": "Prise en charge",
+      "pickupPlaceholder": "Aéroport, hôtel, adresse…",
+      "dropoff": "Destination",
+      "dropoffPlaceholder": "Adresse d’arrivée",
+      "passengers": "Passagers (adultes)",
+      "childrenCount": "Enfants (optionnel)",
+      "baggage": "Bagages (optionnel)",
+      "baggagePlaceholder": "ex. 2 valises, siège auto",
       "details": "Details service",
       "quantity": "Quantite",
       "unitPrice": "Prix unitaire (MAD)"
@@ -386,7 +403,6 @@
     "table": {
       "id": "ID",
       "description": "Description",
-      "route": "Trajet",
       "quantity": "Qte",
       "price": "Prix (DH)",
       "total": "Total (DH)"

@@ -33,21 +33,21 @@ export default function SEO() {
                 description:
                     'Taxi premium et transfert aéroport Rabat-Salé 24/7. Chauffeur privé Rabat, Salé, navette aéroport. Taxi touristique & transport premium. Réservez par téléphone ou WhatsApp.',
                 keywords:
-                    'taxi aéroport Rabat-Salé, transfert aéroport Rabat, chauffeur privé Rabat, taxi touristique Rabat-Salé, transport premium Rabat-Salé, navette aéroport Salé, taxi Rabat',
+                    'taxi Rabat airport, taxi aéroport Rabat-Salé, transfert aéroport Rabat, chauffeur privé Rabat, transport touristique Maroc, taxi touristique Rabat-Salé, transport premium Rabat-Salé, navette aéroport Salé, taxi Rabat',
             },
             en: {
                 title: 'Rabat-Salé Airport Taxi | Private Driver & Transfer 24/7 | EM Taxi',
                 description:
                     'Premium airport taxi Rabat-Salé 24/7. Private chauffeur Rabat & Salé, airport shuttle, tourist taxi. Book by phone or WhatsApp.',
                 keywords:
-                    'Rabat-Salé airport taxi, Rabat airport transfer, private chauffeur Rabat, tourist taxi Rabat-Salé, premium transport Rabat Salé, airport shuttle Salé',
+                    'taxi Rabat airport, Rabat-Salé airport taxi, Rabat airport transfer, private chauffeur Rabat, Morocco tourist transport, tourist taxi Rabat-Salé, premium transport Rabat Salé, airport shuttle Salé',
             },
             ar: {
                 title: 'تاكسي مطار الرباط-سلا | نقل و سائق خاص 24/7 | EM Taxi',
                 description:
                     'تاكسي مميز ومطار الرباط-سلا على مدار الساعة. سائق خاص بالرباط وسلا، نقل سياحي ونقل مميز. احجز بالهاتف أو واتساب.',
                 keywords:
-                    'تاكسي مطار الرباط سلا, نقل المطار الرباط, سائق خاص الرباط, تاكسي سياحي الرباط سلا, نقل مميز الرباط سلا',
+                    'taxi Rabat airport, تاكسي مطار الرباط, نقل المطار الرباط, سائق خاص الرباط, نقل سياحي المغرب, تاكسي سياحي الرباط سلا, نقل مميز الرباط سلا',
             },
         };
 

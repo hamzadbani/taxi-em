@@ -159,23 +159,6 @@ a.facture-btn-link {
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
 }
 
-.facture-controls h1 {
-  margin: 0 0 6px;
-}
-
-.facture-controls p {
-  margin: 0;
-  color: #334155;
-}
-
-.facture-privacy-note {
-  margin-top: 10px;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: #64748b;
-  max-width: 40rem;
-}
-
 .facture-actions {
   display: flex;
   gap: 10px;
@@ -200,6 +183,24 @@ a.facture-btn-link {
   padding: 16px;
   display: grid;
   gap: 10px;
+}
+
+.facture-form-grid2 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 520px) {
+  .facture-form-grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.facture-form-field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
 }
 
 .facture-form label {
@@ -514,16 +515,63 @@ a.facture-btn-link {
   color: var(--inv-blue);
   font-size: 0.86rem;
   font-style: italic;
-  margin: 22px 0 14px;
+  margin: 16px 0 10px;
   line-height: 1.45;
+}
+
+.invoice-doc-bottom {
+  margin-top: 2px;
+}
+
+.invoice-doc-bottom-sep,
+.invoice-legal-sep {
+  border: none;
+  border-top: 1px dashed #b0b0b0;
+  margin: 0 0 10px;
+}
+
+.invoice-footer-signature-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.invoice-footer-signature-row--quote {
+  display: block;
+}
+
+.invoice-footer-signature-row .invoice-legal-footer {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.invoice-signature-wrap {
+  flex: 0 0 auto;
+  max-width: min(220px, 36%);
+  padding-left: 14px;
+  border-left: 1px solid #cbd5e1;
+}
+
+.invoice-doc[dir="rtl"] .invoice-footer-signature-row {
+  flex-direction: row-reverse;
+}
+
+.invoice-doc[dir="rtl"] .invoice-signature-wrap {
+  border-left: none;
+  padding-left: 0;
+  padding-right: 14px;
+  border-right: 1px solid #cbd5e1;
 }
 
 .invoice-signature-block {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: 6px;
+  margin-bottom: 0;
 }
 
 .invoice-doc[dir='rtl'] .invoice-signature-block {
@@ -536,13 +584,7 @@ a.facture-btn-link {
 }
 
 .invoice-legal-footer {
-  margin-top: 4px;
-}
-
-.invoice-legal-sep {
-  border: none;
-  border-top: 1px dashed #b0b0b0;
-  margin: 0 0 12px;
+  margin-top: 0;
 }
 
 .invoice-legal-body {
@@ -681,6 +723,24 @@ a.facture-btn-link {
   .invoice-signature-block {
     align-items: stretch;
   }
+
+  .invoice-footer-signature-row:not(.invoice-footer-signature-row--quote) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .invoice-signature-wrap {
+    max-width: none;
+    border-left: none;
+    padding-left: 0;
+    padding-top: 12px;
+    border-top: 1px solid #cbd5e1;
+  }
+
+  .invoice-doc[dir="rtl"] .invoice-signature-wrap {
+    border-right: none;
+    padding-right: 0;
+  }
 }
 
 @media screen and (max-width: 480px) {
@@ -727,8 +787,8 @@ a.facture-btn-link {
 
   /* Marge page minimale : le décalage visuel vient surtout du padding sur .invoice-doc.print-zone */
   @page {
-    margin: 0;
-    size: auto;
+    size: A4 portrait;
+    margin: 6mm;
   }
 
   body {
@@ -767,17 +827,17 @@ a.facture-btn-link {
   }
 
   .invoice-doc.print-zone {
-    padding: 20px !important;
+    padding: 5mm 6mm !important;
     box-sizing: border-box !important;
     overflow: visible !important;
     max-height: none !important;
   }
 
   .invoice-doc-logo {
-    width: 200px;
-    max-width: 200px;
+    width: auto;
+    max-width: 160px;
     height: auto;
-    max-height: none;
+    max-height: 52px;
     object-fit: contain;
   }
 
@@ -788,14 +848,37 @@ a.facture-btn-link {
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 16px !important;
+    gap: 10px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .invoice-doc-title {
+    font-size: 1.35rem !important;
+    line-height: 1.05 !important;
   }
 
   .invoice-doc-columns {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 16px 20px !important;
+    gap: 8px 12px !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
     align-items: start;
+  }
+
+  .invoice-doc-col-label {
+    font-size: 0.72rem !important;
+    margin-bottom: 3px !important;
+  }
+
+  .invoice-doc-col-body {
+    font-size: 0.64rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .invoice-doc-col-meta .invoice-doc-meta-value {
+    font-size: 0.78rem !important;
+    margin-bottom: 6px !important;
   }
 
   .invoice-doc-col {
@@ -834,6 +917,87 @@ a.facture-btn-link {
   .invoice-grid-table tbody td {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .invoice-grid-table thead th,
+  .invoice-grid-table tbody td {
+    padding: 4px 5px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .invoice-totals-inline-row td {
+    padding: 3px 5px !important;
+    font-size: 0.66rem !important;
+  }
+
+  .invoice-desc-main {
+    font-size: 0.66rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .invoice-desc-sub {
+    font-size: 0.62rem !important;
+    margin-top: 2px !important;
+  }
+
+  .invoice-question {
+    margin: 5px 0 !important;
+    font-size: 0.72rem !important;
+  }
+
+  .invoice-doc-bottom {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-doc-bottom-sep {
+    margin-bottom: 5px !important;
+  }
+
+  .invoice-footer-signature-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .invoice-footer-signature-row--quote {
+    display: block !important;
+  }
+
+  .invoice-signature-wrap {
+    max-width: 118px !important;
+    padding-left: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .invoice-doc[dir="rtl"] .invoice-signature-wrap {
+    padding-left: 0 !important;
+    padding-right: 8px !important;
+  }
+
+  .invoice-signature-label {
+    font-size: 0.65rem !important;
+  }
+
+  .invoice-legal-body {
+    font-size: 0.5rem !important;
+    line-height: 1.32 !important;
+    gap: 2px !important;
+  }
+
+  .invoice-legal-intro {
+    font-size: 0.52rem !important;
+  }
+
+  .invoice-cachet {
+    width: 100% !important;
+    max-width: 118px !important;
+  }
+
+  .invoice-cachet-border {
+    padding: 4px 5px 3px !important;
   }
 
   .invoice-legal-footer a {

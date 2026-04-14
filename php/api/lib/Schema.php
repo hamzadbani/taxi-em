@@ -59,4 +59,25 @@ final class Schema
             'INSERT IGNORE INTO `dispatch_settings` (`id`, `reservation_reminder_minutes`) VALUES (1, 60)'
         );
     }
+
+    public static function ensureReservationExtraColumns(PDO $pdo): void
+    {
+        $db = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?'
+        );
+        $stmt->execute([$db, 'reservations', 'children_count']);
+        if ((int) $stmt->fetchColumn() === 0) {
+            $pdo->exec(
+                'ALTER TABLE `reservations` ADD COLUMN `children_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0 AFTER `passengers`'
+            );
+        }
+        $stmt->execute([$db, 'reservations', 'baggage']);
+        if ((int) $stmt->fetchColumn() === 0) {
+            $pdo->exec(
+                'ALTER TABLE `reservations` ADD COLUMN `baggage` VARCHAR(255) NOT NULL DEFAULT \'\' AFTER `children_count`'
+            );
+        }
+    }
 }

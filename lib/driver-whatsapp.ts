@@ -92,6 +92,23 @@ export function whatsAppLinkForPhone(
   return `https://api.whatsapp.com/send/?${params.toString()}`;
 }
 
+function extrasForDriverMessage(r: Reservation, lang: "fr" | "en" | "ar"): string {
+  const lines: string[] = [];
+  const ch = r.childrenCount > 0 ? String(r.childrenCount) : null;
+  const bag = r.baggage.trim() !== "" ? r.baggage.trim() : null;
+  if (lang === "en") {
+    if (ch) lines.push(`Children: ${ch}`);
+    if (bag) lines.push(`Luggage / bags: ${bag}`);
+  } else if (lang === "ar") {
+    if (ch) lines.push(`عدد الأطفال: ${ch}`);
+    if (bag) lines.push(`الأمتعة: ${bag}`);
+  } else {
+    if (ch) lines.push(`Enfants : ${ch}`);
+    if (bag) lines.push(`Bagages : ${bag}`);
+  }
+  return lines.length ? `${lines.join("\n")}\n` : "";
+}
+
 export function reservationWhatsAppPrefill(
   reservation: Reservation,
   lang: "fr" | "en" | "ar"
@@ -101,6 +118,7 @@ export function reservationWhatsAppPrefill(
     lang === "fr" ? "fr-FR" : lang === "ar" ? "ar-MA" : "en-GB",
     { dateStyle: "medium", timeStyle: "short" }
   );
+  const extras = extrasForDriverMessage(reservation, lang);
   if (lang === "en") {
     return (
       `Hello ${reservation.driverName},\n\n` +
@@ -109,8 +127,9 @@ export function reservationWhatsAppPrefill(
       `Date / time: ${when}\n` +
       `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
       `(Flight no. if needed: confirm with client)\n` +
-      `Client phone: ${reservation.phone}\n\n` +
-      `Thank you!`
+      `Client phone: ${reservation.phone}\n` +
+      (extras ? extras : "") +
+      `\nThank you!`
     );
   }
   if (lang === "ar") {
@@ -121,8 +140,9 @@ export function reservationWhatsAppPrefill(
       `التاريخ / الوقت: ${when}\n` +
       `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
       `(رقم الرحلة إن لزم: يُؤكَّد مع العميل)\n` +
-      `هاتف العميل: ${reservation.phone}\n\n` +
-      `شكراً لك!`
+      `هاتف العميل: ${reservation.phone}\n` +
+      (extras ? extras : "") +
+      `\nشكراً لك!`
     );
   }
   return (
@@ -132,7 +152,8 @@ export function reservationWhatsAppPrefill(
     `Date / heure : ${when}\n` +
     `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
     `(N° vol si besoin : à confirmer avec le client)\n` +
-    `Tél. client : ${reservation.phone}\n\n` +
-    `Merci !`
+    `Tél. client : ${reservation.phone}\n` +
+    (extras ? extras : "") +
+    `\nMerci !`
   );
 }

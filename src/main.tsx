@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { AppErrorBoundary } from './components/AppErrorBoundary'
 import App from './App.tsx'
+import { registerServiceWorker } from './lib/register-service-worker'
 import './index.css'
 
 const NotFound = lazy(() => import('./components/NotFound'))
@@ -48,4 +49,5 @@ if (rootEl) {
   } catch (e) {
     console.error('React init error', e)
   }
+  registerServiceWorker()
 }

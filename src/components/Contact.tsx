@@ -17,6 +17,8 @@ const Contact = () => {
         flightNumber: '',
         dateDepart: '',
         dateArriver: '',
+        childrenCount: '',
+        baggage: '',
         message: '',
     });
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -37,6 +39,9 @@ const Contact = () => {
         if (name === 'message' && value.length > 500) {
             return;
         }
+        if (name === 'baggage' && value.length > 255) {
+            return;
+        }
 
         setFormData(prev => ({ ...prev, [name]: value }));
         // Clear status when user starts typing
@@ -53,6 +58,10 @@ const Contact = () => {
             setStatus('error'); // Or we could add a specific message if needed, but the UI has a counter
             return;
         }
+        if (formData.baggage.length > 255) {
+            setStatus('error');
+            return;
+        }
 
         setStatus('submitting');
 
@@ -66,11 +75,17 @@ const Contact = () => {
             .replace('{dateDepart}', formData.dateDepart || 'N/A')
             .replace('{dateArriver}', formData.dateArriver || 'N/A')
             .replace('{email}', formData.email || 'N/A')
-            .replace('{message}', formData.message);
+            .replace('{childrenCount}', formData.childrenCount.trim() || '0')
+            .replace('{baggage}', formData.baggage.trim() || 'N/A')
+            .replace('{message}', formData.message.trim() || 'N/A');
 
         const encodedMessage = encodeURIComponent(message);
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 
+        const childrenParsed = Math.max(
+            0,
+            Math.min(20, Number(formData.childrenCount.trim()) || 0)
+        );
         const mailPayload = {
             name: formData.name.trim(),
             email: formData.email.trim(),
@@ -79,6 +94,8 @@ const Contact = () => {
             flightNumber: formData.flightNumber.trim(),
             dateDepart: formData.dateDepart.trim(),
             dateArriver: formData.dateArriver.trim(),
+            childrenCount: childrenParsed,
+            baggage: formData.baggage.trim(),
             message: formData.message.trim(),
         };
 
@@ -109,7 +126,7 @@ const Contact = () => {
                     alert('Le message a été envoyé par email, mais l\'ouverture de WhatsApp a été bloquée par votre navigateur. Veuillez autoriser les pop-ups pour ce site.');
                 }
 
-                setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateDepart: '', dateArriver: '', message: '' });
+                setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateDepart: '', dateArriver: '', childrenCount: '', baggage: '', message: '' });
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
                 console.error('PHP returned success: false', result.message);
@@ -282,6 +299,35 @@ const Contact = () => {
                                 </select>
                             </div>
 
+                            <div className="form-group">
+                                <label htmlFor="childrenCount">{t('contact.form.childrenCount')}</label>
+                                <input
+                                    type="number"
+                                    id="childrenCount"
+                                    name="childrenCount"
+                                    min={0}
+                                    max={20}
+                                    value={formData.childrenCount}
+                                    onChange={handleChange}
+                                    placeholder="0"
+                                    disabled={status === 'submitting'}
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="baggage">{t('contact.form.baggage')}</label>
+                                <input
+                                    type="text"
+                                    id="baggage"
+                                    name="baggage"
+                                    value={formData.baggage}
+                                    onChange={handleChange}
+                                    placeholder={t('contact.form.baggagePlaceholder')}
+                                    maxLength={255}
+                                    disabled={status === 'submitting'}
+                                />
+                            </div>
+
                             {/* Message Field */}
                             <div className="form-group">
                                 <label htmlFor="message">{t('contact.form.message')}</label>
@@ -292,7 +338,6 @@ const Contact = () => {
                                     onChange={handleChange}
                                     placeholder={t('contact.form.messagePlaceholder')}
                                     rows={5}
-                                    required
                                     disabled={status === 'submitting'}
                                 />
                                 <span className="character-count">{formData.message.length}/500 {t('contact.form.characters')}</span>
