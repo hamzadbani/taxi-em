@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { compressAssetPlugin } from './vite-plugin-compress-assets'
 
-/** Next runs on 3001; Vite is the public dev server on 3000 (single URL for site + dashboard). */
+/** Next runs on 3001; Vite is the public dev server on 5173 (avoids Docker/other tools on :3000). */
 const dispatchDevTarget =
   process.env.VITE_DISPATCH_DEV_TARGET || 'http://127.0.0.1:3001'
 
@@ -29,8 +29,8 @@ export default defineConfig({
   server: {
     /** Listen on IPv4 + IPv6 loopback so both `localhost` and `127.0.0.1` work (default Vite often only ::1). */
     host: true,
-    port: 3000,
-    strictPort: true,
+    port: Number(process.env.VITE_DEV_PORT) || 5173,
+    strictPort: false,
     proxy: dispatchProxy,
   },
   preview: {

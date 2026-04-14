@@ -8,7 +8,7 @@ export function getDispatchLoginPageUrl(): string {
     return `${window.location.origin}/login`;
   }
   return (
-    process.env.NEXT_PUBLIC_LOGIN_URL?.trim() || "http://localhost:3000/login"
+    process.env.NEXT_PUBLIC_LOGIN_URL?.trim() || "http://127.0.0.1:5173/login"
   );
 }
 

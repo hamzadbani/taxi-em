@@ -4,18 +4,27 @@ import { useEffect } from "react";
 import { useDashboardLanguage } from "@/components/providers/dashboard-language-provider";
 import { useDashboard } from "@/components/providers/dashboard-provider";
 import { useDashboardT } from "@/lib/use-dashboard-translation";
+import { postReservationReminderEmail } from "@/lib/reminder-email-api";
 import type { Reservation } from "@/lib/types";
 import { findDriverForReservation } from "@/lib/driver-whatsapp";
 
-const POLL_MS = 30_000;
-const FIRE_WINDOW_MS = 5 * 60_000;
+const POLL_MS = 15_000;
 
 function reminderStorageKey(
   reservationId: string,
   startMs: number,
   reminderMinutes: number
 ): string {
-  return `em-reminder:${reservationId}:${startMs}:${reminderMinutes}`;
+  // v3: widened fire window (was 5 min only — easy to miss with throttled timers in background tabs)
+  return `em-reminder:v3:${reservationId}:${startMs}:${reminderMinutes}`;
+}
+
+function reminderMailStorageKey(
+  reservationId: string,
+  startMs: number,
+  reminderMinutes: number
+): string {
+  return `em-reminder-mail:v3:${reservationId}:${startMs}:${reminderMinutes}`;
 }
 
 function shouldFireReminder(
@@ -31,12 +40,14 @@ function shouldFireReminder(
     return false;
   }
   const notifyAt = startMs - reminderMinutes * 60_000;
-  return now >= notifyAt && now < notifyAt + FIRE_WINDOW_MS;
+  // From first eligible moment until pickup (still only one shot thanks to localStorage)
+  return now >= notifyAt && now < startMs;
 }
 
 /**
  * Browser notifications when a reservation start is approaching (see Profile → reminder minutes).
- * Requires Notification permission; only runs while the dashboard tab is open.
+ * Requires Notification permission = "granted". Runs while this tab exists; timers are throttled in
+ * background tabs — we poll every 15s and re-check when the tab becomes visible again.
  */
 export function ReservationReminderNotifier() {
   const { language } = useDashboardLanguage();
@@ -71,12 +82,41 @@ export function ReservationReminderNotifier() {
           startMs,
           reservationReminderMinutes
         );
+        const mailKey = reminderMailStorageKey(
+          r.id,
+          startMs,
+          reservationReminderMinutes
+        );
         try {
           if (localStorage.getItem(key)) {
             continue;
           }
         } catch {
           continue;
+        }
+
+        try {
+          if (!localStorage.getItem(mailKey)) {
+            void postReservationReminderEmail(r.id, reservationReminderMinutes)
+              .then((mailRes) => {
+                if (
+                  mailRes.sent ||
+                  mailRes.skipped === "already_sent" ||
+                  mailRes.skipped === "cancelled"
+                ) {
+                  try {
+                    localStorage.setItem(mailKey, "1");
+                  } catch {
+                    // ignore
+                  }
+                }
+              })
+              .catch(() => {
+                /* retry on next tick if mail_failed or network */
+              });
+          }
+        } catch {
+          // ignore
         }
 
         const matched = findDriverForReservation(r, drivers);
@@ -109,7 +149,14 @@ export function ReservationReminderNotifier() {
 
     tick();
     const id = window.setInterval(tick, POLL_MS);
-    return () => window.clearInterval(id);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [
     reservations,
     reservationsLoaded,

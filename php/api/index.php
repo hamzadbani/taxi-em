@@ -10,6 +10,7 @@ declare(strict_types=1);
  *   POST   /api/reservations
  *   PUT    /api/reservations/{id}
  *   DELETE /api/reservations/{id}
+ *   POST   /api/reservations/{id}/reminder-email  (rappel e-mail + navigateur)
  *   GET    /api/me
  *   PUT    /api/me
  *   GET    /api/settings
@@ -28,10 +29,12 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 
 use EmTaxi\Api\Db;
 use EmTaxi\Api\DriverDto;
+use EmTaxi\Api\DriverPhotoStore;
 use EmTaxi\Api\DriverRepository;
 use EmTaxi\Api\Http;
 use EmTaxi\Api\JwtHelper;
 use EmTaxi\Api\ReservationDto;
+use EmTaxi\Api\ReservationReminderMailer;
 use EmTaxi\Api\ReservationRepository;
 use EmTaxi\Api\Schema;
 use EmTaxi\Api\SettingsRepository;
@@ -325,6 +328,41 @@ if (preg_match('#^/drivers/(\d+)$#', $path, $m) && $method === 'DELETE') {
     }
     http_response_code(204);
     exit;
+}
+
+// --- POST /reservations/{id}/reminder-email (plain-text mail to logged-in user)
+if (preg_match('#^/reservations/(\d+)/reminder-email$#', $path, $m) && $method === 'POST') {
+    $id = (int) $m[1];
+    $b = Http::jsonBody();
+    $bodyMinutes = isset($b['reminderMinutes']) ? (int) $b['reminderMinutes'] : -1;
+    $settings = $settingsRepo->getDispatchRow();
+    $cfgMin = $settings['reservation_reminder_minutes'];
+    if ($cfgMin <= 0) {
+        Http::json(['sent' => false, 'skipped' => 'disabled']);
+    }
+    if ($bodyMinutes !== $cfgMin) {
+        Http::jsonError('reminderMinutes must match dispatch settings', 422, 'validation');
+    }
+    $res = $resRepo->find($id);
+    if ($res === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    $user = $userRepo->findById((int) $claims['sub']);
+    if ($user === null) {
+        Http::jsonError('User not found', 404, 'not_found');
+    }
+    $recipient = (string) $user['email'];
+    if ($recipient === '' || !filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+        Http::jsonError('Your account has no valid email for reminders', 422, 'validation');
+    }
+    $result = ReservationReminderMailer::sendIfDue(
+        $pdo,
+        $id,
+        $res,
+        $cfgMin,
+        $recipient
+    );
+    Http::json($result);
 }
 
 // --- GET /reservations ---

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Filter, Languages, Plus } from "lucide-react";
+import { Filter, Languages, Menu, Plus } from "lucide-react";
 import { useDashboardLanguage } from "@/components/providers/dashboard-language-provider";
 import { useDashboard } from "@/components/providers/dashboard-provider";
 import type { DashboardLanguage, StatusFilter } from "@/lib/types";
@@ -19,9 +19,15 @@ type TopNavbarProps = {
   title: string;
   subtitle?: string;
   onNewReservation: () => void;
+  onOpenMenu?: () => void;
 };
 
-export function TopNavbar({ title, subtitle, onNewReservation }: TopNavbarProps) {
+export function TopNavbar({
+  title,
+  subtitle,
+  onNewReservation,
+  onOpenMenu,
+}: TopNavbarProps) {
   const pathname = usePathname() ?? "";
   const { language, setLanguage } = useDashboardLanguage();
   const { t } = useDashboardT();
@@ -45,22 +51,32 @@ export function TopNavbar({ title, subtitle, onNewReservation }: TopNavbarProps)
     setStatusFilter,
     requestGotoDate,
   } = useDashboard();
-  const [dateInput, setDateInput] = useState(() =>
-    formatInputDate(new Date("2026-04-11"))
-  );
+  const [dateInput, setDateInput] = useState(() => formatInputDate(new Date()));
 
   return (
     <header className="sticky top-0 z-30 flex flex-col gap-4 border-b border-slate-200 bg-white/90 px-4 py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-      <div>
-        <h1 className="text-lg font-semibold text-slate-900 sm:text-xl">
-          {title}
-        </h1>
-        {subtitle ? (
-          <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>
+      <div className="flex min-w-0 items-start gap-3">
+        {onOpenMenu ? (
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            className="mt-0.5 shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:bg-slate-50 lg:hidden"
+            aria-label={t("top.openMenu")}
+          >
+            <Menu className="h-5 w-5" aria-hidden />
+          </button>
         ) : null}
-        {rangeLabel ? (
-          <p className="mt-1 text-xs font-medium text-slate-400">{rangeLabel}</p>
-        ) : null}
+        <div className="min-w-0 flex-1">
+          <h1 className="text-lg font-semibold text-slate-900 sm:text-xl">
+            {title}
+          </h1>
+          {subtitle ? (
+            <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>
+          ) : null}
+          {rangeLabel ? (
+            <p className="mt-1 text-xs font-medium text-slate-400">{rangeLabel}</p>
+          ) : null}
+        </div>
       </div>
 
       <div className="flex flex-col items-stretch gap-3 sm:items-end">

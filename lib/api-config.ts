@@ -11,7 +11,10 @@ export function getApiBaseUrl(): string {
   return v.replace(/\/$/, "");
 }
 
-/** Absolute URL for API paths (e.g. `/api/drivers`) — always hits site-root `/api` (PHP), not `/dashboard/api`. */
+/**
+ * Absolute URL for API paths (e.g. `/api/drivers`) — always hits site-root `/api` (PHP), not `/dashboard/api`.
+ * Next `next dev` on :3001 has no `/api` route; PHP is usually Docker :9090 — use that when env is unset.
+ */
 export function getApiRequestUrl(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   const base = getApiBaseUrl();
@@ -19,6 +22,10 @@ export function getApiRequestUrl(path: string): string {
     return `${base}${p}`;
   }
   if (typeof window !== "undefined") {
+    const { protocol, hostname, port } = window.location;
+    if (port === "3001") {
+      return `${protocol}//${hostname}:9090${p}`;
+    }
     return `${window.location.origin}${p}`;
   }
   return p;

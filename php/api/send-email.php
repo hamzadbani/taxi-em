@@ -37,6 +37,8 @@ $email = isset($data['email']) ? filter_var($data['email'], FILTER_SANITIZE_EMAI
 $phone = isset($data['phone']) ? htmlspecialchars(strip_tags($data['phone'])) : '';
 $serviceType = isset($data['serviceType']) ? htmlspecialchars(strip_tags($data['serviceType'])) : '';
 $flightNumber = isset($data['flightNumber']) ? htmlspecialchars(strip_tags($data['flightNumber'])) : '';
+$dateDepart = isset($data['dateDepart']) ? htmlspecialchars(strip_tags($data['dateDepart'])) : '';
+$dateArriver = isset($data['dateArriver']) ? htmlspecialchars(strip_tags($data['dateArriver'])) : '';
 $message = htmlspecialchars(strip_tags($data['message']));
 
 // Validate email if provided
@@ -46,10 +48,12 @@ if ($email && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit();
 }
 
-// Email configuration
+// Email configuration (mail() + mhsendmail/MailHog en local — même logique que l’ancien contact)
 $to = 'em.taxi.maroc@gmail.com';
-$subject = "Nouveau message de contact - EM Taxi Touristique";
-$from = "noreply@em-taxi.com";
+$subject = $serviceType !== ''
+    ? "Nouveau message de contact — $serviceType — EM Taxi Touristique"
+    : 'Nouveau message de contact - EM Taxi Touristique';
+$from = 'no-reply@em-taxi.ma';
 
 // Build email body
 $emailBody = "Nouveau message de contact reçu\n\n";
@@ -64,11 +68,19 @@ if ($serviceType) {
 if ($flightNumber) {
     $emailBody .= "Numéro de vol: $flightNumber\n";
 }
+if ($dateDepart) {
+    $emailBody .= "Date départ: $dateDepart\n";
+}
+if ($dateArriver) {
+    $emailBody .= "Date arrivée: $dateArriver\n";
+}
 $emailBody .= "\nMessage:\n$message\n";
 
 // Email headers
-$headers = "From: $from\r\n";
-$headers .= "Reply-To: $email\r\n";
+$headers = "From: EM Taxi Site <$from>\r\n";
+if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $headers .= "Reply-To: $name <$email>\r\n";
+}
 $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 

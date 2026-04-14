@@ -31,11 +31,28 @@ export function mapDtoToReservation(r: ReservationDto): Reservation {
   };
 }
 
+function normalizeReservationListPayload(
+  body: unknown
+): ReservationDto[] {
+  if (Array.isArray(body)) {
+    return body as ReservationDto[];
+  }
+  if (
+    body &&
+    typeof body === "object" &&
+    "data" in body &&
+    Array.isArray((body as { data: unknown }).data)
+  ) {
+    return (body as { data: ReservationDto[] }).data;
+  }
+  return [];
+}
+
 export async function fetchReservations(): Promise<Reservation[]> {
-  const res = await apiFetch<{ data: ReservationDto[] }>("/api/reservations", {
+  const res = await apiFetch<unknown>("/api/reservations", {
     method: "GET",
   });
-  return res.data.map(mapDtoToReservation);
+  return normalizeReservationListPayload(res).map(mapDtoToReservation);
 }
 
 export async function createReservationApi(

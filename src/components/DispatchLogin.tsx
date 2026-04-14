@@ -5,7 +5,7 @@ import { setStoredJwt } from '../lib/authStorage'
 import { postDispatchLogin } from '../lib/postLogin'
 import './DispatchLogin.css'
 
-/** Marketing + login on :3000; Vite proxies `/dashboard` → Next dev (:3001). */
+/** Marketing + login on Vite dev port (default :5173); Vite proxies `/dashboard` → Next dev (:3001). */
 function dispatchEntryUrl(): string {
   if (typeof window === 'undefined') return '/dashboard'
   return `${window.location.origin}/dashboard`

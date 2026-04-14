@@ -4,6 +4,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 
 USE `taxi_dispatch`;
 
+DROP TABLE IF EXISTS `reservation_reminder_email_sent`;
 DROP TABLE IF EXISTS `reservations`;
 DROP TABLE IF EXISTS `drivers`;
 DROP TABLE IF EXISTS `dispatch_settings`;
@@ -125,5 +126,12 @@ INSERT INTO `reservations` (
   1,
   'Non assigné'
 );
+
+CREATE TABLE `reservation_reminder_email_sent` (
+  `reservation_id` INT UNSIGNED NOT NULL,
+  `reminder_minutes` INT UNSIGNED NOT NULL,
+  `sent_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`reservation_id`, `reminder_minutes`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

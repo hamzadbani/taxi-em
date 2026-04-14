@@ -4,6 +4,9 @@ import { useLanguage } from '../contexts/LanguageContext';
 import ObfuscatedEmail, { CONTACT_EMAIL_ENCODED, ObfuscatedEmailDisplay } from './ObfuscatedEmail';
 import './Contact.css';
 
+/** Plain-text email via PHP `mail()` (same script as `php/api/send-email.php`), proxied as `/api` in dev. */
+const CONTACT_MAIL_ENDPOINT = '/api/send-email.php';
+
 const Contact = () => {
     const { t } = useLanguage();
     const [formData, setFormData] = useState({
@@ -68,24 +71,24 @@ const Contact = () => {
         const encodedMessage = encodeURIComponent(message);
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 
-        // Localhost bypass: Let user test WhatsApp even if PHP is not running
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-            console.log('Localhost detected: Opening WhatsApp and simulating success.');
-            setStatus('success');
-            window.open(whatsappUrl, '_blank');
-            setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateDepart: '', dateArriver: '', message: '' });
-            setTimeout(() => setStatus('idle'), 5000);
-            return;
-        }
+        const mailPayload = {
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            phone: formData.phone.trim(),
+            serviceType: formData.serviceType.trim(),
+            flightNumber: formData.flightNumber.trim(),
+            dateDepart: formData.dateDepart.trim(),
+            dateArriver: formData.dateArriver.trim(),
+            message: formData.message.trim(),
+        };
 
         try {
-            console.log('Sending form data to PHP...', formData);
-            const response = await fetch('/contact.php', {
+            const response = await fetch(CONTACT_MAIL_ENDPOINT, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(formData),
+                body: JSON.stringify(mailPayload),
             });
 
             if (!response.ok) {
@@ -202,6 +205,7 @@ const Contact = () => {
                                     value={formData.email}
                                     onChange={handleChange}
                                     placeholder={t('contact.form.emailPlaceholder')}
+                                    required
                                     disabled={status === 'submitting'}
                                 />
                             </div>

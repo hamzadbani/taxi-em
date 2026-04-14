@@ -100,7 +100,6 @@ export function ReservationCalendar() {
               center: "title",
               right: "timeGridWeek,timeGridDay",
             }}
-            initialDate="2026-04-09"
             slotMinTime="05:00:00"
             slotMaxTime="22:00:00"
             allDaySlot={false}
@@ -108,7 +107,7 @@ export function ReservationCalendar() {
             eventDurationEditable
             dayMaxEvents
             nowIndicator
-            height="100%"
+            height={680}
             events={events}
             datesSet={handleDatesSet}
             eventClick={(info: EventClickArg) => {

@@ -27,6 +27,7 @@ const fr: MsgTree = {
   top: {
     language: "Langue",
     languageAria: "Langue du tableau de bord",
+    openMenu: "Ouvrir le menu",
     jumpTo: "Aller à",
     status: "Statut",
     newReservation: "Nouvelle réservation",
@@ -113,7 +114,7 @@ const fr: MsgTree = {
     updateFail: "Échec de la mise à jour.",
     reminderSectionTitle: "Rappels réservations",
     reminderSectionHint:
-      "Les alertes s’affichent dans le navigateur tant qu’un onglet du tableau de bord est ouvert. Ex. 60 min = notification à 10:00 pour une course à 11:00.",
+      "Les alertes s’affichent dans le navigateur (pas WhatsApp) : il faut autoriser les notifications et garder un onglet du tableau de bord ouvert. Après l’heure prévue, l’alerte peut encore apparaître jusqu’à l’heure du départ si l’onglet était en arrière-plan. Un e-mail de rappel (texte simple) est aussi envoyé à l’adresse de votre compte. Ex. 135 min avant 14:01 → à partir de 11:46 jusqu’à 14:01 (une fois par réservation pour chaque canal).",
     reminderMinutes: "Prévenir combien de minutes avant le départ ?",
     reminderMinutesHint: "0 = désactivé · max. 24 h (1440 min).",
     reminderSave: "Enregistrer les rappels",
@@ -182,7 +183,7 @@ const fr: MsgTree = {
     generateQuote: "Devis",
     whatsappDriver: "WhatsApp au chauffeur",
     whatsappDriverHint:
-      "Le numéro vient de la fiche chauffeur (nom identique à celui de la réservation).",
+      "Le numéro vient de la fiche chauffeur (nom identique à celui de la réservation). Les mobiles 06/07 marocains sont envoyés vers WhatsApp au format 212…",
     whatsappUnavailable:
       "Ajoutez le chauffeur dans Chauffeurs avec le même nom pour activer WhatsApp.",
   },
@@ -206,6 +207,7 @@ const en: MsgTree = {
   top: {
     language: "Language",
     languageAria: "Dashboard language",
+    openMenu: "Open menu",
     jumpTo: "Jump to",
     status: "Status",
     newReservation: "New reservation",
@@ -292,7 +294,7 @@ const en: MsgTree = {
     updateFail: "Update failed.",
     reminderSectionTitle: "Reservation reminders",
     reminderSectionHint:
-      "Alerts use the browser while a dashboard tab is open. Example: 60 min = notify at 10:00 for an 11:00 pickup.",
+      "Browser alerts only (not WhatsApp): allow notifications and keep a dashboard tab open. If the tab was in the background, the alert can still appear from the reminder time until pickup. A plain-text reminder email is also sent to your account email. Example: 135 min before 14:01 → from 11:46 until 14:01 (once per channel per reservation).",
     reminderMinutes: "How many minutes before pickup?",
     reminderMinutesHint: "0 = off · max 24 hours (1440 min).",
     reminderSave: "Save reminder settings",
@@ -358,7 +360,7 @@ const en: MsgTree = {
     generateQuote: "Quote",
     whatsappDriver: "WhatsApp driver",
     whatsappDriverHint:
-      "Phone number comes from the driver roster (name must match the reservation).",
+      "Phone number comes from the driver roster (name must match the reservation). Moroccan 06/07 mobiles are opened on WhatsApp as 212…",
     whatsappUnavailable:
       "Add the driver on the Drivers page with the same name to enable WhatsApp.",
   },
@@ -382,6 +384,7 @@ const ar: MsgTree = {
   top: {
     language: "اللغة",
     languageAria: "لغة لوحة التحكم",
+    openMenu: "فتح القائمة",
     jumpTo: "انتقل إلى",
     status: "الحالة",
     newReservation: "حجز جديد",
@@ -468,7 +471,7 @@ const ar: MsgTree = {
     updateFail: "فشل التحديث.",
     reminderSectionTitle: "تذكير الحجوزات",
     reminderSectionHint:
-      "تظهر التنبيهات في المتصفح طالما تبقى نافذة لوحة التحكم مفتوحة. مثال: 60 دقيقة = إشعار الساعة 10:00 لرحلة الساعة 11:00.",
+      "تنبيهات المتصفح فقط (وليس واتساب): اسمح بالإشعارات واترك تبويب لوحة التحكم مفتوحاً. يُرسل أيضاً بريد تذكير نصي إلى بريد حسابك. إذا كان التبويب في الخلفية، قد تظهر الإشارة من وقت التذكير حتى وقت الانطلاق (مرة واحدة لكل قناة ولكل حجز).",
     reminderMinutes: "كم دقيقة قبل الانطلاق؟",
     reminderMinutesHint: "0 = إيقاف · بحد أقصى 24 ساعة (1440 د).",
     reminderSave: "حفظ إعدادات التذكير",
@@ -533,7 +536,7 @@ const ar: MsgTree = {
     generateQuote: "عرض سعر",
     whatsappDriver: "واتساب للسائق",
     whatsappDriverHint:
-      "الرقم يُؤخذ من بطاقة السائق (نفس الاسم كما في الحجز).",
+      "الرقم يُؤخذ من بطاقة السائق (نفس الاسم كما في الحجز). أرقام 06/07 المغرب تُفتح على واتساب بصيغة 212…",
     whatsappUnavailable:
       "أضف السائق في صفحة السائقين بنفس الاسم لتفعيل واتساب.",
   },

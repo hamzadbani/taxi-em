@@ -63,7 +63,7 @@ npm install
 npm run dev
 ```
 
-4. Open your browser at **`http://localhost:3000`** (marketing + `/login` + `/dashboard` on one port; Next runs internally on `3001`)
+4. Open your browser at **`http://127.0.0.1:5173`** (marketing + `/login` + `/dashboard` on one port; Next runs internally on `3001`)
 
 ### Optional: Show Google review snippets on the Reviews section
 
