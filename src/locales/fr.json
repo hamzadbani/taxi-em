@@ -35,9 +35,13 @@
     "stickyBook": "Réserver",
     "installRegion": "Installer l’application",
     "installTitle": "Installer EM Taxi",
-    "installDesc": "Raccourci sur l’écran d’accueil. Sur iPhone : Partager → Sur l’écran d’accueil.",
+    "installDesc": "Ajoutez un raccourci sur l’écran d’accueil (Android / Chrome).",
     "installButton": "Installer",
-    "dismiss": "Plus tard"
+    "dismiss": "Plus tard",
+    "iosInstallRegion": "Ajouter sur l’écran d’accueil (iPhone / iPad)",
+    "iosInstallTitle": "EM Taxi sur votre écran d’accueil",
+    "iosInstallDesc": "Sur iPhone et iPad, Apple ne propose pas de bouton « Installer » comme sur Android. Ouvrez le site dans Safari, touchez Partager (carré avec flèche vers le haut), puis « Sur l’écran d’accueil ».",
+    "iosDismiss": "Compris"
   },
   "hero": {
     "subtitle": "TAXI PREMIUM AÉROPORT RABAT-SALÉ — CHAUFFEUR PRIVÉ — 24/7",

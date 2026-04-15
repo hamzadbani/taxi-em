@@ -11,8 +11,8 @@ export type Reservation = {
   dropoffLocation: string;
   /** ISO start */
   date: string;
-  /** ISO end */
-  end: string;
+  /** ISO end, or null when not set */
+  end: string | null;
   status: ReservationStatus;
   price: number;
   passengers: number;
@@ -21,6 +21,8 @@ export type Reservation = {
   /** Free text, e.g. number of bags or “2 valises”. */
   baggage: string;
   driverName: string;
+  /** Set when the reservation is linked to a roster driver (WhatsApp uses `phone`). */
+  driver: { id: string; name: string; phone: string } | null;
 };
 
 export type StatusFilter = ReservationStatus | "all";

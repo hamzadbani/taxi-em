@@ -244,6 +244,19 @@ a.facture-btn-link {
   box-sizing: border-box;
 }
 
+@media screen and (min-width: 960px) {
+  .facture-layout .invoice-doc.print-zone {
+    display: flex;
+    flex-direction: column;
+    min-height: min(297mm, calc(100dvh - 200px));
+    margin-inline: auto;
+  }
+
+  .facture-layout .invoice-doc.print-zone > .invoice-question {
+    margin-top: auto;
+  }
+}
+
 .invoice-doc-top {
   display: flex;
   justify-content: space-between;
@@ -769,7 +782,7 @@ a.facture-btn-link {
 }
 
 @media print {
-  /* Aperçu impression / PDF : tout le document doit défiler sur plusieurs pages (pas de hauteur figée) */
+  /* Impression / PDF : une page A4, contenu étiré verticalement quand il est court */
   html,
   body {
     height: auto !important;
@@ -831,6 +844,24 @@ a.facture-btn-link {
     box-sizing: border-box !important;
     overflow: visible !important;
     max-height: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(297mm - 12mm) !important;
+  }
+
+  .invoice-doc.print-zone > .invoice-doc-top,
+  .invoice-doc.print-zone > .invoice-doc-columns,
+  .invoice-doc.print-zone > .invoice-sheet {
+    flex-shrink: 0 !important;
+  }
+
+  .invoice-doc.print-zone > .invoice-question {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  .invoice-doc.print-zone > .invoice-doc-bottom {
+    flex-shrink: 0 !important;
   }
 
   .invoice-doc-logo {

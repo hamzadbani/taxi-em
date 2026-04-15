@@ -35,9 +35,13 @@
     "stickyBook": "Book now",
     "installRegion": "Install app",
     "installTitle": "Install EM Taxi",
-    "installDesc": "Shortcut on your home screen. On iPhone: Share → Add to Home Screen.",
+    "installDesc": "Add a shortcut on your home screen (Android / Chrome).",
     "installButton": "Install",
-    "dismiss": "Not now"
+    "dismiss": "Not now",
+    "iosInstallRegion": "Add to Home Screen (iPhone / iPad)",
+    "iosInstallTitle": "EM Taxi on your Home Screen",
+    "iosInstallDesc": "On iPhone and iPad there is no “Install” button like on Android. In Safari, tap Share (square with arrow), then “Add to Home Screen”.",
+    "iosDismiss": "Got it"
   },
   "hero": {
     "subtitle": "PREMIUM RABAT-SALÉ AIRPORT TAXI — PRIVATE CHAUFFEUR — 24/7",

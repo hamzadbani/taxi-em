@@ -40,17 +40,20 @@ CREATE TABLE `reservations` (
   `pickup_location` VARCHAR(500) NOT NULL,
   `dropoff_location` VARCHAR(500) NOT NULL,
   `date` DATETIME(3) NOT NULL COMMENT 'start',
-  `end_at` DATETIME(3) NOT NULL COMMENT 'end',
+  `end_at` DATETIME(3) NULL DEFAULT NULL COMMENT 'end',
   `status` ENUM('planned','confirmed','cancelled') NOT NULL DEFAULT 'planned',
   `price` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
   `passengers` SMALLINT UNSIGNED NOT NULL DEFAULT 1,
   `children_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   `baggage` VARCHAR(255) NOT NULL DEFAULT '',
   `driver_name` VARCHAR(190) NOT NULL DEFAULT 'Non assigné',
+  `driver_id` INT UNSIGNED NULL DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  KEY `reservations_date_idx` (`date`)
+  KEY `reservations_date_idx` (`date`),
+  CONSTRAINT `reservations_driver_id_fk`
+    FOREIGN KEY (`driver_id`) REFERENCES `drivers` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `dispatch_settings` (

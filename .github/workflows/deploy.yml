@@ -105,6 +105,12 @@ jobs:
           EM_JWT_SECRET_ALT2: ${{ secrets.JWT_SECRET }}
           EM_JWT_TTL: ${{ vars.HOSTINGER_JWT_TTL }}
           EM_CORS_ORIGINS: ${{ vars.HOSTINGER_CORS_ORIGINS }}
+          # Optional — same names as local .env; leave secrets unset to skip WhatsApp lines in php/api/.env
+          EM_WHATSAPP_CLOUD_ACCESS_TOKEN: ${{ secrets.WHATSAPP_CLOUD_ACCESS_TOKEN }}
+          EM_WHATSAPP_CLOUD_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_CLOUD_PHONE_NUMBER_ID }}
+          EM_WHATSAPP_NOTIFY_TO: ${{ secrets.WHATSAPP_NOTIFY_TO }}
+          EM_WHATSAPP_GRAPH_VERSION: ${{ vars.WHATSAPP_GRAPH_VERSION }}
+          EM_WHATSAPP_NOTIFY_ENABLED: ${{ vars.WHATSAPP_NOTIFY_ENABLED }}
         run: python3 "$GITHUB_WORKSPACE/.github/scripts/write-api-env.py"
       - name: Deploy PHP API (public_html/api)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

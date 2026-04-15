@@ -22,6 +22,9 @@ export function findDriverForReservation(
   reservation: Reservation,
   drivers: Driver[]
 ): Driver | null {
+  if (reservation.driver) {
+    return drivers.find((d) => d.id === reservation.driver!.id) ?? null;
+  }
   const n = normalizeName(reservation.driverName);
   if (!n || UNASSIGNED.has(n)) {
     return null;

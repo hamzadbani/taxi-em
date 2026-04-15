@@ -15,7 +15,7 @@ PWA pieces live in **`public/`** (copied verbatim to `dist/` on `npm run build`)
 | `index.html` | `manifest` link, Apple meta tags, `theme-color`, keywords. |
 | `src/lib/register-service-worker.ts` | Registers `/service-worker.js` on **HTTPS** (or localhost). **Production** only unless `VITE_PWA_SW_DEV=1`. |
 | `src/components/StickyBookCTA.tsx` | Sticky “Book / Réserver” → `#contact` (mobile-first, ≥48px). |
-| `src/components/PwaInstallPrompt.tsx` | Android/Chromium `beforeinstallprompt` banner (iOS uses Share → Add to Home Screen). |
+| `src/components/PwaInstallPrompt.tsx` | **Android / desktop Chrome:** `beforeinstallprompt` + Install button. **iPhone / iPad:** Safari does not support that API — a separate hint explains **Share → Add to Home Screen** (Apple does not allow a web “Install” button). |
 
 ## Integration (deploy)
 

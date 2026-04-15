@@ -38,6 +38,27 @@ final class Validators
         return $d->format('Y-m-d H:i:s');
     }
 
+    /** MySQL datetime string, or null when JSON null / empty / key omitted for optional end. */
+    public static function datetimeOrNull(mixed $v, string $field): ?string
+    {
+        if ($v === null || $v === '') {
+            return null;
+        }
+        if (!is_string($v)) {
+            Http::jsonError("Invalid datetime for {$field}", 422, 'validation');
+        }
+        $t = trim($v);
+        if ($t === '') {
+            return null;
+        }
+        try {
+            $d = new \DateTimeImmutable($t);
+        } catch (\Throwable) {
+            Http::jsonError("Invalid datetime for {$field}", 422, 'validation');
+        }
+        return $d->format('Y-m-d H:i:s');
+    }
+
     public static function money(mixed $v): string
     {
         if (!is_numeric($v)) {
@@ -129,5 +150,36 @@ final class Validators
             Http::jsonError("Field {$field} is too long", 422, 'validation');
         }
         return $t;
+    }
+
+    /** JSON null / omit / empty string → null; positive int → roster driver id. */
+    public static function optionalDriverId(mixed $v): ?int
+    {
+        if ($v === null || $v === '') {
+            return null;
+        }
+        if (is_int($v)) {
+            $n = $v;
+        } elseif (is_float($v)) {
+            $n = (int) $v;
+        } elseif (is_string($v)) {
+            $t = trim($v);
+            if ($t === '') {
+                return null;
+            }
+            if (!ctype_digit($t)) {
+                Http::jsonError('Invalid driverId', 422, 'validation');
+            }
+            $n = (int) $t;
+        } elseif (is_numeric($v)) {
+            $n = (int) $v;
+        } else {
+            Http::jsonError('Invalid driverId', 422, 'validation');
+        }
+        if ($n <= 0) {
+            return null;
+        }
+
+        return $n;
     }
 }

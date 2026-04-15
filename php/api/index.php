@@ -40,6 +40,7 @@ use EmTaxi\Api\Schema;
 use EmTaxi\Api\SettingsRepository;
 use EmTaxi\Api\UserRepository;
 use EmTaxi\Api\Validators;
+use EmTaxi\Api\WhatsAppReservationNotifier;
 
 spl_autoload_register(static function (string $class): void {
     $prefix = 'EmTaxi\\Api\\';
@@ -375,26 +376,49 @@ if ($path === '/reservations' && $method === 'GET') {
 // --- POST /reservations ---
 if ($path === '/reservations' && $method === 'POST') {
     $b = Http::jsonBody();
+    $driverNameIn = Validators::nonEmpty((string) ($b['driverName'] ?? 'Non assigné'), 'driverName', 190);
+    $driverIdOpt = array_key_exists('driverId', $b) ? Validators::optionalDriverId($b['driverId']) : null;
+    $driverIdDb = null;
+    $driverNameDb = $driverNameIn;
+    if ($driverIdOpt !== null) {
+        $drvRow = $driverRepo->find($driverIdOpt);
+        if ($drvRow === null) {
+            Http::jsonError('driverId not found', 422, 'validation');
+        }
+        $driverIdDb = $driverIdOpt;
+        $driverNameDb = (string) $drvRow['name'];
+    }
     $row = [
         'client_name' => Validators::nonEmpty((string) ($b['clientName'] ?? ''), 'clientName', 190),
         'phone' => Validators::nonEmpty((string) ($b['phone'] ?? ''), 'phone', 64),
         'pickup_location' => Validators::nonEmpty((string) ($b['pickupLocation'] ?? ''), 'pickupLocation', 500),
         'dropoff_location' => Validators::nonEmpty((string) ($b['dropoffLocation'] ?? ''), 'dropoffLocation', 500),
         'date' => Validators::datetime((string) ($b['date'] ?? ''), 'date'),
-        'end_at' => Validators::datetime((string) ($b['end'] ?? ''), 'end'),
+        'end_at' => Validators::datetimeOrNull($b['end'] ?? null, 'end'),
         'status' => Validators::status((string) ($b['status'] ?? 'planned')),
         'price' => Validators::money($b['price'] ?? 0),
         'passengers' => Validators::passengers($b['passengers'] ?? 1),
         'children_count' => Validators::childrenCount($b['childrenCount'] ?? 0),
         'baggage' => Validators::shortOptional((string) ($b['baggage'] ?? ''), 'baggage', 255),
-        'driver_name' => Validators::nonEmpty((string) ($b['driverName'] ?? 'Non assigné'), 'driverName', 190),
+        'driver_name' => $driverNameDb,
+        'driver_id' => $driverIdDb,
     ];
     $startTs = strtotime($row['date']);
-    $endTs = strtotime($row['end_at']);
-    if ($startTs === false || $endTs === false || $endTs <= $startTs) {
-        Http::jsonError('end must be after start', 422, 'validation');
+    if ($startTs === false) {
+        Http::jsonError('Invalid reservation start', 422, 'validation');
+    }
+    if ($row['end_at'] !== null) {
+        $endTs = strtotime($row['end_at']);
+        if ($endTs === false || $endTs <= $startTs) {
+            Http::jsonError('end must be after start', 422, 'validation');
+        }
     }
     $created = $resRepo->create($row);
+    try {
+        WhatsAppReservationNotifier::notifyCreated($created);
+    } catch (\Throwable $e) {
+        error_log('WhatsAppReservationNotifier: ' . $e->getMessage());
+    }
     Http::json(ReservationDto::toWire($created), 201);
 }
 
@@ -434,7 +458,7 @@ if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'PUT') {
             'pickup_location' => Validators::nonEmpty((string) $val, 'pickupLocation', 500),
             'dropoff_location' => Validators::nonEmpty((string) $val, 'dropoffLocation', 500),
             'date' => Validators::datetime((string) $val, 'date'),
-            'end_at' => Validators::datetime((string) $val, 'end'),
+            'end_at' => Validators::datetimeOrNull($val, 'end'),
             'status' => Validators::status((string) $val),
             'price' => Validators::money($val),
             'passengers' => Validators::passengers($val),
@@ -444,16 +468,36 @@ if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'PUT') {
         };
     }
 
-    if (isset($fields['date'], $fields['end_at'])) {
-        if (strtotime($fields['end_at']) <= strtotime($fields['date'])) {
-            Http::jsonError('end must be after start', 422, 'validation');
+    if (array_key_exists('driverId', $b)) {
+        $did = Validators::optionalDriverId($b['driverId']);
+        if ($did !== null) {
+            $drvRow = $driverRepo->find($did);
+            if ($drvRow === null) {
+                Http::jsonError('driverId not found', 422, 'validation');
+            }
+            $fields['driver_id'] = $did;
+            $fields['driver_name'] = (string) $drvRow['name'];
+        } else {
+            $fields['driver_id'] = null;
         }
-    } elseif (isset($fields['date']) || isset($fields['end_at'])) {
-        $curStart = strtotime((string) $existing['date']);
-        $curEnd = strtotime((string) $existing['end']);
-        $newStart = isset($fields['date']) ? strtotime($fields['date']) : $curStart;
-        $newEnd = isset($fields['end_at']) ? strtotime($fields['end_at']) : $curEnd;
-        if ($newStart === false || $newEnd === false || $newEnd <= $newStart) {
+    }
+
+    $startStr = isset($fields['date']) ? (string) $fields['date'] : (string) $existing['date'];
+    if (array_key_exists('end_at', $fields)) {
+        $endStr = $fields['end_at'] === null || $fields['end_at'] === ''
+            ? null
+            : (string) $fields['end_at'];
+    } else {
+        $er = $existing['end'] ?? null;
+        $endStr = $er !== null && (string) $er !== '' ? (string) $er : null;
+    }
+    $startTs = strtotime($startStr);
+    if ($startTs === false) {
+        Http::jsonError('Invalid reservation start', 422, 'validation');
+    }
+    if ($endStr !== null && $endStr !== '') {
+        $endTs = strtotime($endStr);
+        if ($endTs === false || $endTs <= $startTs) {
             Http::jsonError('end must be after start', 422, 'validation');
         }
     }

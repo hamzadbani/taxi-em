@@ -65,9 +65,11 @@ export function ReservationDetailModal({
 
   if (!open || !reservation) return null;
 
-  const durationMin = Math.round(
-    msBetween(reservation.date, reservation.end) / 60000
-  );
+  const hasEnd =
+    reservation.end != null && String(reservation.end).trim() !== "";
+  const durationMin = hasEnd
+    ? Math.round(msBetween(reservation.date, reservation.end as string) / 60000)
+    : null;
   const { intlLocale } = calendarConfigForDashboardLang(language);
   const timeFmt = new Intl.DateTimeFormat(intlLocale, {
     dateStyle: "medium",
@@ -156,7 +158,9 @@ export function ReservationDetailModal({
                   {timeFmt.format(new Date(reservation.date))}
                 </p>
                 <p className="text-slate-600">
-                  {tParams("modalDetail.minutes", { n: durationMin })}
+                  {durationMin != null
+                    ? tParams("modalDetail.minutes", { n: durationMin })
+                    : t("modalDetail.notProvided")}
                 </p>
               </div>
             </div>

@@ -24,6 +24,23 @@ final class ReservationDto
         $out['passengers'] = isset($r['passengers']) ? (int) $r['passengers'] : 1;
         $out['childrenCount'] = isset($r['childrenCount']) ? (int) $r['childrenCount'] : 0;
         $out['baggage'] = isset($r['baggage']) ? (string) $r['baggage'] : '';
+
+        $rawDid = $r['driverId'] ?? $r['driver_id'] ?? null;
+        $driverId = ($rawDid !== null && $rawDid !== '') ? (int) $rawDid : 0;
+        $driver = null;
+        if ($driverId > 0) {
+            $phoneRaw = trim((string) ($r['driverPhone'] ?? ''));
+            if ($phoneRaw !== '') {
+                $driver = [
+                    'id' => $driverId,
+                    'name' => (string) ($r['rosterDriverName'] ?? $r['driverName'] ?? ''),
+                    'phone' => $phoneRaw,
+                ];
+            }
+        }
+        $out['driver'] = $driver;
+        unset($out['driverPhone'], $out['rosterDriverName'], $out['driverId'], $out['driver_id']);
+
         return $out;
     }
 }

@@ -47,6 +47,15 @@ def _expand_jwt_if_short(jwt: str) -> str:
     return hashlib.sha256(jwt.encode("utf-8")).hexdigest()
 
 
+def _normalize_pasted_secret(raw: str) -> str:
+    """Strip quotes / BOM / accidental newlines in pasted tokens (GitHub Secrets UI)."""
+    s = (raw or "").strip().strip('"').strip("'").lstrip("\ufeff")
+    s = s.replace("\r\n", "\n").replace("\r", "\n")
+    if "\n" in s:
+        s = "".join(line.strip() for line in s.split("\n") if line.strip())
+    return s.strip()
+
+
 def _dotenv_quote(val: str) -> str:
     if val == "":
         return '""'
@@ -97,6 +106,27 @@ def main() -> None:
         f"JWT_TTL={_dotenv_quote(ttl)}",
         f"CORS_ORIGINS={_dotenv_quote(cors)}",
     ]
+
+    # Optional WhatsApp Cloud API (same keys as php/api reads via getenv; empty = disabled)
+    wa_token = _normalize_pasted_secret(os.environ.get("EM_WHATSAPP_CLOUD_ACCESS_TOKEN", ""))
+    wa_phone_id = os.environ.get("EM_WHATSAPP_CLOUD_PHONE_NUMBER_ID", "").strip()
+    wa_to = os.environ.get("EM_WHATSAPP_NOTIFY_TO", "").strip().replace(" ", "").replace("\t", "")
+    wa_version = os.environ.get("EM_WHATSAPP_GRAPH_VERSION", "").strip() or "v25.0"
+    wa_enabled = os.environ.get("EM_WHATSAPP_NOTIFY_ENABLED", "").strip()
+    if wa_token or wa_phone_id or wa_to or wa_enabled:
+        lines.append("")
+        lines.append("# WhatsApp reservation notifications (optional)")
+    if wa_token:
+        lines.append(f"WHATSAPP_CLOUD_ACCESS_TOKEN={_dotenv_quote(wa_token)}")
+    if wa_phone_id:
+        lines.append(f"WHATSAPP_CLOUD_PHONE_NUMBER_ID={_dotenv_quote(wa_phone_id)}")
+    if wa_to:
+        lines.append(f"WHATSAPP_NOTIFY_TO={_dotenv_quote(wa_to)}")
+    if wa_token or wa_phone_id or wa_to:
+        lines.append(f"WHATSAPP_GRAPH_VERSION={_dotenv_quote(wa_version)}")
+    if wa_enabled:
+        lines.append(f"WHATSAPP_NOTIFY_ENABLED={_dotenv_quote(wa_enabled)}")
+
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {out}")

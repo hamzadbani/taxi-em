@@ -17,7 +17,7 @@ export function reservationsToEvents(
       id: r.id,
       title: `${r.clientName} · ${shortPlace(r.dropoffLocation)}`,
       start: r.date,
-      end: r.end,
+      ...(r.end != null && String(r.end).trim() !== "" ? { end: r.end } : {}),
       classNames: [STATUS_CLASS[r.status]],
     }));
 }

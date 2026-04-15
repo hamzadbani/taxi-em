@@ -79,5 +79,14 @@ final class Schema
                 'ALTER TABLE `reservations` ADD COLUMN `baggage` VARCHAR(255) NOT NULL DEFAULT \'\' AFTER `children_count`'
             );
         }
+        $stmt->execute([$db, 'reservations', 'driver_id']);
+        if ((int) $stmt->fetchColumn() === 0) {
+            $pdo->exec(
+                'ALTER TABLE `reservations`
+                 ADD COLUMN `driver_id` INT UNSIGNED NULL DEFAULT NULL AFTER `driver_name`,
+                 ADD CONSTRAINT `reservations_driver_id_fk`
+                   FOREIGN KEY (`driver_id`) REFERENCES `drivers` (`id`) ON DELETE SET NULL'
+            );
+        }
     }
 }

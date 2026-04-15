@@ -17,19 +17,19 @@ const inputClass =
 
 const UNASSIGNED = "Non assigné";
 
-const MOCK_FORM: Omit<Reservation, "id"> = {
+const MOCK_FORM: Omit<Reservation, "id" | "end"> = {
   clientName: "Imane Tazi",
   phone: "+212 6 55 66 77 88",
   pickupLocation: "Aéroport Mohammed V, Terminal 2",
   dropoffLocation: "Anfa Place Living Resort",
   date: "2026-04-12T10:00:00.000Z",
-  end: "2026-04-12T11:30:00.000Z",
   status: "planned",
   price: 360,
   passengers: 2,
   childrenCount: 0,
   baggage: "",
   driverName: UNASSIGNED,
+  driver: null,
 };
 
 export function NewReservationModal({
@@ -46,7 +46,6 @@ export function NewReservationModal({
   const [pickupLocation, setPickupLocation] = useState(MOCK_FORM.pickupLocation);
   const [dropoffLocation, setDropoffLocation] = useState(MOCK_FORM.dropoffLocation);
   const [startLocal, setStartLocal] = useState(() => toLocalInput(MOCK_FORM.date));
-  const [endLocal, setEndLocal] = useState(() => toLocalInput(MOCK_FORM.end));
   const [price, setPrice] = useState(String(MOCK_FORM.price));
   const [passengers, setPassengers] = useState(String(MOCK_FORM.passengers));
   const [childrenCount, setChildrenCount] = useState(
@@ -73,7 +72,6 @@ export function NewReservationModal({
       setPickupLocation(editReservation.pickupLocation);
       setDropoffLocation(editReservation.dropoffLocation);
       setStartLocal(toLocalInput(editReservation.date));
-      setEndLocal(toLocalInput(editReservation.end));
       setPrice(String(editReservation.price));
       setPassengers(String(editReservation.passengers));
       setChildrenCount(
@@ -91,7 +89,6 @@ export function NewReservationModal({
     setPickupLocation(MOCK_FORM.pickupLocation);
     setDropoffLocation(MOCK_FORM.dropoffLocation);
     setStartLocal(toLocalInput(MOCK_FORM.date));
-    setEndLocal(toLocalInput(MOCK_FORM.end));
     setPrice(String(MOCK_FORM.price));
     setPassengers(String(MOCK_FORM.passengers));
     setChildrenCount(
@@ -108,12 +105,19 @@ export function NewReservationModal({
     e.preventDefault();
     setSaving(true);
     const date = fromLocalInput(startLocal);
-    const end = fromLocalInput(endLocal);
     const childrenParsed = Math.max(
       0,
       Math.min(20, Number(childrenCount.trim()) || 0)
     );
     const baggageTrim = baggage.trim();
+    const roster =
+      driverName !== UNASSIGNED
+        ? drivers.find((d) => d.name === driverName)
+        : undefined;
+    const driver =
+      roster != null
+        ? { id: roster.id, name: roster.name, phone: roster.phone }
+        : null;
     try {
       if (editReservation) {
         await updateReservation(editReservation.id, {
@@ -122,13 +126,13 @@ export function NewReservationModal({
           pickupLocation,
           dropoffLocation,
           date,
-          end,
           status,
           price: Number(price) || 0,
           passengers: Math.max(1, Number(passengers) || 1),
           childrenCount: childrenParsed,
           baggage: baggageTrim,
           driverName,
+          driver,
         });
       } else {
         await addReservation({
@@ -137,13 +141,14 @@ export function NewReservationModal({
           pickupLocation,
           dropoffLocation,
           date,
-          end,
+          end: null,
           status,
           price: Number(price) || 0,
           passengers: Math.max(1, Number(passengers) || 1),
           childrenCount: childrenParsed,
           baggage: baggageTrim,
           driverName,
+          driver,
         });
       }
       onClose();
@@ -205,26 +210,15 @@ export function NewReservationModal({
               onChange={(e) => setDropoffLocation(e.target.value)}
             />
           </Field>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t("modalNew.startLocal")}>
-              <input
-                required
-                type="datetime-local"
-                className={inputClass}
-                value={startLocal}
-                onChange={(e) => setStartLocal(e.target.value)}
-              />
-            </Field>
-            <Field label={t("modalNew.endLocal")}>
-              <input
-                required
-                type="datetime-local"
-                className={inputClass}
-                value={endLocal}
-                onChange={(e) => setEndLocal(e.target.value)}
-              />
-            </Field>
-          </div>
+          <Field label={t("modalNew.startLocal")}>
+            <input
+              required
+              type="datetime-local"
+              className={inputClass}
+              value={startLocal}
+              onChange={(e) => setStartLocal(e.target.value)}
+            />
+          </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t("modalNew.priceMad")}>
               <input

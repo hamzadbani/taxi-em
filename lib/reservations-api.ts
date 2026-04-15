@@ -8,13 +8,14 @@ type ReservationDto = {
   pickupLocation: string;
   dropoffLocation: string;
   date: string;
-  end: string;
+  end: string | null;
   status: ReservationStatus;
   price: number;
   passengers: number;
   childrenCount?: number;
   baggage?: string;
   driverName: string;
+  driver?: { id: number; name: string; phone: string } | null;
 };
 
 /** Earliest pickup first; stable tie-break on id. */
@@ -35,13 +36,24 @@ export function mapDtoToReservation(r: ReservationDto): Reservation {
     pickupLocation: r.pickupLocation,
     dropoffLocation: r.dropoffLocation,
     date: r.date,
-    end: r.end,
+    end:
+      r.end != null && String(r.end).trim() !== ""
+        ? String(r.end)
+        : null,
     status: r.status,
     price: Number(r.price),
     passengers: Number(r.passengers),
     childrenCount: Number(r.childrenCount ?? 0),
     baggage: typeof r.baggage === "string" ? r.baggage : "",
     driverName: r.driverName,
+    driver:
+      r.driver && typeof r.driver === "object" && r.driver.id != null
+        ? {
+            id: String(r.driver.id),
+            name: String(r.driver.name ?? ""),
+            phone: String(r.driver.phone ?? ""),
+          }
+        : null,
   };
 }
 
@@ -74,22 +86,26 @@ export async function fetchReservations(): Promise<Reservation[]> {
 export async function createReservationApi(
   body: Omit<Reservation, "id">
 ): Promise<Reservation> {
+  const json: Record<string, unknown> = {
+    clientName: body.clientName,
+    phone: body.phone,
+    pickupLocation: body.pickupLocation,
+    dropoffLocation: body.dropoffLocation,
+    date: body.date,
+    status: body.status,
+    price: body.price,
+    passengers: body.passengers,
+    childrenCount: body.childrenCount,
+    baggage: body.baggage,
+    driverName: body.driverName,
+    driverId: body.driver ? Number(body.driver.id) : null,
+  };
+  if (body.end != null && String(body.end).trim() !== "") {
+    json.end = body.end;
+  }
   const created = await apiFetch<ReservationDto>("/api/reservations", {
     method: "POST",
-    json: {
-      clientName: body.clientName,
-      phone: body.phone,
-      pickupLocation: body.pickupLocation,
-      dropoffLocation: body.dropoffLocation,
-      date: body.date,
-      end: body.end,
-      status: body.status,
-      price: body.price,
-      passengers: body.passengers,
-      childrenCount: body.childrenCount,
-      baggage: body.baggage,
-      driverName: body.driverName,
-    },
+    json,
   });
   return mapDtoToReservation(created);
 }
@@ -112,6 +128,9 @@ export async function updateReservationApi(
   if (patch.childrenCount !== undefined) json.childrenCount = patch.childrenCount;
   if (patch.baggage !== undefined) json.baggage = patch.baggage;
   if (patch.driverName !== undefined) json.driverName = patch.driverName;
+  if (patch.driver !== undefined) {
+    json.driverId = patch.driver ? Number(patch.driver.id) : null;
+  }
 
   const updated = await apiFetch<ReservationDto>(`/api/reservations/${id}`, {
     method: "PUT",

@@ -203,6 +203,7 @@ export function ReservationCalendar() {
               week: t("calendar.viewWeek"),
               day: t("calendar.viewDay"),
             }}
+            defaultTimedEventDuration="01:30:00"
             slotMinTime="05:00:00"
             slotMaxTime="22:00:00"
             slotLabelContent={() => ""}

@@ -300,6 +300,30 @@ $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 $success = @mail($to, $subject, $emailBody, $headers);
 
 if ($success) {
+    if ($reservationId !== null) {
+        try {
+            require_once __DIR__ . '/lib/WhatsAppReservationNotifier.php';
+            $endTs = strtotime($startSql . ' +90 minutes');
+            $endSql = $endTs === false ? date('Y-m-d H:i:s', strtotime($startSql) + 5400) : date('Y-m-d H:i:s', $endTs);
+            \EmTaxi\Api\WhatsAppReservationNotifier::notifyCreated([
+                'id' => $reservationId,
+                'clientName' => $clientName,
+                'phone' => $phoneDb,
+                'pickupLocation' => $pickup,
+                'dropoffLocation' => $dropoff,
+                'date' => $startSql,
+                'end' => $endSql,
+                'status' => 'planned',
+                'price' => 0.0,
+                'passengers' => 1,
+                'childrenCount' => $childrenCount,
+                'baggage' => $baggage !== '' ? strip_tags($baggage) : '',
+                'driverName' => 'Non assigné',
+            ]);
+        } catch (\Throwable $e) {
+            error_log('send-email.php WhatsApp: ' . $e->getMessage());
+        }
+    }
     http_response_code(200);
     $out = [
         'success' => true,
