@@ -113,6 +113,7 @@ Schema::ensureDriversTable($pdo);
 Schema::ensureDriverPhotoColumn($pdo);
 Schema::ensureDispatchSettingsTable($pdo);
 Schema::ensureReservationExtraColumns($pdo);
+Schema::ensureReservationEndAtNullable($pdo);
 $userRepo = new UserRepository($pdo);
 $driverRepo = new DriverRepository($pdo);
 $resRepo = new ReservationRepository($pdo);

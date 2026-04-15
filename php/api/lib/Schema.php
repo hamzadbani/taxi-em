@@ -89,4 +89,32 @@ final class Schema
             );
         }
     }
+
+    /**
+     * Older DBs (or partial migrations) may have `end_at` NOT NULL, which breaks POST /reservations
+     * when the client omits `end`. Align with migration_006_reservation_end_nullable.sql.
+     */
+    public static function ensureReservationEndAtNullable(PDO $pdo): void
+    {
+        $db = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+        $stmt = $pdo->prepare(
+            'SELECT IS_NULLABLE FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?'
+        );
+        $stmt->execute([$db, 'reservations', 'end_at']);
+        $row = $stmt->fetch();
+        if ($row === false) {
+            $pdo->exec(
+                'ALTER TABLE `reservations`
+                 ADD COLUMN `end_at` DATETIME(3) NULL DEFAULT NULL COMMENT \'end\' AFTER `date`'
+            );
+
+            return;
+        }
+        if (($row['IS_NULLABLE'] ?? '') !== 'YES') {
+            $pdo->exec(
+                'ALTER TABLE `reservations` MODIFY `end_at` DATETIME(3) NULL DEFAULT NULL COMMENT \'end\''
+            );
+        }
+    }
 }
