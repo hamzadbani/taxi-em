@@ -22,6 +22,7 @@ const MOCK_FORM: Omit<Reservation, "id" | "end"> = {
   phone: "+212 6 55 66 77 88",
   pickupLocation: "Aéroport Mohammed V, Terminal 2",
   dropoffLocation: "Anfa Place Living Resort",
+  flightNumber: "",
   date: "2026-04-12T10:00:00.000Z",
   status: "planned",
   price: 360,
@@ -45,6 +46,7 @@ export function NewReservationModal({
   const [phone, setPhone] = useState(MOCK_FORM.phone);
   const [pickupLocation, setPickupLocation] = useState(MOCK_FORM.pickupLocation);
   const [dropoffLocation, setDropoffLocation] = useState(MOCK_FORM.dropoffLocation);
+  const [flightNumber, setFlightNumber] = useState(MOCK_FORM.flightNumber);
   const [startLocal, setStartLocal] = useState(() => toLocalInput(MOCK_FORM.date));
   const [price, setPrice] = useState(String(MOCK_FORM.price));
   const [passengers, setPassengers] = useState(String(MOCK_FORM.passengers));
@@ -71,6 +73,7 @@ export function NewReservationModal({
       setPhone(editReservation.phone);
       setPickupLocation(editReservation.pickupLocation);
       setDropoffLocation(editReservation.dropoffLocation);
+      setFlightNumber(editReservation.flightNumber ?? "");
       setStartLocal(toLocalInput(editReservation.date));
       setPrice(String(editReservation.price));
       setPassengers(String(editReservation.passengers));
@@ -88,6 +91,7 @@ export function NewReservationModal({
     setPhone(MOCK_FORM.phone);
     setPickupLocation(MOCK_FORM.pickupLocation);
     setDropoffLocation(MOCK_FORM.dropoffLocation);
+    setFlightNumber(MOCK_FORM.flightNumber);
     setStartLocal(toLocalInput(MOCK_FORM.date));
     setPrice(String(MOCK_FORM.price));
     setPassengers(String(MOCK_FORM.passengers));
@@ -110,6 +114,7 @@ export function NewReservationModal({
       Math.min(20, Number(childrenCount.trim()) || 0)
     );
     const baggageTrim = baggage.trim();
+    const flightNumberTrim = flightNumber.trim();
     const roster =
       driverName !== UNASSIGNED
         ? drivers.find((d) => d.name === driverName)
@@ -125,6 +130,7 @@ export function NewReservationModal({
           phone,
           pickupLocation,
           dropoffLocation,
+          flightNumber: flightNumberTrim,
           date,
           status,
           price: Number(price) || 0,
@@ -140,6 +146,7 @@ export function NewReservationModal({
           phone,
           pickupLocation,
           dropoffLocation,
+          flightNumber: flightNumberTrim,
           date,
           end: null,
           status,
@@ -208,6 +215,16 @@ export function NewReservationModal({
               className={inputClass}
               value={dropoffLocation}
               onChange={(e) => setDropoffLocation(e.target.value)}
+            />
+          </Field>
+          <Field label={t("modalNew.flightNumber")}>
+            <input
+              type="text"
+              maxLength={32}
+              className={inputClass}
+              value={flightNumber}
+              onChange={(e) => setFlightNumber(e.target.value)}
+              placeholder={t("modalNew.flightNumberPlaceholder")}
             />
           </Field>
           <Field label={t("modalNew.startLocal")}>

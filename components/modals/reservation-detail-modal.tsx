@@ -8,6 +8,7 @@ import {
   Baby,
   Luggage,
   Route,
+  Plane,
   Clock,
   Banknote,
   Car,
@@ -148,6 +149,17 @@ export function ReservationDetailModal({
                 >
                   {reservation.phone}
                 </a>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Plane className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+              <div>
+                <p className="text-xs text-slate-500">{t("modalDetail.flightNumber")}</p>
+                <p className="font-medium text-slate-900">
+                  {reservation.flightNumber.trim() !== ""
+                    ? reservation.flightNumber
+                    : t("modalDetail.notProvided")}
+                </p>
               </div>
             </div>
             <div className="flex gap-2">

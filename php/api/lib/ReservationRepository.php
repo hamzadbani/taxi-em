@@ -14,7 +14,8 @@ final class ReservationRepository
     {
         $stmt = $this->db->query(
             'SELECT r.id, r.client_name AS clientName, r.phone, r.pickup_location AS pickupLocation,
-                    r.dropoff_location AS dropoffLocation, r.`date`, r.end_at AS `end`, r.status,
+                    r.dropoff_location AS dropoffLocation, r.flight_number AS flightNumber,
+                    r.`date`, r.end_at AS `end`, r.status,
                     r.price, r.passengers, r.children_count AS childrenCount, r.baggage,
                     r.driver_name AS driverName, r.driver_id AS driverId,
                     d.phone AS driverPhone, d.name AS rosterDriverName
@@ -30,7 +31,8 @@ final class ReservationRepository
     {
         $stmt = $this->db->prepare(
             'SELECT r.id, r.client_name AS clientName, r.phone, r.pickup_location AS pickupLocation,
-                    r.dropoff_location AS dropoffLocation, r.`date`, r.end_at AS `end`, r.status,
+                    r.dropoff_location AS dropoffLocation, r.flight_number AS flightNumber,
+                    r.`date`, r.end_at AS `end`, r.status,
                     r.price, r.passengers, r.children_count AS childrenCount, r.baggage,
                     r.driver_name AS driverName, r.driver_id AS driverId,
                     d.phone AS driverPhone, d.name AS rosterDriverName
@@ -48,14 +50,15 @@ final class ReservationRepository
     {
         $stmt = $this->db->prepare(
             'INSERT INTO reservations
-            (client_name, phone, pickup_location, dropoff_location, `date`, end_at, status, price, passengers, children_count, baggage, driver_name, driver_id)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)'
+            (client_name, phone, pickup_location, dropoff_location, flight_number, `date`, end_at, status, price, passengers, children_count, baggage, driver_name, driver_id)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
         );
         $stmt->execute([
             $data['client_name'],
             $data['phone'],
             $data['pickup_location'],
             $data['dropoff_location'],
+            $data['flight_number'],
             $data['date'],
             $data['end_at'],
             $data['status'],
@@ -85,6 +88,7 @@ final class ReservationRepository
             'phone' => 'phone',
             'pickup_location' => 'pickup_location',
             'dropoff_location' => 'dropoff_location',
+            'flight_number' => 'flight_number',
             'date' => '`date`',
             'end_at' => 'end_at',
             'status' => 'status',

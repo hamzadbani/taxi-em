@@ -110,7 +110,7 @@ const Facture = () => {
     details: t('facture.defaultDetails'),
     quantity: 1,
     unitPrice: 0,
-    vatRate: 12,
+    vatRate: 10,
   })
 
   useEffect(() => {

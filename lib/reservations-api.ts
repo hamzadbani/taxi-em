@@ -7,6 +7,7 @@ type ReservationDto = {
   phone: string;
   pickupLocation: string;
   dropoffLocation: string;
+  flightNumber?: string;
   date: string;
   end: string | null;
   status: ReservationStatus;
@@ -35,6 +36,7 @@ export function mapDtoToReservation(r: ReservationDto): Reservation {
     phone: r.phone,
     pickupLocation: r.pickupLocation,
     dropoffLocation: r.dropoffLocation,
+    flightNumber: typeof r.flightNumber === "string" ? r.flightNumber : "",
     date: r.date,
     end:
       r.end != null && String(r.end).trim() !== ""
@@ -91,6 +93,7 @@ export async function createReservationApi(
     phone: body.phone,
     pickupLocation: body.pickupLocation,
     dropoffLocation: body.dropoffLocation,
+    flightNumber: body.flightNumber,
     date: body.date,
     status: body.status,
     price: body.price,
@@ -120,6 +123,7 @@ export async function updateReservationApi(
   if (patch.pickupLocation !== undefined) json.pickupLocation = patch.pickupLocation;
   if (patch.dropoffLocation !== undefined)
     json.dropoffLocation = patch.dropoffLocation;
+  if (patch.flightNumber !== undefined) json.flightNumber = patch.flightNumber;
   if (patch.date !== undefined) json.date = patch.date;
   if (patch.end !== undefined) json.end = patch.end;
   if (patch.status !== undefined) json.status = patch.status;

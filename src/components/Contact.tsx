@@ -15,8 +15,9 @@ const Contact = () => {
         phone: '',
         serviceType: '',
         flightNumber: '',
-        dateDepart: '',
+        dateCourse: '',
         dateArriver: '',
+        adultsCount: '1',
         childrenCount: '',
         baggage: '',
         message: '',
@@ -79,9 +80,10 @@ const Contact = () => {
             .replace('{phone}', formData.phone || 'N/A')
             .replace('{service}', formData.serviceType)
             .replace('{flightNumber}', formData.flightNumber || 'N/A')
-            .replace('{dateDepart}', formData.dateDepart || 'N/A')
+            .replace('{dateCourse}', formData.dateCourse || 'N/A')
             .replace('{dateArriver}', formData.dateArriver || 'N/A')
             .replace('{email}', formData.email || 'N/A')
+            .replace('{adultsCount}', formData.adultsCount.trim() || '1')
             .replace('{childrenCount}', formData.childrenCount.trim() || '0')
             .replace('{baggage}', formData.baggage.trim() || 'N/A')
             .replace('{message}', formData.message.trim() || 'N/A');
@@ -93,14 +95,19 @@ const Contact = () => {
             0,
             Math.min(20, Number(formData.childrenCount.trim()) || 0)
         );
+        const adultsParsed = Math.max(
+            1,
+            Math.min(50, Number(formData.adultsCount.trim()) || 1)
+        );
         const mailPayload = {
             name: formData.name.trim(),
             email: formData.email.trim(),
             phone: formData.phone.trim(),
             serviceType: formData.serviceType.trim(),
             flightNumber: formData.flightNumber.trim(),
-            dateDepart: formData.dateDepart.trim(),
+            dateCourse: formData.dateCourse.trim(),
             dateArriver: formData.dateArriver.trim(),
+            adultsCount: adultsParsed,
             childrenCount: childrenParsed,
             baggage: formData.baggage.trim(),
             message: formData.message.trim(),
@@ -133,7 +140,7 @@ const Contact = () => {
                     alert('Le message a été envoyé par email, mais l\'ouverture de WhatsApp a été bloquée par votre navigateur. Veuillez autoriser les pop-ups pour ce site.');
                 }
 
-                setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateDepart: '', dateArriver: '', childrenCount: '', baggage: '', message: '' });
+                setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateCourse: '', dateArriver: '', adultsCount: '1', childrenCount: '', baggage: '', message: '' });
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
                 console.error('PHP returned success: false', result.message);
@@ -262,24 +269,24 @@ const Contact = () => {
                                 />
                             </div>
 
-                            {/* Date départ */}
+                            {/* Date course */}
                             <div className="form-group">
-                                <label htmlFor="dateDepart">{t('contact.form.dateDepart')}</label>
+                                <label htmlFor="dateCourse">{t('contact.form.dateCourse')}</label>
                                 <input
                                     type="date"
-                                    id="dateDepart"
-                                    name="dateDepart"
-                                    value={formData.dateDepart}
+                                    id="dateCourse"
+                                    name="dateCourse"
+                                    value={formData.dateCourse}
                                     onChange={handleChange}
                                     disabled={status === 'submitting'}
                                 />
                             </div>
 
-                            {/* Date arrivée */}
+                            {/* Heure d'arrivée */}
                             <div className="form-group">
                                 <label htmlFor="dateArriver">{t('contact.form.dateArriver')}</label>
                                 <input
-                                    type="date"
+                                    type="time"
                                     id="dateArriver"
                                     name="dateArriver"
                                     value={formData.dateArriver}
@@ -304,6 +311,21 @@ const Contact = () => {
                                     <option value="Service Taxi">{t('contact.form.serviceOptions.taxi')}</option>
                                     <option value="Transport Touristique">{t('contact.form.serviceOptions.tourist')}</option>
                                 </select>
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="adultsCount">{t('contact.form.adultsCount')}</label>
+                                <input
+                                    type="number"
+                                    id="adultsCount"
+                                    name="adultsCount"
+                                    min={1}
+                                    max={50}
+                                    value={formData.adultsCount}
+                                    onChange={handleChange}
+                                    placeholder="1"
+                                    disabled={status === 'submitting'}
+                                />
                             </div>
 
                             <div className="form-group">

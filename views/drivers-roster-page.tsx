@@ -14,6 +14,8 @@ import { cn } from "@/lib/cn";
 const inputClass =
   "mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200";
 
+const PAGE_SIZE = 10;
+
 export function DriversRosterPage() {
   const { t, tParams } = useDashboardT();
   const {
@@ -27,6 +29,25 @@ export function DriversRosterPage() {
     removeDriver,
   } = useDrivers();
   const [modal, setModal] = useState<"add" | Driver | null>(null);
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(1);
+
+  const query = q.trim().toLowerCase();
+  const filtered =
+    query === ""
+      ? drivers
+      : drivers.filter((d) => {
+          const hay = [d.name, d.phone, d.vehicle, d.notes]
+            .filter(Boolean)
+            .join(" · ")
+            .toLowerCase();
+          return hay.includes(query);
+        });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const start = (safePage - 1) * PAGE_SIZE;
+  const rows = filtered.slice(start, start + PAGE_SIZE);
 
   return (
     <DashboardShell title={t("drivers.title")} subtitle={t("drivers.subtitle")}>
@@ -39,19 +60,53 @@ export function DriversRosterPage() {
         <p className="text-sm text-slate-500">{t("drivers.loading")}</p>
       ) : null}
 
-      <div className="mb-4 flex justify-end">
-        <button
-          type="button"
-          onClick={() => setModal("add")}
-          className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
-        >
-          <Plus className="h-4 w-4" aria-hidden />
-          {t("drivers.addDriver")}
-        </button>
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <label className="block w-full sm:max-w-md">
+          <span className="text-sm font-medium text-slate-700">
+            {t("drivers.searchLabel")}
+          </span>
+          <input
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setPage(1);
+            }}
+            className={inputClass}
+            placeholder={t("drivers.searchPlaceholder")}
+          />
+        </label>
+        <div className="flex gap-2">
+          {q.trim() !== "" ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQ("");
+                setPage(1);
+              }}
+              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
+            >
+              {t("drivers.searchClear")}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setModal("add")}
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+          >
+            <Plus className="h-4 w-4" aria-hidden />
+            {t("drivers.addDriver")}
+          </button>
+        </div>
       </div>
 
+      {rows.length === 0 ? (
+        <p className="mb-4 rounded-lg border border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500 shadow-sm">
+          {q.trim() !== "" ? t("drivers.emptySearch") : t("drivers.empty")}
+        </p>
+      ) : null}
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {drivers.map((d) => (
+        {rows.map((d) => (
           <article
             key={d.id}
             className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -104,6 +159,32 @@ export function DriversRosterPage() {
           </article>
         ))}
       </div>
+
+      {filtered.length > 0 ? (
+        <div className="mt-4 flex flex-col gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-slate-600">
+            {tParams("drivers.paginationLabel", { page: safePage, pages: totalPages })}
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {t("drivers.paginationPrev")}
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {t("drivers.paginationNext")}
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       {modal ? (
         <DriverFormModal

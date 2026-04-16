@@ -79,10 +79,10 @@ function taxi_substr_utf8(string $s, int $maxLen): string
 }
 
 /** Y-m-d H:i:s for start (default tomorrow 08:00 if no / invalid date). */
-function taxi_contact_reservation_start(string $dateDepart, string $dateArriver): string
+function taxi_contact_reservation_start(string $dateCourse): string
 {
     $fallback = date('Y-m-d', strtotime('+1 day')) . ' 08:00:00';
-    $d = trim($dateDepart) !== '' ? trim($dateDepart) : trim($dateArriver);
+    $d = trim($dateCourse);
     if ($d === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) {
         return $fallback;
     }
@@ -101,6 +101,7 @@ function taxi_insert_contact_reservation(
     string $pickup,
     string $dropoff,
     string $startSql,
+    int $passengers,
     int $childrenCount,
     string $baggage
 ): array {
@@ -124,7 +125,7 @@ function taxi_insert_contact_reservation(
         $endSql,
         'planned',
         '0.00',
-        1,
+        $passengers,
         $childrenCount,
         $baggage,
         'Non assigné',
@@ -161,9 +162,16 @@ $email = isset($data['email']) ? filter_var((string) $data['email'], FILTER_SANI
 $phone = isset($data['phone']) ? htmlspecialchars(strip_tags((string) $data['phone'])) : '';
 $serviceType = isset($data['serviceType']) ? htmlspecialchars(strip_tags((string) $data['serviceType'])) : '';
 $flightNumber = isset($data['flightNumber']) ? htmlspecialchars(strip_tags((string) $data['flightNumber'])) : '';
-$dateDepart = isset($data['dateDepart']) ? htmlspecialchars(strip_tags((string) $data['dateDepart'])) : '';
+$dateCourse = isset($data['dateCourse'])
+    ? htmlspecialchars(strip_tags((string) $data['dateCourse']))
+    : (isset($data['dateDepart']) ? htmlspecialchars(strip_tags((string) $data['dateDepart'])) : '');
 $dateArriver = isset($data['dateArriver']) ? htmlspecialchars(strip_tags((string) $data['dateArriver'])) : '';
+$dateArriver = preg_match('/^\d{2}:\d{2}$/', trim($dateArriver)) ? trim($dateArriver) : '';
 $messagePlain = isset($data['message']) ? trim(strip_tags((string) $data['message'])) : '';
+$adultsCount = 1;
+if (isset($data['adultsCount']) && $data['adultsCount'] !== '' && is_numeric($data['adultsCount'])) {
+    $adultsCount = max(1, min(50, (int) $data['adultsCount']));
+}
 $childrenCount = 0;
 if (isset($data['childrenCount']) && $data['childrenCount'] !== '' && is_numeric($data['childrenCount'])) {
     $childrenCount = max(0, min(20, (int) $data['childrenCount']));
@@ -192,8 +200,8 @@ if ($serviceType !== '') {
 if ($flightNumber !== '') {
     $pickupParts[] = 'Vol ' . $flightNumber;
 }
-if ($dateDepart !== '') {
-    $pickupParts[] = 'Départ ' . $dateDepart;
+if ($dateCourse !== '') {
+    $pickupParts[] = 'Course ' . $dateCourse;
 }
 $pickup = implode(' · ', $pickupParts);
 if ($pickup === '') {
@@ -214,7 +222,7 @@ if ($dropoff === '') {
 }
 $dropoff = taxi_substr_utf8($dropoff, 500);
 
-$startSql = taxi_contact_reservation_start($dateDepart, $dateArriver);
+$startSql = taxi_contact_reservation_start($dateCourse);
 
 $reservationId = null;
 $skipReservationDb = getenv('CONTACT_SKIP_RESERVATION_DB') === '1';
@@ -239,6 +247,7 @@ if ($pdo instanceof PDO) {
             $pickup,
             $dropoff,
             $startSql,
+            $adultsCount,
             $childrenCount,
             $baggage
         );
@@ -274,11 +283,14 @@ if ($serviceType) {
 if ($flightNumber) {
     $emailBody .= "Numéro de vol: $flightNumber\n";
 }
-if ($dateDepart) {
-    $emailBody .= "Date départ: $dateDepart\n";
+if ($dateCourse) {
+    $emailBody .= "Date course: $dateCourse\n";
 }
 if ($dateArriver) {
-    $emailBody .= "Date arrivée: $dateArriver\n";
+    $emailBody .= "Heure d'arrivée: $dateArriver\n";
+}
+if ($adultsCount) {
+    $emailBody .= "Adultes: $adultsCount\n";
 }
 if ($childrenCount > 0) {
     $emailBody .= "Nombre d'enfants: $childrenCount\n";

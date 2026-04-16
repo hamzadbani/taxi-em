@@ -88,6 +88,13 @@ final class Schema
                    FOREIGN KEY (`driver_id`) REFERENCES `drivers` (`id`) ON DELETE SET NULL'
             );
         }
+
+        $stmt->execute([$db, 'reservations', 'flight_number']);
+        if ((int) $stmt->fetchColumn() === 0) {
+            $pdo->exec(
+                'ALTER TABLE `reservations` ADD COLUMN `flight_number` VARCHAR(32) NOT NULL DEFAULT \'\' AFTER `dropoff_location`'
+            );
+        }
     }
 
     /**

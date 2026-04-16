@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { NewReservationModal } from "@/components/modals/new-reservation-modal";
@@ -14,19 +14,80 @@ import { stashReservationFacturePrefill } from "@/lib/facture-prefill-from-reser
 import { useDashboardT } from "@/lib/use-dashboard-translation";
 import { Pencil, Trash2, Eye, FileText, ScrollText } from "lucide-react";
 
+const PAGE_SIZE = 10;
+
 export function ReservationsListPage() {
-  const { t } = useDashboardT();
+  const { t, tParams } = useDashboardT();
   const { reservations, statusFilter, removeReservation } = useDashboard();
   const [detailId, setDetailId] = useState<string | null>(null);
   const [editRow, setEditRow] = useState<Reservation | null>(null);
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(1);
 
-  const rows =
+  const baseRows =
     statusFilter === "all"
       ? reservations
       : reservations.filter((r) => r.status === statusFilter);
 
+  const query = q.trim().toLowerCase();
+  const rows =
+    query === ""
+      ? baseRows
+      : baseRows.filter((r) => {
+          const hay = [
+            r.clientName,
+            r.phone,
+            r.pickupLocation,
+            r.dropoffLocation,
+            r.driverName,
+            r.flightNumber,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+            .toLowerCase();
+          return hay.includes(query);
+        });
+
+  const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const start = (safePage - 1) * PAGE_SIZE;
+  const pageRows = rows.slice(start, start + PAGE_SIZE);
+
+  useEffect(() => {
+    setPage(1);
+  }, [statusFilter]);
+
   return (
     <DashboardShell title={t("reservations.title")} subtitle={t("reservations.subtitle")}>
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <label className="block w-full sm:max-w-md">
+          <span className="text-sm font-medium text-slate-700">
+            {t("reservations.searchLabel")}
+          </span>
+          <input
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setPage(1);
+            }}
+            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
+            placeholder={t("reservations.searchPlaceholder")}
+          />
+        </label>
+        {q.trim() !== "" ? (
+          <button
+            type="button"
+            onClick={() => {
+              setQ("");
+              setPage(1);
+            }}
+            className="inline-flex w-fit items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
+          >
+            {t("reservations.searchClear")}
+          </button>
+        ) : null}
+      </div>
+
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
@@ -42,7 +103,7 @@ export function ReservationsListPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {rows.map((r) => (
+              {pageRows.map((r) => (
                 <Row
                   key={r.id}
                   r={r}
@@ -65,8 +126,36 @@ export function ReservationsListPage() {
         </div>
         {rows.length === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-slate-500">
-            {t("reservations.empty")}
+            {q.trim() !== "" ? t("reservations.emptySearch") : t("reservations.empty")}
           </p>
+        ) : null}
+        {rows.length > 0 ? (
+          <div className="flex flex-col gap-2 border-t border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate-600">
+              {tParams("reservations.paginationLabel", {
+                page: safePage,
+                pages: totalPages,
+              })}
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {t("reservations.paginationPrev")}
+              </button>
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {t("reservations.paginationNext")}
+              </button>
+            </div>
+          </div>
         ) : null}
       </div>
 

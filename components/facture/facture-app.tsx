@@ -108,7 +108,7 @@ export function FactureApp() {
     details: factureT("facture.defaultDetails"),
     quantity: 1,
     unitPrice: 0,
-    vatRate: 12,
+    vatRate: 10,
   }));
 
   useEffect(() => {
@@ -145,7 +145,7 @@ export function FactureApp() {
         baggage: (typeof p.baggage === "string" ? p.baggage : "").slice(0, 255),
         quantity: Math.max(1, p.quantity || 1),
         unitPrice: Number.isFinite(p.unitPrice) ? p.unitPrice : 0,
-        vatRate: Math.min(100, Math.max(0, p.vatRate ?? 12)),
+        vatRate: Math.min(100, Math.max(0, p.vatRate ?? 10)),
         issueDate: getTodayDate(),
         invoiceNumber: createDocumentNumber(kind),
       }));

@@ -31,7 +31,7 @@ function pad2(n: number) {
 }
 
 export function buildFacturePrefillFromReservation(r: Reservation): FacturePrefillPayload {
-  const vatRate = 12;
+  const vatRate = 10;
   const quantity = 1;
   const unitPrice =
     r.price > 0

@@ -39,6 +39,7 @@ CREATE TABLE `reservations` (
   `phone` VARCHAR(64) NOT NULL,
   `pickup_location` VARCHAR(500) NOT NULL,
   `dropoff_location` VARCHAR(500) NOT NULL,
+  `flight_number` VARCHAR(32) NOT NULL DEFAULT '',
   `date` DATETIME(3) NOT NULL COMMENT 'start',
   `end_at` DATETIME(3) NULL DEFAULT NULL COMMENT 'end',
   `status` ENUM('planned','confirmed','cancelled') NOT NULL DEFAULT 'planned',

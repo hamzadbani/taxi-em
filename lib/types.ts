@@ -9,6 +9,8 @@ export type Reservation = {
   phone: string;
   pickupLocation: string;
   dropoffLocation: string;
+  /** Optional flight number (e.g. "AF1234"). Empty string when not provided. */
+  flightNumber: string;
   /** ISO start */
   date: string;
   /** ISO end, or null when not set */

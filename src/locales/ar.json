@@ -224,8 +224,9 @@
       "phonePlaceholder": "+212 6XX XX XX XX",
       "flightNumber": "رقم الرحلة",
       "flightNumberPlaceholder": "مثال: AF1234",
-      "dateDepart": "تاريخ المغادرة",
-      "dateArriver": "تاريخ الوصول",
+      "dateCourse": "تاريخ الرحلة",
+      "dateArriver": "وقت الوصول",
+      "adultsCount": "عدد الأشخاص (البالغين)",
       "service": "نوع الخدمة",
       "servicePlaceholder": "اختر خدمة",
       "serviceOptions": {
@@ -243,7 +244,7 @@
       "sending": "جاري الإرسال...",
       "success": "تم إرسال الرسالة بنجاح!",
       "error": "خطأ في الإرسال. يرجى المحاولة مرة أخرى.",
-      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ المغادرة*: {dateDepart}\n*تاريخ الوصول*: {dateArriver}\n*البريد الإلكتروني*: {email}\n*الأطفال*: {childrenCount}\n*الأمتعة*: {baggage}\n*الرسالة*: {message}"
+      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ الرحلة*: {dateCourse}\n*وقت الوصول*: {dateArriver}\n*البالغون*: {adultsCount}\n*الأطفال*: {childrenCount}\n*الأمتعة*: {baggage}\n*الرسالة*: {message}"
     },
     "info": {
       "phone": {
