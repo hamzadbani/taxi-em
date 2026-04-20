@@ -23,7 +23,12 @@ import {
   sortReservationsByDateAsc,
   updateReservationApi,
 } from "@/lib/reservations-api";
-import type { Driver, Reservation, StatusFilter } from "@/lib/types";
+import type {
+  Driver,
+  Reservation,
+  ReservationArchiveFilter,
+  StatusFilter,
+} from "@/lib/types";
 
 type DashboardContextValue = {
   reservations: Reservation[];
@@ -31,6 +36,8 @@ type DashboardContextValue = {
   reservationsError: string | null;
   statusFilter: StatusFilter;
   setStatusFilter: (f: StatusFilter) => void;
+  archiveFilter: ReservationArchiveFilter;
+  setArchiveFilter: (f: ReservationArchiveFilter) => void;
   rangeLabel: string;
   setRangeLabel: (label: string) => void;
   pendingGoto: Date | null;
@@ -55,6 +62,8 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     null
   );
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [archiveFilter, setArchiveFilter] =
+    useState<ReservationArchiveFilter>("active");
   const [rangeLabel, setRangeLabel] = useState("");
   const [pendingGoto, setPendingGoto] = useState<Date | null>(null);
   const [drivers, setDrivers] = useState<Driver[]>([]);
@@ -192,6 +201,8 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       reservationsError,
       statusFilter,
       setStatusFilter,
+      archiveFilter,
+      setArchiveFilter,
       rangeLabel,
       setRangeLabel,
       pendingGoto,
@@ -210,6 +221,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       reservationsLoaded,
       reservationsError,
       statusFilter,
+      archiveFilter,
       rangeLabel,
       pendingGoto,
       requestGotoDate,

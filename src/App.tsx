@@ -8,11 +8,11 @@ import SEO from './components/SEO'
 import LazyWhenVisible from './components/LazyWhenVisible'
 import { SectionErrorBoundary } from './components/SectionErrorBoundary'
 import { scrollToHashHref } from './lib/scroll-in-root'
+import { WhatsAppFloating } from './components/WhatsAppFloating'
 import './App.css'
 
 // Lazy load non-LCP UI to shrink main bundle
 const ScrollProgress = lazy(() => import('./components/ScrollProgress'))
-const WelcomeAssistant = lazy(() => import('./components/WelcomeAssistant'))
 
 // Below-the-fold: load only when section is near viewport to improve "All Scripts Complete" time
 const About = lazy(() => import('./components/About'))
@@ -76,7 +76,6 @@ function App() {
         <SectionErrorBoundary>
           <Suspense fallback={null}>
             <ScrollProgress />
-            <WelcomeAssistant />
           </Suspense>
         </SectionErrorBoundary>
         <SectionErrorBoundary>
@@ -103,6 +102,7 @@ function App() {
         </SectionErrorBoundary>
         <LazyWhenVisible component={Footer} minHeight={400} />
         <StickyBookCTA />
+        <WhatsAppFloating />
         <PwaInstallPrompt />
       </div>
     </>

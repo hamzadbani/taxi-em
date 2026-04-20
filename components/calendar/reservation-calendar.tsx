@@ -13,6 +13,7 @@ import type {
 import { useDashboard } from "@/components/providers/dashboard-provider";
 import { useDashboardLanguage } from "@/components/providers/dashboard-language-provider";
 import { reservationsToEvents } from "@/lib/calendar-map";
+import { filterReservationsByArchive } from "@/lib/reservation-archive";
 import { calendarConfigForDashboardLang, formatCalendarRangeLabel } from "@/lib/calendar-i18n";
 import { ReservationDetailModal } from "@/components/modals/reservation-detail-modal";
 import { resolveDashboardErrorMessage } from "@/lib/dashboard-error-message";
@@ -31,6 +32,7 @@ export function ReservationCalendar() {
     reservationsLoaded,
     reservationsError,
     statusFilter,
+    archiveFilter,
     setRangeLabel,
     updateReservation,
     registerCalendarApi,
@@ -94,7 +96,11 @@ export function ReservationCalendar() {
     clearPendingGoto();
   }, [pendingGoto, clearPendingGoto]);
 
-  const events = reservationsToEvents(reservations, statusFilter);
+  const visibleReservations = useMemo(
+    () => filterReservationsByArchive(reservations, archiveFilter),
+    [reservations, archiveFilter]
+  );
+  const events = reservationsToEvents(visibleReservations, statusFilter);
   const { fcLocale, intlLocale, rtl } = calendarConfigForDashboardLang(language);
 
   const handleDatesSet = (arg: DatesSetArg) => {

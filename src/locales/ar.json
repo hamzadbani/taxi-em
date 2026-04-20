@@ -219,6 +219,10 @@
       "emailPlaceholder": "mohammed@example.com",
       "phone": "رقم الهاتف",
       "phonePlaceholder": "+212 6XX XX XX XX",
+      "pickup": "نقطة الانطلاق",
+      "pickupPlaceholder": "مثال: مطار الرباط-سلا (RBA)",
+      "dropoff": "الوجهة",
+      "dropoffPlaceholder": "مثال: الرباط أكدال",
       "flightNumber": "رقم الرحلة",
       "flightNumberPlaceholder": "مثال: AF1234",
       "dateCourse": "تاريخ الرحلة",
@@ -241,7 +245,7 @@
       "sending": "جاري الإرسال...",
       "success": "تم إرسال الرسالة بنجاح!",
       "error": "خطأ في الإرسال. يرجى المحاولة مرة أخرى.",
-      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*رقم الرحلة*: {flightNumber}\n*تاريخ الرحلة*: {dateCourse}\n*وقت الوصول*: {dateArriver}\n*البالغون*: {adultsCount}\n*الأطفال*: {childrenCount}\n*الأمتعة*: {baggage}\n*الرسالة*: {message}"
+      "whatsappMessage": "مرحباً EM Taxi،\nأنا أطلب خدمة:\n*الاسم*: {name}\n*الهاتف*: {phone}\n*الخدمة*: {service}\n*نقطة الانطلاق*: {pickup}\n*الوجهة*: {dropoff}\n*رقم الرحلة*: {flightNumber}\n*تاريخ الرحلة*: {dateCourse}\n*وقت الوصول*: {dateArriver}\n*البالغون*: {adultsCount}\n*الأطفال*: {childrenCount}\n*الأمتعة*: {baggage}\n*الرسالة*: {message}"
     },
     "info": {
       "phone": {

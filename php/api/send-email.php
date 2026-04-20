@@ -67,6 +67,12 @@ function taxi_ensure_reservation_extra_columns(PDO $pdo): void
             'ALTER TABLE `reservations` ADD COLUMN `baggage` VARCHAR(255) NOT NULL DEFAULT \'\' AFTER `children_count`'
         );
     }
+    $stmt->execute([$db, 'reservations', 'flight_number']);
+    if ((int) $stmt->fetchColumn() === 0) {
+        $pdo->exec(
+            'ALTER TABLE `reservations` ADD COLUMN `flight_number` VARCHAR(32) NOT NULL DEFAULT \'\' AFTER `dropoff_location`'
+        );
+    }
 }
 
 function taxi_substr_utf8(string $s, int $maxLen): string
@@ -100,6 +106,7 @@ function taxi_insert_contact_reservation(
     string $phone,
     string $pickup,
     string $dropoff,
+    string $flightNumber,
     string $startSql,
     int $passengers,
     int $childrenCount,
@@ -113,14 +120,15 @@ function taxi_insert_contact_reservation(
     $endSql = date('Y-m-d H:i:s', $endTs);
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
-        (client_name, phone, pickup_location, dropoff_location, `date`, end_at, status, price, passengers, children_count, baggage, driver_name)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
+        (client_name, phone, pickup_location, dropoff_location, flight_number, `date`, end_at, status, price, passengers, children_count, baggage, driver_name)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)'
     );
     $stmt->execute([
         $clientName,
         $phone,
         $pickup,
         $dropoff,
+        $flightNumber,
         $startSql,
         $endSql,
         'planned',
@@ -161,7 +169,15 @@ $clientName = taxi_substr_utf8($namePlain, 190);
 $email = isset($data['email']) ? filter_var((string) $data['email'], FILTER_SANITIZE_EMAIL) : '';
 $phone = isset($data['phone']) ? htmlspecialchars(strip_tags((string) $data['phone'])) : '';
 $serviceType = isset($data['serviceType']) ? htmlspecialchars(strip_tags((string) $data['serviceType'])) : '';
-$flightNumber = isset($data['flightNumber']) ? htmlspecialchars(strip_tags((string) $data['flightNumber'])) : '';
+$pickupLocationRaw = isset($data['pickupLocation']) ? trim((string) $data['pickupLocation']) : '';
+$dropoffLocationRaw = isset($data['dropoffLocation']) ? trim((string) $data['dropoffLocation']) : '';
+$flightRaw = '';
+if (isset($data['flightNumber']) && is_string($data['flightNumber'])) {
+    $flightRaw = trim($data['flightNumber']);
+} elseif (isset($data['flight_number']) && is_string($data['flight_number'])) {
+    $flightRaw = trim($data['flight_number']);
+}
+$flightNumberDb = taxi_substr_utf8(trim(strip_tags($flightRaw)), 32);
 $dateCourse = isset($data['dateCourse'])
     ? htmlspecialchars(strip_tags((string) $data['dateCourse']))
     : (isset($data['dateDepart']) ? htmlspecialchars(strip_tags((string) $data['dateDepart'])) : '');
@@ -193,17 +209,21 @@ if ($phoneDb === '') {
 }
 $phoneDb = taxi_substr_utf8($phoneDb, 64);
 
+$pickupLocation = taxi_substr_utf8(trim(strip_tags($pickupLocationRaw)), 500);
+$dropoffLocation = taxi_substr_utf8(trim(strip_tags($dropoffLocationRaw)), 500);
+
 $pickupParts = [];
 if ($serviceType !== '') {
     $pickupParts[] = $serviceType;
 }
-if ($flightNumber !== '') {
-    $pickupParts[] = 'Vol ' . $flightNumber;
+if ($flightNumberDb !== '') {
+    $pickupParts[] = 'Vol ' . $flightNumberDb;
 }
 if ($dateCourse !== '') {
     $pickupParts[] = 'Course ' . $dateCourse;
 }
-$pickup = implode(' · ', $pickupParts);
+$pickupMeta = implode(' · ', $pickupParts);
+$pickup = $pickupLocation !== '' ? $pickupLocation : $pickupMeta;
 if ($pickup === '') {
     $pickup = 'Demande via formulaire site';
 }
@@ -216,7 +236,8 @@ if ($dateArriver !== '') {
 if ($messagePlain !== '') {
     $dropParts[] = taxi_substr_utf8($messagePlain, 280);
 }
-$dropoff = implode(' · ', $dropParts);
+$dropMeta = implode(' · ', $dropParts);
+$dropoff = $dropoffLocation !== '' ? $dropoffLocation : $dropMeta;
 if ($dropoff === '') {
     $dropoff = 'À confirmer avec le client';
 }
@@ -246,6 +267,7 @@ if ($pdo instanceof PDO) {
             $phoneDb,
             $pickup,
             $dropoff,
+            $flightNumberDb,
             $startSql,
             $adultsCount,
             $childrenCount,
@@ -280,8 +302,14 @@ if ($phone) {
 if ($serviceType) {
     $emailBody .= "Type de service: $serviceType\n";
 }
-if ($flightNumber) {
-    $emailBody .= "Numéro de vol: $flightNumber\n";
+if ($pickupLocation !== '') {
+    $emailBody .= "Prise en charge: $pickupLocation\n";
+}
+if ($dropoffLocation !== '') {
+    $emailBody .= "Destination: $dropoffLocation\n";
+}
+if ($flightNumberDb !== '') {
+    $emailBody .= 'Numéro de vol: ' . $flightNumberDb . "\n";
 }
 if ($dateCourse) {
     $emailBody .= "Date course: $dateCourse\n";
@@ -323,11 +351,12 @@ if ($success) {
                 'phone' => $phoneDb,
                 'pickupLocation' => $pickup,
                 'dropoffLocation' => $dropoff,
+                'flightNumber' => $flightNumberDb,
                 'date' => $startSql,
                 'end' => $endSql,
                 'status' => 'planned',
                 'price' => 0.0,
-                'passengers' => 1,
+                'passengers' => $adultsCount,
                 'childrenCount' => $childrenCount,
                 'baggage' => $baggage !== '' ? strip_tags($baggage) : '',
                 'driverName' => 'Non assigné',

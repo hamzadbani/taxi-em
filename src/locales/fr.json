@@ -219,6 +219,10 @@
       "emailPlaceholder": "jeandupont@exemple.com",
       "phone": "Numéro de Téléphone",
       "phonePlaceholder": "+212 6XX XX XX XX",
+      "pickup": "Prise en charge",
+      "pickupPlaceholder": "Ex. Aéroport Rabat-Salé (RBA)",
+      "dropoff": "Destination",
+      "dropoffPlaceholder": "Ex. Rabat Agdal",
       "flightNumber": "Numéro de Vol",
       "flightNumberPlaceholder": "ex: AF1234",
       "dateCourse": "Date de course",
@@ -241,7 +245,7 @@
       "sending": "Envoi en cours...",
       "success": "Message envoyé avec succès !",
       "error": "Erreur lors de l'envoi. Veuillez réessayer.",
-      "whatsappMessage": "Bonjour EM Taxi,\nJe demande un service :\n*Nom*: {name}\n*Téléphone*: {phone}\n*Service*: {service}\n*Numéro de vol*: {flightNumber}\n*Date de course*: {dateCourse}\n*Heure d'arrivée*: {dateArriver}\n*Adultes*: {adultsCount}\n*Enfants*: {childrenCount}\n*Bagages*: {baggage}\n*Message*: {message}"
+      "whatsappMessage": "Bonjour EM Taxi,\nJe demande un service :\n*Nom*: {name}\n*Téléphone*: {phone}\n*Service*: {service}\n*Prise en charge*: {pickup}\n*Destination*: {dropoff}\n*Numéro de vol*: {flightNumber}\n*Date de course*: {dateCourse}\n*Heure d'arrivée*: {dateArriver}\n*Adultes*: {adultsCount}\n*Enfants*: {childrenCount}\n*Bagages*: {baggage}\n*Message*: {message}"
     },
     "info": {
       "phone": {
