@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useMemo } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { onInPageHashClick } from '../lib/scroll-in-root';
 import './Hero.css';
@@ -6,18 +6,12 @@ import './Hero.css';
 import heroVideoUrl from '../assets/car.webm';
 
 const PHONE_TEL = 'tel:+212762728706';
-const WHATSAPP_NUMBER = '212762728706';
 
 const Hero = () => {
     const { t } = useLanguage();
     const [isLoaded, setIsLoaded] = useState(false);
     const [videoReady, setVideoReady] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
-
-    const whatsappHref = useMemo(() => {
-        const text = encodeURIComponent(t('hero.whatsappMessage'));
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-    }, [t]);
 
     useEffect(() => {
         const t1 = setTimeout(() => setIsLoaded(true), 100);
@@ -104,15 +98,6 @@ const Hero = () => {
                     <div className="hero-cta">
                         <a href="#contact" onClick={onInPageHashClick} className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi`}>
                             {t('hero.cta')}
-                        </a>
-                        <a
-                            href={whatsappHref}
-                            className="btn-whatsapp"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${t('hero.ctaWhatsapp')} — EM Taxi Rabat-Salé`}
-                        >
-                            {t('hero.ctaWhatsapp')}
                         </a>
                         <a href={PHONE_TEL} className="btn-call" aria-label={`${t('hero.ctaCall')} +212 7 62 72 87 06`}>
                             {t('hero.ctaCall')}

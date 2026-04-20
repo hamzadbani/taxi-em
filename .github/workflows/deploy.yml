@@ -1,3 +1,4 @@
+# Production deploy (FTP, dashboard, API) — main only. Branch builds: `.github/workflows/ci.yml`.
 name: Deploy to Hostinger
 
 on:
