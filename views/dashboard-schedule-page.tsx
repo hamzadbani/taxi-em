@@ -1,27 +1,34 @@
 "use client";
 
+import { useMemo } from "react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { DynamicReservationCalendar } from "@/components/calendar/calendar-dynamic";
 import { useDashboard } from "@/components/providers/dashboard-provider";
+import { filterReservationsByArchive } from "@/lib/reservation-archive";
 import { useDashboardT } from "@/lib/use-dashboard-translation";
 
 export function DashboardSchedulePage() {
   const { t, tParams } = useDashboardT();
-  const { reservations, drivers } = useDashboard();
+  const { reservations, drivers, archiveFilter } = useDashboard();
 
-  const total = reservations.length;
-  const confirmed = reservations.filter((r) => r.status === "confirmed").length;
-  const planned = reservations.filter((r) => r.status === "planned").length;
-  const cancelled = reservations.filter((r) => r.status === "cancelled").length;
+  const visible = useMemo(
+    () => filterReservationsByArchive(reservations, archiveFilter),
+    [reservations, archiveFilter]
+  );
+
+  const total = visible.length;
+  const confirmed = visible.filter((r) => r.status === "confirmed").length;
+  const planned = visible.filter((r) => r.status === "planned").length;
+  const cancelled = visible.filter((r) => r.status === "cancelled").length;
 
   const todayKey = new Date().toISOString().slice(0, 10);
-  const todayCount = reservations.filter((r) => String(r.date).slice(0, 10) === todayKey)
+  const todayCount = visible.filter((r) => String(r.date).slice(0, 10) === todayKey)
     .length;
 
   const driverCount = drivers.length;
   const topDrivers = (() => {
     const counts = new Map<string, number>();
-    for (const r of reservations) {
+    for (const r of visible) {
       const name = (r.driverName ?? "").trim() || t("stats.unassigned");
       counts.set(name, (counts.get(name) ?? 0) + 1);
     }

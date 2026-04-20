@@ -5,7 +5,11 @@ import { usePathname } from "next/navigation";
 import { Filter, Languages, Menu, Plus } from "lucide-react";
 import { useDashboardLanguage } from "@/components/providers/dashboard-language-provider";
 import { useDashboard } from "@/components/providers/dashboard-provider";
-import type { DashboardLanguage, StatusFilter } from "@/lib/types";
+import type {
+  DashboardLanguage,
+  ReservationArchiveFilter,
+  StatusFilter,
+} from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { useDashboardT } from "@/lib/use-dashboard-translation";
 
@@ -49,8 +53,19 @@ export function TopNavbar({
     rangeLabel,
     statusFilter,
     setStatusFilter,
+    archiveFilter,
+    setArchiveFilter,
     requestGotoDate,
   } = useDashboard();
+  const archiveOptions = useMemo(
+    () =>
+      [
+        { id: "active" as const, label: t("top.archive.active") },
+        { id: "archive" as const, label: t("top.archive.archive") },
+        { id: "all" as const, label: t("top.archive.all") },
+      ] satisfies { id: ReservationArchiveFilter; label: string }[],
+    [t]
+  );
   const [dateInput, setDateInput] = useState(() => formatInputDate(new Date()));
 
   return (
@@ -124,6 +139,33 @@ export function TopNavbar({
                   className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-800 shadow-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
                 />
               </label>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-slate-500">
+                {t("top.archiveLabel")}
+              </span>
+              <div
+                className="flex flex-wrap gap-1"
+                role="group"
+                aria-label={t("top.archiveLabel")}
+              >
+                {archiveOptions.map(({ id, label }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setArchiveFilter(id)}
+                    className={cn(
+                      "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+                      archiveFilter === id
+                        ? "bg-emerald-700 text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

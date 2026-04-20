@@ -37,6 +37,12 @@ const fr: MsgTree = {
       confirmed: "Confirmée",
       cancelled: "Annulée",
     },
+    archiveLabel: "Période",
+    archive: {
+      active: "Actives",
+      archive: "Archives",
+      all: "Tout",
+    },
   },
   schedule: {
     title: "Planning",
@@ -56,7 +62,8 @@ const fr: MsgTree = {
   },
   reservations: {
     title: "Réservations",
-    subtitle: "Voir, modifier ou supprimer · mêmes filtres que l’en-tête du planning",
+    subtitle:
+      "Voir, modifier ou supprimer · filtres période et statut comme dans l’en-tête du planning",
     colClient: "Client",
     colRoute: "Trajet",
     colWhen: "Quand",
@@ -258,6 +265,12 @@ const en: MsgTree = {
       confirmed: "Confirmed",
       cancelled: "Cancelled",
     },
+    archiveLabel: "Time range",
+    archive: {
+      active: "Active",
+      archive: "Past",
+      all: "All dates",
+    },
   },
   schedule: {
     title: "Schedule",
@@ -277,7 +290,8 @@ const en: MsgTree = {
   },
   reservations: {
     title: "Reservations",
-    subtitle: "View, edit, or delete · same filters as the schedule header",
+    subtitle:
+      "View, edit, or delete · time range and status filters match the schedule header",
     colClient: "Client",
     colRoute: "Route",
     colWhen: "When",
@@ -476,6 +490,12 @@ const ar: MsgTree = {
       confirmed: "مؤكد",
       cancelled: "ملغى",
     },
+    archiveLabel: "الفترة",
+    archive: {
+      active: "الحالية",
+      archive: "الأرشيف",
+      all: "الكل",
+    },
   },
   schedule: {
     title: "الجدول",
@@ -495,7 +515,7 @@ const ar: MsgTree = {
   },
   reservations: {
     title: "الحجوزات",
-    subtitle: "عرض أو تعديل أو حذف · نفس المرشحات كرأس الجدول",
+    subtitle: "عرض أو تعديل أو حذف · مرشحات الفترة والحالة كرأس الجدول",
     colClient: "العميل",
     colRoute: "المسار",
     colWhen: "متى",

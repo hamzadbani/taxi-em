@@ -14,6 +14,8 @@ const Contact = () => {
         email: '',
         phone: '',
         serviceType: '',
+        pickupLocation: '',
+        dropoffLocation: '',
         flightNumber: '',
         dateCourse: '',
         dateArriver: '',
@@ -79,6 +81,8 @@ const Contact = () => {
             .replace('{name}', formData.name)
             .replace('{phone}', formData.phone || 'N/A')
             .replace('{service}', formData.serviceType)
+            .replace('{pickup}', formData.pickupLocation || 'N/A')
+            .replace('{dropoff}', formData.dropoffLocation || 'N/A')
             .replace('{flightNumber}', formData.flightNumber || 'N/A')
             .replace('{dateCourse}', formData.dateCourse || 'N/A')
             .replace('{dateArriver}', formData.dateArriver || 'N/A')
@@ -104,6 +108,8 @@ const Contact = () => {
             email: formData.email.trim(),
             phone: formData.phone.trim(),
             serviceType: formData.serviceType.trim(),
+            pickupLocation: formData.pickupLocation.trim(),
+            dropoffLocation: formData.dropoffLocation.trim(),
             flightNumber: formData.flightNumber.trim(),
             dateCourse: formData.dateCourse.trim(),
             dateArriver: formData.dateArriver.trim(),
@@ -140,7 +146,7 @@ const Contact = () => {
                     alert('Le message a été envoyé par email, mais l\'ouverture de WhatsApp a été bloquée par votre navigateur. Veuillez autoriser les pop-ups pour ce site.');
                 }
 
-                setFormData({ name: '', email: '', phone: '', serviceType: '', flightNumber: '', dateCourse: '', dateArriver: '', adultsCount: '1', childrenCount: '', baggage: '', message: '' });
+                setFormData({ name: '', email: '', phone: '', serviceType: '', pickupLocation: '', dropoffLocation: '', flightNumber: '', dateCourse: '', dateArriver: '', adultsCount: '1', childrenCount: '', baggage: '', message: '' });
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
                 console.error('PHP returned success: false', result.message);
@@ -211,150 +217,180 @@ const Contact = () => {
                                 </div>
                             )}
 
-                            {/* Name Field */}
-                            <div className="form-group">
-                                <label htmlFor="name">{t('contact.form.name')}</label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    placeholder={t('contact.form.namePlaceholder')}
-                                    required
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                            <div className="reservation-fields-grid">
+                                {/* Name Field */}
+                                <div className="form-group">
+                                    <label htmlFor="name">{t('contact.form.name')}</label>
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        name="name"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        placeholder={t('contact.form.namePlaceholder')}
+                                        required
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            {/* Email Field */}
-                            <div className="form-group">
-                                <label htmlFor="email">{t('contact.form.email')}</label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder={t('contact.form.emailPlaceholder')}
-                                    required
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                                {/* Email Field */}
+                                <div className="form-group">
+                                    <label htmlFor="email">{t('contact.form.email')}</label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        placeholder={t('contact.form.emailPlaceholder')}
+                                        required
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            {/* Phone Field */}
-                            <div className="form-group">
-                                <label htmlFor="phone">{t('contact.form.phone')}</label>
-                                <input
-                                    type="tel"
-                                    id="phone"
-                                    name="phone"
-                                    value={formData.phone}
-                                    onChange={handleChange}
-                                    placeholder="+212 6XX XX XX XX"
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                                {/* Phone Field */}
+                                <div className="form-group">
+                                    <label htmlFor="phone">{t('contact.form.phone')}</label>
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        name="phone"
+                                        value={formData.phone}
+                                        onChange={handleChange}
+                                        placeholder="+212 6XX XX XX XX"
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            {/* Flight Number Field */}
-                            <div className="form-group">
-                                <label htmlFor="flightNumber">{t('contact.form.flightNumber')}</label>
-                                <input
-                                    type="text"
-                                    id="flightNumber"
-                                    name="flightNumber"
-                                    value={formData.flightNumber}
-                                    onChange={handleChange}
-                                    placeholder={t('contact.form.flightNumberPlaceholder')}
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                                {/* Pickup */}
+                                <div className="form-group">
+                                    <label htmlFor="pickupLocation">{t('contact.form.pickup')}</label>
+                                    <input
+                                        type="text"
+                                        id="pickupLocation"
+                                        name="pickupLocation"
+                                        value={formData.pickupLocation}
+                                        onChange={handleChange}
+                                        placeholder={t('contact.form.pickupPlaceholder')}
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            {/* Date course */}
-                            <div className="form-group">
-                                <label htmlFor="dateCourse">{t('contact.form.dateCourse')}</label>
-                                <input
-                                    type="date"
-                                    id="dateCourse"
-                                    name="dateCourse"
-                                    value={formData.dateCourse}
-                                    onChange={handleChange}
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                                {/* Dropoff */}
+                                <div className="form-group">
+                                    <label htmlFor="dropoffLocation">{t('contact.form.dropoff')}</label>
+                                    <input
+                                        type="text"
+                                        id="dropoffLocation"
+                                        name="dropoffLocation"
+                                        value={formData.dropoffLocation}
+                                        onChange={handleChange}
+                                        placeholder={t('contact.form.dropoffPlaceholder')}
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            {/* Heure d'arrivée */}
-                            <div className="form-group">
-                                <label htmlFor="dateArriver">{t('contact.form.dateArriver')}</label>
-                                <input
-                                    type="time"
-                                    id="dateArriver"
-                                    name="dateArriver"
-                                    value={formData.dateArriver}
-                                    onChange={handleChange}
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                                {/* Flight Number Field */}
+                                <div className="form-group">
+                                    <label htmlFor="flightNumber">{t('contact.form.flightNumber')}</label>
+                                    <input
+                                        type="text"
+                                        id="flightNumber"
+                                        name="flightNumber"
+                                        value={formData.flightNumber}
+                                        onChange={handleChange}
+                                        placeholder={t('contact.form.flightNumberPlaceholder')}
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            {/* Service Type Dropdown */}
-                            <div className="form-group">
-                                <label htmlFor="serviceType">{t('contact.form.service')} *</label>
-                                <select
-                                    id="serviceType"
-                                    name="serviceType"
-                                    value={formData.serviceType}
-                                    onChange={handleChange}
-                                    required
-                                    disabled={status === 'submitting'}
-                                >
-                                    <option value="">{t('contact.form.servicePlaceholder')}</option>
-                                    <option value="Transport Aeroport">{t('contact.form.serviceOptions.airport')}</option>
-                                    <option value="Service Taxi">{t('contact.form.serviceOptions.taxi')}</option>
-                                    <option value="Transport Touristique">{t('contact.form.serviceOptions.tourist')}</option>
-                                </select>
-                            </div>
+                                {/* Date course */}
+                                <div className="form-group">
+                                    <label htmlFor="dateCourse">{t('contact.form.dateCourse')}</label>
+                                    <input
+                                        type="date"
+                                        id="dateCourse"
+                                        name="dateCourse"
+                                        value={formData.dateCourse}
+                                        onChange={handleChange}
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            <div className="form-group">
-                                <label htmlFor="adultsCount">{t('contact.form.adultsCount')}</label>
-                                <input
-                                    type="number"
-                                    id="adultsCount"
-                                    name="adultsCount"
-                                    min={1}
-                                    max={50}
-                                    value={formData.adultsCount}
-                                    onChange={handleChange}
-                                    placeholder="1"
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                                {/* Heure d'arrivée */}
+                                <div className="form-group">
+                                    <label htmlFor="dateArriver">{t('contact.form.dateArriver')}</label>
+                                    <input
+                                        type="time"
+                                        id="dateArriver"
+                                        name="dateArriver"
+                                        value={formData.dateArriver}
+                                        onChange={handleChange}
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
 
-                            <div className="form-group">
-                                <label htmlFor="childrenCount">{t('contact.form.childrenCount')}</label>
-                                <input
-                                    type="number"
-                                    id="childrenCount"
-                                    name="childrenCount"
-                                    min={0}
-                                    max={20}
-                                    value={formData.childrenCount}
-                                    onChange={handleChange}
-                                    placeholder="0"
-                                    disabled={status === 'submitting'}
-                                />
-                            </div>
+                                {/* Service Type Dropdown */}
+                                <div className="form-group">
+                                    <label htmlFor="serviceType">{t('contact.form.service')} *</label>
+                                    <select
+                                        id="serviceType"
+                                        name="serviceType"
+                                        value={formData.serviceType}
+                                        onChange={handleChange}
+                                        required
+                                        disabled={status === 'submitting'}
+                                    >
+                                        <option value="">{t('contact.form.servicePlaceholder')}</option>
+                                        <option value="Transport Aeroport">{t('contact.form.serviceOptions.airport')}</option>
+                                        <option value="Service Taxi">{t('contact.form.serviceOptions.taxi')}</option>
+                                        <option value="Transport Touristique">{t('contact.form.serviceOptions.tourist')}</option>
+                                    </select>
+                                </div>
 
-                            <div className="form-group">
-                                <label htmlFor="baggage">{t('contact.form.baggage')}</label>
-                                <input
-                                    type="text"
-                                    id="baggage"
-                                    name="baggage"
-                                    value={formData.baggage}
-                                    onChange={handleChange}
-                                    placeholder={t('contact.form.baggagePlaceholder')}
-                                    maxLength={255}
-                                    disabled={status === 'submitting'}
-                                />
+                                <div className="form-group">
+                                    <label htmlFor="adultsCount">{t('contact.form.adultsCount')}</label>
+                                    <input
+                                        type="number"
+                                        id="adultsCount"
+                                        name="adultsCount"
+                                        min={1}
+                                        max={50}
+                                        value={formData.adultsCount}
+                                        onChange={handleChange}
+                                        placeholder="1"
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
+
+                                <div className="form-group">
+                                    <label htmlFor="childrenCount">{t('contact.form.childrenCount')}</label>
+                                    <input
+                                        type="number"
+                                        id="childrenCount"
+                                        name="childrenCount"
+                                        min={0}
+                                        max={20}
+                                        value={formData.childrenCount}
+                                        onChange={handleChange}
+                                        placeholder="0"
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
+
+                                <div className="form-group">
+                                    <label htmlFor="baggage">{t('contact.form.baggage')}</label>
+                                    <input
+                                        type="text"
+                                        id="baggage"
+                                        name="baggage"
+                                        value={formData.baggage}
+                                        onChange={handleChange}
+                                        placeholder={t('contact.form.baggagePlaceholder')}
+                                        maxLength={255}
+                                        disabled={status === 'submitting'}
+                                    />
+                                </div>
                             </div>
 
                             {/* Message Field */}

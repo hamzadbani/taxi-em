@@ -86,7 +86,6 @@ const Hero = () => {
                         <br className="hero-title-br" />
                         {t('hero.titleLine2')}
                     </h1>
-                    <p className="hero-trust-line">{t('hero.trustLine')}</p>
                     <p className="hero-internal-nav">
                         <a href="#service-airport" onClick={onInPageHashClick} className="hero-internal-link">
                             {t('hero.airportAnchor')}
@@ -104,15 +103,6 @@ const Hero = () => {
                     <div className="hero-cta">
                         <a href="#contact" onClick={onInPageHashClick} className="btn-reserve" aria-label={`${t('hero.cta')} - EM Taxi`}>
                             {t('hero.cta')}
-                        </a>
-                        <a
-                            href={whatsappHref}
-                            className="btn-whatsapp"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${t('hero.ctaWhatsapp')} — EM Taxi Rabat-Salé`}
-                        >
-                            {t('hero.ctaWhatsapp')}
                         </a>
                         <a href={PHONE_TEL} className="btn-call" aria-label={`${t('hero.ctaCall')} +212 7 62 72 87 06`}>
                             {t('hero.ctaCall')}
