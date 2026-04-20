@@ -66,10 +66,10 @@
 
 /* Contact Content Grid */
 .contact-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    align-items: stretch;
     min-width: 0;
 }
 
@@ -88,6 +88,18 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+}
+
+.reservation-fields-grid {
+    display: grid;
+    /* Desktop: 3 fields per row */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.reservation-fields-grid .form-group {
+    min-width: 0;
 }
 
 .form-group {
@@ -441,10 +453,10 @@
 }
 
 /* Responsive Design */
-@media (max-width: 1100px) {
-    .contact-content {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
+@media (max-width: 900px) {
+    .reservation-fields-grid {
+        /* Phones / small tablets: 2 fields per row */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 

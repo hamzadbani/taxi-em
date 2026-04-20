@@ -80,7 +80,6 @@ const Hero = () => {
                         <br className="hero-title-br" />
                         {t('hero.titleLine2')}
                     </h1>
-                    <p className="hero-trust-line">{t('hero.trustLine')}</p>
                     <p className="hero-internal-nav">
                         <a href="#service-airport" onClick={onInPageHashClick} className="hero-internal-link">
                             {t('hero.airportAnchor')}

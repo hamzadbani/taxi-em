@@ -196,6 +196,10 @@ final class WhatsAppReservationNotifier
             'Destination: ' . self::oneLine((string) ($r['dropoffLocation'] ?? '')),
             'Date/heure: ' . self::fmtWhen((string) ($r['date'] ?? '')),
         ];
+        $flight = trim((string) ($r['flightNumber'] ?? ''));
+        if ($flight !== '') {
+            $lines[] = 'Vol: ' . self::oneLine($flight);
+        }
         $end = (string) ($r['end'] ?? '');
         if ($end !== '') {
             $lines[] = 'Fin: ' . self::fmtWhen($end);

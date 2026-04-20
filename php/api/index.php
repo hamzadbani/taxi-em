@@ -412,7 +412,7 @@ if ($path === '/reservations' && $method === 'POST') {
     if ($row['end_at'] !== null) {
         $endTs = strtotime($row['end_at']);
         if ($endTs === false || $endTs <= $startTs) {
-            Http::jsonError('end must be after start', 422, 'validation');
+            $row['end_at'] = null;
         }
     }
     $created = $resRepo->create($row);
@@ -502,7 +502,8 @@ if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'PUT') {
     if ($endStr !== null && $endStr !== '') {
         $endTs = strtotime($endStr);
         if ($endTs === false || $endTs <= $startTs) {
-            Http::jsonError('end must be after start', 422, 'validation');
+            $endStr = null;
+            $fields['end_at'] = null;
         }
     }
 

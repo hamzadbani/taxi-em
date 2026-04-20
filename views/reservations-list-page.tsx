@@ -11,6 +11,7 @@ import { calendarConfigForDashboardLang } from "@/lib/calendar-i18n";
 import { cn } from "@/lib/cn";
 import type { Reservation } from "@/lib/types";
 import { stashReservationFacturePrefill } from "@/lib/facture-prefill-from-reservation";
+import { filterReservationsByArchive } from "@/lib/reservation-archive";
 import { useDashboardT } from "@/lib/use-dashboard-translation";
 import { Pencil, Trash2, Eye, FileText, ScrollText } from "lucide-react";
 
@@ -18,16 +19,18 @@ const PAGE_SIZE = 10;
 
 export function ReservationsListPage() {
   const { t, tParams } = useDashboardT();
-  const { reservations, statusFilter, removeReservation } = useDashboard();
+  const { reservations, statusFilter, archiveFilter, removeReservation } =
+    useDashboard();
   const [detailId, setDetailId] = useState<string | null>(null);
   const [editRow, setEditRow] = useState<Reservation | null>(null);
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
 
+  const timeFiltered = filterReservationsByArchive(reservations, archiveFilter);
   const baseRows =
     statusFilter === "all"
-      ? reservations
-      : reservations.filter((r) => r.status === statusFilter);
+      ? timeFiltered
+      : timeFiltered.filter((r) => r.status === statusFilter);
 
   const query = q.trim().toLowerCase();
   const rows =
@@ -55,7 +58,7 @@ export function ReservationsListPage() {
 
   useEffect(() => {
     setPage(1);
-  }, [statusFilter]);
+  }, [statusFilter, archiveFilter]);
 
   return (
     <DashboardShell title={t("reservations.title")} subtitle={t("reservations.subtitle")}>

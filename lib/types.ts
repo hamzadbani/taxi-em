@@ -29,6 +29,9 @@ export type Reservation = {
 
 export type StatusFilter = ReservationStatus | "all";
 
+/** UI-only: default `active` hides past reservations (see `lib/reservation-archive.ts`). */
+export type ReservationArchiveFilter = "active" | "archive" | "all";
+
 export type Driver = {
   id: string;
   name: string;
