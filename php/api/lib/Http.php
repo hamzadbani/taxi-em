@@ -64,6 +64,9 @@ final class Http
     {
         http_response_code($status);
         header('Content-Type: application/json; charset=utf-8');
+        // Avoid stale lists (e.g. GET /api/reservations) from browser disk cache.
+        header('Cache-Control: private, no-store, no-cache, must-revalidate');
+        header('Pragma: no-cache');
         echo json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         exit;
     }

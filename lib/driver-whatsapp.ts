@@ -112,6 +112,29 @@ function extrasForDriverMessage(r: Reservation, lang: "fr" | "en" | "ar"): strin
   return lines.length ? `${lines.join("\n")}\n` : "";
 }
 
+function flightLineForDriverWhatsApp(
+  flightNumber: string,
+  lang: "fr" | "en" | "ar"
+): string {
+  const f = flightNumber.trim();
+  if (f !== "") {
+    if (lang === "en") {
+      return `Flight no.: ${f}\n`;
+    }
+    if (lang === "ar") {
+      return `رقم الرحلة: ${f}\n`;
+    }
+    return `N° de vol : ${f}\n`;
+  }
+  if (lang === "en") {
+    return `(Flight no. if needed: confirm with client)\n`;
+  }
+  if (lang === "ar") {
+    return `(رقم الرحلة إن لزم: يُؤكَّد مع العميل)\n`;
+  }
+  return `(N° vol si besoin : à confirmer avec le client)\n`;
+}
+
 export function reservationWhatsAppPrefill(
   reservation: Reservation,
   lang: "fr" | "en" | "ar"
@@ -122,6 +145,7 @@ export function reservationWhatsAppPrefill(
     { dateStyle: "medium", timeStyle: "short" }
   );
   const extras = extrasForDriverMessage(reservation, lang);
+  const flightLine = flightLineForDriverWhatsApp(reservation.flightNumber, lang);
   if (lang === "en") {
     return (
       `Hello ${reservation.driverName},\n\n` +
@@ -129,7 +153,7 @@ export function reservationWhatsAppPrefill(
       `Client: ${reservation.clientName}\n` +
       `Date / time: ${when}\n` +
       `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
-      `(Flight no. if needed: confirm with client)\n` +
+      flightLine +
       `Client phone: ${reservation.phone}\n` +
       (extras ? extras : "") +
       `\nThank you!`
@@ -142,7 +166,7 @@ export function reservationWhatsAppPrefill(
       `العميل: ${reservation.clientName}\n` +
       `التاريخ / الوقت: ${when}\n` +
       `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
-      `(رقم الرحلة إن لزم: يُؤكَّد مع العميل)\n` +
+      flightLine +
       `هاتف العميل: ${reservation.phone}\n` +
       (extras ? extras : "") +
       `\nشكراً لك!`
@@ -154,7 +178,7 @@ export function reservationWhatsAppPrefill(
     `Client : ${reservation.clientName}\n` +
     `Date / heure : ${when}\n` +
     `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
-    `(N° vol si besoin : à confirmer avec le client)\n` +
+    flightLine +
     `Tél. client : ${reservation.phone}\n` +
     (extras ? extras : "") +
     `\nMerci !`
