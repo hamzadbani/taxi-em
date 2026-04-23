@@ -122,11 +122,21 @@ export function ReservationReminderNotifier() {
         const matched = findDriverForReservation(r, drivers);
         const driverLabel = matched?.name ?? r.driverName;
         const when = new Date(r.date).toLocaleString(
-          language === "fr" ? "fr-FR" : language === "ar" ? "ar-MA" : "en-GB",
+          language === "fr" ? "fr-FR" : "en-GB",
           { dateStyle: "medium", timeStyle: "short" }
         );
         const title = t("reminders.notifTitle");
+        const partnerDetail =
+          r.organization != null
+            ? tParams("reminders.notifPartnerDetail", {
+                company:
+                  r.organization.name.trim() !== ""
+                    ? r.organization.name
+                    : `#${r.organization.id}`,
+              })
+            : "";
         const body = tParams("reminders.notifBody", {
+          partnerDetail,
           driver: driverLabel,
           client: r.clientName,
           when,

@@ -18,9 +18,11 @@ final class ReservationRepository
                     r.`date`, r.end_at AS `end`, r.status,
                     r.price, r.passengers, r.children_count AS childrenCount, r.baggage,
                     r.driver_name AS driverName, r.driver_id AS driverId,
+                    r.organization_id AS organizationId, o.name AS organizationName,
                     d.phone AS driverPhone, d.name AS rosterDriverName
              FROM reservations r
              LEFT JOIN drivers d ON d.id = r.driver_id
+             LEFT JOIN organizations o ON o.id = r.organization_id
              ORDER BY r.`date` ASC, r.id ASC'
         );
         return $stmt->fetchAll();
@@ -35,9 +37,11 @@ final class ReservationRepository
                     r.`date`, r.end_at AS `end`, r.status,
                     r.price, r.passengers, r.children_count AS childrenCount, r.baggage,
                     r.driver_name AS driverName, r.driver_id AS driverId,
+                    r.organization_id AS organizationId, o.name AS organizationName,
                     d.phone AS driverPhone, d.name AS rosterDriverName
              FROM reservations r
              LEFT JOIN drivers d ON d.id = r.driver_id
+             LEFT JOIN organizations o ON o.id = r.organization_id
              WHERE r.id = ? LIMIT 1'
         );
         $stmt->execute([$id]);
@@ -50,8 +54,8 @@ final class ReservationRepository
     {
         $stmt = $this->db->prepare(
             'INSERT INTO reservations
-            (client_name, phone, pickup_location, dropoff_location, flight_number, `date`, end_at, status, price, passengers, children_count, baggage, driver_name, driver_id)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+            (client_name, phone, pickup_location, dropoff_location, flight_number, `date`, end_at, status, price, passengers, children_count, baggage, driver_name, driver_id, organization_id)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
         );
         $stmt->execute([
             $data['client_name'],
@@ -68,6 +72,7 @@ final class ReservationRepository
             $data['baggage'],
             $data['driver_name'],
             $data['driver_id'] ?? null,
+            $data['organization_id'] ?? null,
         ]);
         $id = (int) $this->db->lastInsertId();
         $created = $this->find($id);
@@ -98,6 +103,7 @@ final class ReservationRepository
             'baggage' => 'baggage',
             'driver_name' => 'driver_name',
             'driver_id' => 'driver_id',
+            'organization_id' => 'organization_id',
         ];
         $sets = [];
         $params = [];

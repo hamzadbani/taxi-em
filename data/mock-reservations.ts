@@ -30,6 +30,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Youssef El Idrissi",
     driver: null,
+    organization: null,
   },
   {
     id: "res-2",
@@ -46,6 +47,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Non assigné",
     driver: null,
+    organization: null,
   },
   {
     id: "res-3",
@@ -62,6 +64,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Omar Tazi",
     driver: null,
+    organization: null,
   },
   {
     id: "res-4",
@@ -78,6 +81,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Youssef El Idrissi",
     driver: null,
+    organization: null,
   },
   {
     id: "res-5",
@@ -94,6 +98,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Non assigné",
     driver: null,
+    organization: null,
   },
   {
     id: "res-6",
@@ -110,6 +115,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Karim Bennis",
     driver: null,
+    organization: null,
   },
   {
     id: "res-7",
@@ -126,6 +132,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Omar Tazi",
     driver: null,
+    organization: null,
   },
   {
     id: "res-8",
@@ -142,6 +149,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Youssef El Idrissi",
     driver: null,
+    organization: null,
   },
   {
     id: "res-9",
@@ -158,6 +166,7 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Karim Bennis",
     driver: null,
+    organization: null,
   },
   {
     id: "res-10",
@@ -174,5 +183,6 @@ export const initialReservations: Reservation[] = [
     baggage: "",
     driverName: "Non assigné",
     driver: null,
+    organization: null,
   },
 ];

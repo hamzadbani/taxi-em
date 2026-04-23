@@ -12,6 +12,10 @@ type DashboardShellProps = {
   title: string;
   subtitle?: string;
   /**
+   * When true, "New reservation" requires a partner company (used on /bookings).
+   */
+  partnerBookingMode?: boolean;
+  /**
    * When true, `@media print` hides sidebar, top bar, mobile overlay and stacked modals
    * so only the page content (e.g. invoice) is printed — see `globals.css`.
    */
@@ -22,6 +26,7 @@ export function DashboardShell({
   children,
   title,
   subtitle,
+  partnerBookingMode = false,
   printInvoiceOnly = false,
 }: DashboardShellProps) {
   const { t } = useDashboardT();
@@ -73,7 +78,11 @@ export function DashboardShell({
         />
         <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
-      <NewReservationModal open={newOpen} onClose={() => setNewOpen(false)} />
+      <NewReservationModal
+        open={newOpen}
+        onClose={() => setNewOpen(false)}
+        partnerBookingMode={partnerBookingMode}
+      />
     </div>
   );
 }

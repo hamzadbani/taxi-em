@@ -22,6 +22,12 @@ declare(strict_types=1);
  *   GET    /api/drivers/{id}/photo
  *   POST   /api/drivers/{id}/photo  (multipart field "photo")
  *   DELETE /api/drivers/{id}/photo
+ *   GET    /api/organizations
+ *   POST   /api/organizations
+ *   PUT    /api/organizations/{id}
+ *   DELETE /api/organizations/{id}
+ *   GET    /api/organization-stats?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD&organizationId= (omit or "internal" = own; else id)
+ *   GET    /api/organization-stats-partners?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD&organizationId= (optional: one partner id)
  */
 
 require __DIR__ . '/bootstrap-env.php';
@@ -33,6 +39,8 @@ use EmTaxi\Api\DriverPhotoStore;
 use EmTaxi\Api\DriverRepository;
 use EmTaxi\Api\Http;
 use EmTaxi\Api\JwtHelper;
+use EmTaxi\Api\OrganizationDto;
+use EmTaxi\Api\OrganizationRepository;
 use EmTaxi\Api\ReservationDto;
 use EmTaxi\Api\ReservationReminderMailer;
 use EmTaxi\Api\ReservationRepository;
@@ -114,8 +122,10 @@ Schema::ensureDriverPhotoColumn($pdo);
 Schema::ensureDispatchSettingsTable($pdo);
 Schema::ensureReservationExtraColumns($pdo);
 Schema::ensureReservationEndAtNullable($pdo);
+Schema::ensureReservationOrganizationId($pdo);
 $userRepo = new UserRepository($pdo);
 $driverRepo = new DriverRepository($pdo);
+$orgRepo = new OrganizationRepository($pdo);
 $resRepo = new ReservationRepository($pdo);
 $settingsRepo = new SettingsRepository($pdo);
 
@@ -333,6 +343,129 @@ if (preg_match('#^/drivers/(\d+)$#', $path, $m) && $method === 'DELETE') {
     exit;
 }
 
+// --- GET /organizations ---
+if ($path === '/organizations' && $method === 'GET') {
+    $rows = array_map(static fn (array $r) => OrganizationDto::toWire($r), $orgRepo->all());
+    Http::json(['data' => $rows]);
+}
+
+// --- POST /organizations ---
+if ($path === '/organizations' && $method === 'POST') {
+    $b = Http::jsonBody();
+    $created = $orgRepo->create(
+        Validators::nonEmpty((string) ($b['name'] ?? ''), 'name', 190),
+        Validators::notesOptional((string) ($b['notes'] ?? ''))
+    );
+    Http::json(OrganizationDto::toWire($created), 201);
+}
+
+// --- PUT /organizations/{id} ---
+if (preg_match('#^/organizations/(\d+)$#', $path, $m) && $method === 'PUT') {
+    $id = (int) $m[1];
+    if ($orgRepo->find($id) === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    $b = Http::jsonBody();
+    $fields = [];
+    if (array_key_exists('name', $b)) {
+        $fields['name'] = Validators::nonEmpty((string) $b['name'], 'name', 190);
+    }
+    if (array_key_exists('notes', $b)) {
+        $fields['notes'] = Validators::notesOptional((string) $b['notes']);
+    }
+    $updated = $orgRepo->update($id, $fields);
+    if ($updated === null) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    Http::json(OrganizationDto::toWire($updated));
+}
+
+// --- DELETE /organizations/{id} ---
+if (preg_match('#^/organizations/(\d+)$#', $path, $m) && $method === 'DELETE') {
+    $id = (int) $m[1];
+    if (!$orgRepo->delete($id)) {
+        Http::jsonError('Not found', 404, 'not_found');
+    }
+    http_response_code(204);
+    exit;
+}
+
+// --- GET /organization-stats ---
+if ($path === '/organization-stats' && $method === 'GET') {
+    $start = Validators::dateYmd((string) ($_GET['startDate'] ?? ''), 'startDate');
+    $end = Validators::dateYmd((string) ($_GET['endDate'] ?? ''), 'endDate');
+    if ($start > $end) {
+        Http::jsonError('startDate must be on or before endDate', 422, 'validation');
+    }
+    $rawOrg = isset($_GET['organizationId']) ? trim((string) $_GET['organizationId']) : '';
+    $orgFilter = null;
+    if ($rawOrg !== '' && strtolower($rawOrg) !== 'internal') {
+        if (!ctype_digit($rawOrg)) {
+            Http::jsonError('Invalid company id', 422, 'validation');
+        }
+        $oid = (int) $rawOrg;
+        if ($orgRepo->find($oid) === null) {
+            Http::jsonError('Company not found', 404, 'not_found');
+        }
+        $orgFilter = $oid;
+    }
+    $stats = $orgRepo->reservationStats($orgFilter, $start, $end);
+    $orgName = null;
+    if ($orgFilter !== null) {
+        $or = $orgRepo->find($orgFilter);
+        $orgName = $or !== null ? (string) $or['name'] : null;
+    }
+    Http::json([
+        'data' => [
+            'startDate' => $start,
+            'endDate' => $end,
+            'scope' => $orgFilter === null ? 'internal' : 'partner',
+            'organizationId' => $orgFilter,
+            'organizationName' => $orgName,
+            'reservationCount' => $stats['reservationCount'],
+            'totalPrice' => $stats['totalPrice'],
+        ],
+    ]);
+}
+
+// --- GET /organization-stats-partners (dashboard: per-company partner totals for a date range)
+if ($path === '/organization-stats-partners' && $method === 'GET') {
+    $start = Validators::dateYmd((string) ($_GET['startDate'] ?? ''), 'startDate');
+    $end = Validators::dateYmd((string) ($_GET['endDate'] ?? ''), 'endDate');
+    if ($start > $end) {
+        Http::jsonError('startDate must be on or before endDate', 422, 'validation');
+    }
+    $onlyId = null;
+    $rawOnly = isset($_GET['organizationId']) ? trim((string) $_GET['organizationId']) : '';
+    if ($rawOnly !== '') {
+        if (!ctype_digit($rawOnly)) {
+            Http::jsonError('Invalid company id', 422, 'validation');
+        }
+        $onlyId = (int) $rawOnly;
+        if ($orgRepo->find($onlyId) === null) {
+            Http::jsonError('Company not found', 404, 'not_found');
+        }
+    }
+    $rows = $orgRepo->partnerStatsByOrganization($start, $end, $onlyId);
+    $sumCount = 0;
+    $sumPrice = 0.0;
+    foreach ($rows as $row) {
+        $sumCount += $row['reservationCount'];
+        $sumPrice += $row['totalPrice'];
+    }
+    Http::json([
+        'data' => [
+            'startDate' => $start,
+            'endDate' => $end,
+            'rows' => $rows,
+            'totals' => [
+                'reservationCount' => $sumCount,
+                'totalPrice' => $sumPrice,
+            ],
+        ],
+    ]);
+}
+
 // --- POST /reservations/{id}/reminder-email (plain-text mail to logged-in user)
 if (preg_match('#^/reservations/(\d+)/reminder-email$#', $path, $m) && $method === 'POST') {
     $id = (int) $m[1];
@@ -389,6 +522,16 @@ if ($path === '/reservations' && $method === 'POST') {
         $driverIdDb = $driverIdOpt;
         $driverNameDb = (string) $drvRow['name'];
     }
+    $orgIdDb = null;
+    if (array_key_exists('organizationId', $b)) {
+        $orgOpt = Validators::optionalOrganizationId($b['organizationId']);
+        if ($orgOpt !== null) {
+            if ($orgRepo->find($orgOpt) === null) {
+                Http::jsonError('Company not found', 422, 'validation');
+            }
+            $orgIdDb = $orgOpt;
+        }
+    }
     $row = [
         'client_name' => Validators::nonEmpty((string) ($b['clientName'] ?? ''), 'clientName', 190),
         'phone' => Validators::nonEmpty((string) ($b['phone'] ?? ''), 'phone', 64),
@@ -404,6 +547,7 @@ if ($path === '/reservations' && $method === 'POST') {
         'baggage' => Validators::shortOptional((string) ($b['baggage'] ?? ''), 'baggage', 255),
         'driver_name' => $driverNameDb,
         'driver_id' => $driverIdDb,
+        'organization_id' => $orgIdDb,
     ];
     $startTs = strtotime($row['date']);
     if ($startTs === false) {
@@ -483,6 +627,18 @@ if (preg_match('#^/reservations/(\d+)$#', $path, $m) && $method === 'PUT') {
             $fields['driver_name'] = (string) $drvRow['name'];
         } else {
             $fields['driver_id'] = null;
+        }
+    }
+
+    if (array_key_exists('organizationId', $b)) {
+        $oid = Validators::optionalOrganizationId($b['organizationId']);
+        if ($oid !== null) {
+            if ($orgRepo->find($oid) === null) {
+                Http::jsonError('Company not found', 422, 'validation');
+            }
+            $fields['organization_id'] = $oid;
+        } else {
+            $fields['organization_id'] = null;
         }
     }
 

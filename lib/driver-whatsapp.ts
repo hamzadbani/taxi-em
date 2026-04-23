@@ -1,4 +1,4 @@
-import type { Driver, Reservation } from "@/lib/types";
+import type { DashboardLanguage, Driver, Reservation } from "@/lib/types";
 
 function normalizeName(s: string): string {
   return s
@@ -95,16 +95,13 @@ export function whatsAppLinkForPhone(
   return `https://api.whatsapp.com/send/?${params.toString()}`;
 }
 
-function extrasForDriverMessage(r: Reservation, lang: "fr" | "en" | "ar"): string {
+function extrasForDriverMessage(r: Reservation, lang: DashboardLanguage): string {
   const lines: string[] = [];
   const ch = r.childrenCount > 0 ? String(r.childrenCount) : null;
   const bag = r.baggage.trim() !== "" ? r.baggage.trim() : null;
   if (lang === "en") {
     if (ch) lines.push(`Children: ${ch}`);
     if (bag) lines.push(`Luggage / bags: ${bag}`);
-  } else if (lang === "ar") {
-    if (ch) lines.push(`عدد الأطفال: ${ch}`);
-    if (bag) lines.push(`الأمتعة: ${bag}`);
   } else {
     if (ch) lines.push(`Enfants : ${ch}`);
     if (bag) lines.push(`Bagages : ${bag}`);
@@ -114,42 +111,49 @@ function extrasForDriverMessage(r: Reservation, lang: "fr" | "en" | "ar"): strin
 
 function flightLineForDriverWhatsApp(
   flightNumber: string,
-  lang: "fr" | "en" | "ar"
+  lang: DashboardLanguage
 ): string {
   const f = flightNumber.trim();
   if (f !== "") {
     if (lang === "en") {
       return `Flight no.: ${f}\n`;
     }
-    if (lang === "ar") {
-      return `رقم الرحلة: ${f}\n`;
-    }
     return `N° de vol : ${f}\n`;
   }
   if (lang === "en") {
     return `(Flight no. if needed: confirm with client)\n`;
-  }
-  if (lang === "ar") {
-    return `(رقم الرحلة إن لزم: يُؤكَّد مع العميل)\n`;
   }
   return `(N° vol si besoin : à confirmer avec le client)\n`;
 }
 
 export function reservationWhatsAppPrefill(
   reservation: Reservation,
-  lang: "fr" | "en" | "ar"
+  lang: DashboardLanguage
 ): string {
   const start = new Date(reservation.date);
-  const when = start.toLocaleString(
-    lang === "fr" ? "fr-FR" : lang === "ar" ? "ar-MA" : "en-GB",
-    { dateStyle: "medium", timeStyle: "short" }
-  );
+  const when = start.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
   const extras = extrasForDriverMessage(reservation, lang);
   const flightLine = flightLineForDriverWhatsApp(reservation.flightNumber, lang);
+  const orgLabel =
+    reservation.organization != null
+      ? reservation.organization.name.trim() !== ""
+        ? reservation.organization.name
+        : `#${reservation.organization.id}`
+      : "";
+  const partnerLine =
+    reservation.organization != null
+      ? lang === "en"
+        ? `Partner booking · Company: ${orgLabel}\n`
+        : `Course partenaire (Courses partenaires) · Société : ${orgLabel}\n`
+      : "";
   if (lang === "en") {
     return (
       `Hello ${reservation.driverName},\n\n` +
       `EM Taxi — please take this transfer / ride:\n` +
+      (partnerLine ? `${partnerLine}` : "") +
       `Client: ${reservation.clientName}\n` +
       `Date / time: ${when}\n` +
       `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
@@ -159,22 +163,10 @@ export function reservationWhatsAppPrefill(
       `\nThank you!`
     );
   }
-  if (lang === "ar") {
-    return (
-      `السلام عليكم ${reservation.driverName},\n\n` +
-      `EM Taxi — نرجو تولّي هذه الرحلة / النقل:\n` +
-      `العميل: ${reservation.clientName}\n` +
-      `التاريخ / الوقت: ${when}\n` +
-      `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +
-      flightLine +
-      `هاتف العميل: ${reservation.phone}\n` +
-      (extras ? extras : "") +
-      `\nشكراً لك!`
-    );
-  }
   return (
     `Bonjour ${reservation.driverName},\n\n` +
     `EM Taxi — merci de prendre en charge ce transfert / cette course :\n` +
+    (partnerLine ? `${partnerLine}` : "") +
     `Client : ${reservation.clientName}\n` +
     `Date / heure : ${when}\n` +
     `${reservation.pickupLocation} → ${reservation.dropoffLocation}\n` +

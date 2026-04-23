@@ -17,6 +17,7 @@ type ReservationDto = {
   baggage?: string;
   driverName: string;
   driver?: { id: number; name: string; phone: string } | null;
+  organization?: { id: number; name: string } | null;
 };
 
 /** Earliest pickup first; stable tie-break on id. */
@@ -54,6 +55,15 @@ export function mapDtoToReservation(r: ReservationDto): Reservation {
             id: String(r.driver.id),
             name: String(r.driver.name ?? ""),
             phone: String(r.driver.phone ?? ""),
+          }
+        : null,
+    organization:
+      r.organization &&
+      typeof r.organization === "object" &&
+      r.organization.id != null
+        ? {
+            id: String(r.organization.id),
+            name: String(r.organization.name ?? ""),
           }
         : null,
   };
@@ -102,6 +112,7 @@ export async function createReservationApi(
     baggage: body.baggage,
     driverName: body.driverName,
     driverId: body.driver ? Number(body.driver.id) : null,
+    organizationId: body.organization ? Number(body.organization.id) : null,
   };
   if (body.end != null && String(body.end).trim() !== "") {
     json.end = body.end;
@@ -134,6 +145,11 @@ export async function updateReservationApi(
   if (patch.driverName !== undefined) json.driverName = patch.driverName;
   if (patch.driver !== undefined) {
     json.driverId = patch.driver ? Number(patch.driver.id) : null;
+  }
+  if (patch.organization !== undefined) {
+    json.organizationId = patch.organization
+      ? Number(patch.organization.id)
+      : null;
   }
 
   const updated = await apiFetch<ReservationDto>(`/api/reservations/${id}`, {

@@ -18,7 +18,16 @@ function readStoredLanguage(): DashboardLanguage {
   if (typeof window === "undefined") return "fr";
   try {
     const v = window.localStorage.getItem(DASHBOARD_LANGUAGE_STORAGE_KEY);
-    if (v === "fr" || v === "en" || v === "ar") return v;
+    if (v === "en") return "en";
+    if (v === "fr") return "fr";
+    /** Legacy Arabic (or unknown): fall back to default French. */
+    if (v === "ar") {
+      try {
+        window.localStorage.setItem(DASHBOARD_LANGUAGE_STORAGE_KEY, "fr");
+      } catch {
+        /* ignore */
+      }
+    }
   } catch {
     /* ignore */
   }
@@ -51,7 +60,7 @@ export function DashboardLanguageProvider({ children }: { children: ReactNode })
   useEffect(() => {
     try {
       document.documentElement.lang = language;
-      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+      document.documentElement.dir = "ltr";
     } catch {
       /* ignore */
     }

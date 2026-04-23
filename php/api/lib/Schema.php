@@ -124,4 +124,49 @@ final class Schema
             );
         }
     }
+
+    public static function ensureOrganizationsTable(PDO $pdo): void
+    {
+        $pdo->exec(
+            'CREATE TABLE IF NOT EXISTS `organizations` (
+              `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+              `name` VARCHAR(190) NOT NULL,
+              `notes` VARCHAR(500) NOT NULL DEFAULT \'\',
+              `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+              `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+              PRIMARY KEY (`id`),
+              KEY `organizations_name_idx` (`name`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+        );
+    }
+
+    /** Optional partner organization on reservations (NULL = own / EM Taxi). */
+    public static function ensureReservationOrganizationId(PDO $pdo): void
+    {
+        self::ensureOrganizationsTable($pdo);
+        $db = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?'
+        );
+        $stmt->execute([$db, 'reservations', 'organization_id']);
+        if ((int) $stmt->fetchColumn() === 0) {
+            $pdo->exec(
+                'ALTER TABLE `reservations`
+                 ADD COLUMN `organization_id` INT UNSIGNED NULL DEFAULT NULL AFTER `driver_id`'
+            );
+        }
+        $fk = $pdo->prepare(
+            'SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS
+             WHERE CONSTRAINT_SCHEMA = ? AND TABLE_NAME = ? AND CONSTRAINT_NAME = ?'
+        );
+        $fk->execute([$db, 'reservations', 'reservations_organization_id_fk']);
+        if ((int) $fk->fetchColumn() === 0) {
+            $pdo->exec(
+                'ALTER TABLE `reservations`
+                 ADD CONSTRAINT `reservations_organization_id_fk`
+                   FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`) ON DELETE SET NULL'
+            );
+        }
+    }
 }

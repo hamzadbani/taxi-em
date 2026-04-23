@@ -1,7 +1,16 @@
 /** Global UI language for the dispatch dashboard (same storage key as marketing site). */
-export type DashboardLanguage = "fr" | "en" | "ar";
+export type DashboardLanguage = "fr" | "en";
 
 export type ReservationStatus = "planned" | "confirmed" | "cancelled";
+
+/** Partner company (UI: “company” / “société”); null = own EM Taxi booking. */
+export type Organization = {
+  id: string;
+  name: string;
+  notes: string;
+};
+
+export type OrganizationUpsertPayload = Omit<Organization, "id">;
 
 export type Reservation = {
   id: string;
@@ -25,6 +34,8 @@ export type Reservation = {
   driverName: string;
   /** Set when the reservation is linked to a roster driver (WhatsApp uses `phone`). */
   driver: { id: string; name: string; phone: string } | null;
+  /** Subcontractor / partner org, or null for internal reservations. */
+  organization: { id: string; name: string } | null;
 };
 
 export type StatusFilter = ReservationStatus | "all";

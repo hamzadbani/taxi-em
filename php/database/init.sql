@@ -6,6 +6,7 @@ USE `taxi_dispatch`;
 
 DROP TABLE IF EXISTS `reservation_reminder_email_sent`;
 DROP TABLE IF EXISTS `reservations`;
+DROP TABLE IF EXISTS `organizations`;
 DROP TABLE IF EXISTS `drivers`;
 DROP TABLE IF EXISTS `dispatch_settings`;
 DROP TABLE IF EXISTS `users`;
@@ -33,6 +34,16 @@ CREATE TABLE `drivers` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `organizations` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(190) NOT NULL,
+  `notes` VARCHAR(500) NOT NULL DEFAULT '',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `organizations_name_idx` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `reservations` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `client_name` VARCHAR(190) NOT NULL,
@@ -49,12 +60,15 @@ CREATE TABLE `reservations` (
   `baggage` VARCHAR(255) NOT NULL DEFAULT '',
   `driver_name` VARCHAR(190) NOT NULL DEFAULT 'Non assigné',
   `driver_id` INT UNSIGNED NULL DEFAULT NULL,
+  `organization_id` INT UNSIGNED NULL DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `reservations_date_idx` (`date`),
   CONSTRAINT `reservations_driver_id_fk`
-    FOREIGN KEY (`driver_id`) REFERENCES `drivers` (`id`) ON DELETE SET NULL
+    FOREIGN KEY (`driver_id`) REFERENCES `drivers` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `reservations_organization_id_fk`
+    FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `dispatch_settings` (

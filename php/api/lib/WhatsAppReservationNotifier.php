@@ -205,6 +205,14 @@ final class WhatsAppReservationNotifier
             $lines[] = 'Fin: ' . self::fmtWhen($end);
         }
         $lines[] = 'Statut: ' . self::oneLine((string) ($r['status'] ?? ''));
+        $orgId = (int) ($r['organizationId'] ?? $r['organization_id'] ?? 0);
+        $orgName = trim((string) ($r['organizationName'] ?? ''));
+        if ($orgId > 0) {
+            $lines[] = '📋 Courses partenaires';
+            $lines[] = $orgName !== ''
+                ? ('Société: ' . self::oneLine($orgName))
+                : ('Société: (n°' . $orgId . ')');
+        }
         $lines[] = 'Chauffeur: ' . self::oneLine((string) ($r['driverName'] ?? ''));
         $lines[] = 'Passagers: ' . (string) (int) ($r['passengers'] ?? 1);
         $ch = (int) ($r['childrenCount'] ?? 0);

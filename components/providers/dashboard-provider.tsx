@@ -16,6 +16,7 @@ import { ApiError } from "@/lib/api-client";
 import { i18nErrorKey } from "@/lib/dashboard-error-message";
 import { fetchDrivers } from "@/lib/drivers-api";
 import { fetchDispatchSettings } from "@/lib/dispatch-settings-api";
+import { fetchOrganizations } from "@/lib/organizations-api";
 import {
   createReservationApi,
   deleteReservationApi,
@@ -25,6 +26,7 @@ import {
 } from "@/lib/reservations-api";
 import type {
   Driver,
+  Organization,
   Reservation,
   ReservationArchiveFilter,
   StatusFilter,
@@ -48,6 +50,9 @@ type DashboardContextValue = {
   removeReservation: (id: string) => Promise<void>;
   registerCalendarApi: (api: CalendarApi | null) => void;
   drivers: Driver[];
+  organizations: Organization[];
+  organizationsLoaded: boolean;
+  refetchOrganizations: () => Promise<void>;
   /** Minutes before reservation start to show a browser notification (0 = off). */
   reservationReminderMinutes: number;
   refetchDispatchSettings: () => Promise<void>;
@@ -67,6 +72,8 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   const [rangeLabel, setRangeLabel] = useState("");
   const [pendingGoto, setPendingGoto] = useState<Date | null>(null);
   const [drivers, setDrivers] = useState<Driver[]>([]);
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [organizationsLoaded, setOrganizationsLoaded] = useState(false);
   const [reservationReminderMinutes, setReservationReminderMinutes] =
     useState(60);
   const calendarApiRef = useRef<CalendarApi | null>(null);
@@ -97,6 +104,23 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const refetchOrganizations = useCallback(async () => {
+    const token = getStoredJwt();
+    if (!token) {
+      setOrganizations([]);
+      setOrganizationsLoaded(true);
+      return;
+    }
+    try {
+      const list = await fetchOrganizations();
+      setOrganizations(list);
+    } catch {
+      setOrganizations([]);
+    } finally {
+      setOrganizationsLoaded(true);
+    }
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -105,8 +129,10 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
         if (!cancelled) {
           setReservations([]);
           setDrivers([]);
+          setOrganizations([]);
           setReservationsError(null);
           setReservationsLoaded(true);
+          setOrganizationsLoaded(true);
         }
         return;
       }
@@ -134,6 +160,20 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       } catch {
         if (!cancelled) {
           setDrivers([]);
+        }
+      }
+      try {
+        const orgs = await fetchOrganizations();
+        if (!cancelled) {
+          setOrganizations(orgs);
+        }
+      } catch {
+        if (!cancelled) {
+          setOrganizations([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setOrganizationsLoaded(true);
         }
       }
       try {
@@ -213,6 +253,9 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       removeReservation,
       registerCalendarApi,
       drivers,
+      organizations,
+      organizationsLoaded,
+      refetchOrganizations,
       reservationReminderMinutes,
       refetchDispatchSettings,
     }),
@@ -231,6 +274,9 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       removeReservation,
       registerCalendarApi,
       drivers,
+      organizations,
+      organizationsLoaded,
+      refetchOrganizations,
       reservationReminderMinutes,
       refetchDispatchSettings,
     ]

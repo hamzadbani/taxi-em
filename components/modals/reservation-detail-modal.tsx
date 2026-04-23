@@ -12,6 +12,7 @@ import {
   Clock,
   Banknote,
   Car,
+  Building2,
   FileText,
   ScrollText,
   MessageCircle,
@@ -86,7 +87,7 @@ export function ReservationDetailModal({
   const statusLabel = t(`status.${reservation.status}`);
 
   const rosterDriver = findDriverForReservation(reservation, drivers);
-  const waLang = language === "ar" ? "ar" : language === "en" ? "en" : "fr";
+  const waLang = language === "en" ? "en" : "fr";
   const waHref = rosterDriver
     ? whatsAppLinkForPhone(
         rosterDriver.phone,
@@ -239,6 +240,17 @@ export function ReservationDetailModal({
                     {t("modalDetail.whatsappDriverHint")}
                   </p>
                 ) : null}
+              </div>
+            </div>
+            <div className="flex gap-2 sm:col-span-2">
+              <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+              <div>
+                <p className="text-xs text-slate-500">{t("modalDetail.organization")}</p>
+                <p className="font-medium text-slate-900">
+                  {reservation.organization
+                    ? reservation.organization.name
+                    : t("modalDetail.organizationInternal")}
+                </p>
               </div>
             </div>
           </div>

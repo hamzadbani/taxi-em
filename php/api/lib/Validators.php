@@ -182,4 +182,50 @@ final class Validators
 
         return $n;
     }
+
+    /** JSON null / omit / "" → null; positive int → organization id. */
+    public static function optionalOrganizationId(mixed $v): ?int
+    {
+        if ($v === null || $v === '') {
+            return null;
+        }
+        if (is_int($v)) {
+            $n = $v;
+        } elseif (is_float($v)) {
+            $n = (int) $v;
+        } elseif (is_string($v)) {
+            $t = trim($v);
+            if ($t === '') {
+                return null;
+            }
+            if (!ctype_digit($t)) {
+                Http::jsonError('Invalid company id', 422, 'validation');
+            }
+            $n = (int) $t;
+        } elseif (is_numeric($v)) {
+            $n = (int) $v;
+        } else {
+            Http::jsonError('Invalid company id', 422, 'validation');
+        }
+        if ($n <= 0) {
+            return null;
+        }
+
+        return $n;
+    }
+
+    /** Strict `Y-m-d` for report date ranges. */
+    public static function dateYmd(string $v, string $field): string
+    {
+        $t = trim($v);
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $t)) {
+            Http::jsonError("Field {$field} must be YYYY-MM-DD", 422, 'validation');
+        }
+        $d = \DateTimeImmutable::createFromFormat('!Y-m-d', $t);
+        if ($d === false || $d->format('Y-m-d') !== $t) {
+            Http::jsonError("Field {$field} is not a valid date", 422, 'validation');
+        }
+
+        return $t;
+    }
 }

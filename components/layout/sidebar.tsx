@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 import {
+  Building2,
   Car,
   FileText,
+  Handshake,
   LayoutDashboard,
   List,
   LogOut,
@@ -33,8 +35,10 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
       [
         { href: "/", labelKey: "nav.dashboard", icon: LayoutDashboard },
         { href: "/reservations", labelKey: "nav.reservations", icon: List },
+        { href: "/bookings", labelKey: "nav.bookings", icon: Handshake },
         { href: "/drivers", labelKey: "nav.drivers", icon: Car },
         { href: "/facture", labelKey: "nav.facture", icon: FileText },
+        { href: "/organizations", labelKey: "nav.organizations", icon: Building2 },
         { href: "/profile", labelKey: "nav.profile", icon: User },
       ] as const,
     []

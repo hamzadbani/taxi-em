@@ -75,8 +75,15 @@ final class ReservationReminderMailer
         $drop = (string) ($reservation['dropoffLocation'] ?? '');
         $phone = (string) ($reservation['phone'] ?? '');
         $driver = (string) ($reservation['driverName'] ?? '');
+        $orgId = (int) ($reservation['organizationId'] ?? 0);
+        $orgName = trim((string) ($reservation['organizationName'] ?? ''));
 
         $body = "Rappel réservation — EM Taxi (tableau de bord)\n\n";
+        if ($orgId > 0) {
+            $body .= "Courses partenaires\n";
+            $body .= $orgName !== '' ? ('Société : ' . $orgName . "\n") : ('Société : (n°' . $orgId . ")\n");
+            $body .= "\n";
+        }
         $body .= "Client : {$client}\n";
         $body .= "Départ : {$whenStr}\n";
         $body .= "Trajet : {$pickup} → {$drop}\n";

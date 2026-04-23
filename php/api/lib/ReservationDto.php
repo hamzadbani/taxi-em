@@ -41,6 +41,18 @@ final class ReservationDto
         $out['driver'] = $driver;
         unset($out['driverPhone'], $out['rosterDriverName'], $out['driverId'], $out['driver_id']);
 
+        $rawOrgId = $r['organizationId'] ?? $r['organization_id'] ?? null;
+        $orgId = ($rawOrgId !== null && $rawOrgId !== '') ? (int) $rawOrgId : 0;
+        $orgName = trim((string) ($r['organizationName'] ?? $r['organization_name'] ?? ''));
+        // Toujours exposer la société si organization_id est défini (JOIN sans nom si société supprimée).
+        $out['organization'] = $orgId > 0
+            ? [
+                'id' => $orgId,
+                'name' => $orgName !== '' ? $orgName : ('#' . $orgId),
+            ]
+            : null;
+        unset($out['organizationId'], $out['organization_id'], $out['organizationName'], $out['organization_name']);
+
         return $out;
     }
 }

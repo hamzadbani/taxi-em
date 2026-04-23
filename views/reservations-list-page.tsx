@@ -27,10 +27,12 @@ export function ReservationsListPage() {
   const [page, setPage] = useState(1);
 
   const timeFiltered = filterReservationsByArchive(reservations, archiveFilter);
+  /** EM Taxi only — partner company rides live under /bookings. */
+  const emTaxiOnly = timeFiltered.filter((r) => r.organization == null);
   const baseRows =
     statusFilter === "all"
-      ? timeFiltered
-      : timeFiltered.filter((r) => r.status === statusFilter);
+      ? emTaxiOnly
+      : emTaxiOnly.filter((r) => r.status === statusFilter);
 
   const query = q.trim().toLowerCase();
   const rows =
@@ -98,6 +100,7 @@ export function ReservationsListPage() {
               <tr>
                 <th className="px-4 py-3">{t("reservations.colClient")}</th>
                 <th className="px-4 py-3">{t("reservations.colRoute")}</th>
+                <th className="px-4 py-3">{t("reservations.colFlight")}</th>
                 <th className="px-4 py-3">{t("reservations.colWhen")}</th>
                 <th className="px-4 py-3">{t("reservations.colDriver")}</th>
                 <th className="px-4 py-3 text-right">{t("reservations.colPrice")}</th>
@@ -211,6 +214,9 @@ function Row({
         <span className="line-clamp-2">
           {r.pickupLocation} → {r.dropoffLocation}
         </span>
+      </td>
+      <td className="max-w-[7rem] whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-600">
+        {r.flightNumber.trim() !== "" ? r.flightNumber.trim() : "—"}
       </td>
       <td className="whitespace-nowrap px-4 py-3 text-slate-600">{when}</td>
       <td className="px-4 py-3 text-slate-600">{r.driverName}</td>

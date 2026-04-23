@@ -16,7 +16,6 @@ import { useDashboardT } from "@/lib/use-dashboard-translation";
 const LANG_OPTIONS: { id: DashboardLanguage; label: string }[] = [
   { id: "fr", label: "FR" },
   { id: "en", label: "EN" },
-  { id: "ar", label: "العربية" },
 ];
 
 type TopNavbarProps = {
@@ -48,7 +47,8 @@ export function TopNavbar({
   const showScheduleTools =
     !pathname.includes("/drivers") &&
     !pathname.includes("/profile") &&
-    !pathname.includes("/facture");
+    !pathname.includes("/facture") &&
+    !pathname.includes("/organizations");
   const {
     rangeLabel,
     statusFilter,

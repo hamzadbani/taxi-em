@@ -10,6 +10,8 @@ type NewReservationModalProps = {
   onClose: () => void;
   /** When set, saves with PUT instead of POST (create). */
   editReservation?: Reservation | null;
+  /** When true, company is required and "internal" is hidden (e.g. /bookings). */
+  partnerBookingMode?: boolean;
 };
 
 const inputClass =
@@ -31,15 +33,18 @@ const MOCK_FORM: Omit<Reservation, "id" | "end"> = {
   baggage: "",
   driverName: UNASSIGNED,
   driver: null,
+  organization: null,
 };
 
 export function NewReservationModal({
   open,
   onClose,
   editReservation = null,
+  partnerBookingMode = false,
 }: NewReservationModalProps) {
   const { t } = useDashboardT();
-  const { addReservation, updateReservation, drivers } = useDashboard();
+  const { addReservation, updateReservation, drivers, organizations } =
+    useDashboard();
   const isEdit = Boolean(editReservation);
   const [saving, setSaving] = useState(false);
   const [clientName, setClientName] = useState(MOCK_FORM.clientName);
@@ -56,6 +61,8 @@ export function NewReservationModal({
   const [baggage, setBaggage] = useState(MOCK_FORM.baggage);
   const [driverName, setDriverName] = useState(MOCK_FORM.driverName);
   const [status, setStatus] = useState<ReservationStatus>(MOCK_FORM.status);
+  /** "" = internal (EM Taxi); else organization id string */
+  const [organizationId, setOrganizationId] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -85,6 +92,7 @@ export function NewReservationModal({
       setBaggage(editReservation.baggage);
       setDriverName(editReservation.driverName);
       setStatus(editReservation.status);
+      setOrganizationId(editReservation.organization?.id ?? "");
       return;
     }
     setClientName(MOCK_FORM.clientName);
@@ -101,12 +109,26 @@ export function NewReservationModal({
     setBaggage(MOCK_FORM.baggage);
     setDriverName(MOCK_FORM.driverName);
     setStatus(MOCK_FORM.status);
+    setOrganizationId("");
   }, [open, editReservation]);
+
+  useEffect(() => {
+    if (!open || !partnerBookingMode || editReservation) return;
+    const first = organizations[0]?.id;
+    setOrganizationId((prev) => {
+      if (prev !== "" && organizations.some((o) => o.id === prev)) return prev;
+      return first ?? "";
+    });
+  }, [open, editReservation, partnerBookingMode, organizations]);
 
   if (!open) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isEdit && partnerBookingMode && organizationId.trim() === "") {
+      window.alert(t("modalNew.partnerCompanyRequired"));
+      return;
+    }
     setSaving(true);
     const date = fromLocalInput(startLocal);
     const childrenParsed = Math.max(
@@ -122,6 +144,15 @@ export function NewReservationModal({
     const driver =
       roster != null
         ? { id: roster.id, name: roster.name, phone: roster.phone }
+        : null;
+    const org =
+      organizationId.trim() !== ""
+        ? (() => {
+            const o = organizations.find((x) => x.id === organizationId);
+            return o
+              ? { id: o.id, name: o.name }
+              : { id: organizationId, name: "" };
+          })()
         : null;
     try {
       if (editReservation) {
@@ -139,6 +170,7 @@ export function NewReservationModal({
           baggage: baggageTrim,
           driverName,
           driver,
+          organization: org,
         });
       } else {
         await addReservation({
@@ -156,6 +188,7 @@ export function NewReservationModal({
           baggage: baggageTrim,
           driverName,
           driver,
+          organization: org,
         });
       }
       onClose();
@@ -362,6 +395,34 @@ export function NewReservationModal({
               <option value="cancelled">{t("status.cancelled")}</option>
             </select>
           </Field>
+          <Field label={t("modalNew.organization")}>
+            <select
+              className={inputClass}
+              value={organizationId}
+              onChange={(e) => setOrganizationId(e.target.value)}
+              required={partnerBookingMode && !isEdit}
+              disabled={partnerBookingMode && !isEdit && organizations.length === 0}
+            >
+              {!partnerBookingMode ? (
+                <option value="">{t("modalNew.organizationInternal")}</option>
+              ) : null}
+              {partnerBookingMode && organizations.length === 0 ? (
+                <option value="" disabled>
+                  {t("modalNew.noOrganizationsPartner")}
+                </option>
+              ) : null}
+              {organizations.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.name}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-xs text-slate-500">
+              {partnerBookingMode
+                ? t("modalNew.organizationHintPartner")
+                : t("modalNew.organizationHint")}
+            </p>
+          </Field>
 
           <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
             <button
@@ -373,7 +434,12 @@ export function NewReservationModal({
             </button>
             <button
               type="submit"
-              disabled={saving}
+              disabled={
+                saving ||
+                (partnerBookingMode &&
+                  !isEdit &&
+                  organizations.length === 0)
+              }
               className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
             >
               {saving
